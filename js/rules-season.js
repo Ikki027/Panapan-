@@ -32,6 +32,7 @@
       if (a.heat >= g.cfg.heatNeed) lines.push(`Inverno: protegido (Aquecimento ${a.heat} ≥ ${g.cfg.heatNeed})`);
       else { for (const k of PNP.RES) gain[k] = Math.floor(gain[k] / 2); lines.push(`Inverno: produção pela metade (Aquecimento ${a.heat}, precisa de ${g.cfg.heatNeed})`); }
     }
+    if (a.vesp) for (const k of PNP.RES) gain[k] += a.vesp;          // Véspera não sofre queda no inverno
     const mp = fx().prod;
     if (mp) for (const k of Object.keys(mp)) { gain[k] += mp[k]; lines.push(`Carta sazonal: +${mp[k]} ${PNP.RES_SHORT[k]}`); }
     return { gain, lines, heat: a.heat, cool: a.cool };

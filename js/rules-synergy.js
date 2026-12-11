@@ -55,7 +55,9 @@
     let en = 0, cut = 0;
     for (const run of runs) {
       const vals = run.map(i => val(cell(i), 'Faísca'));
-      if (vals.reduce((a, b) => a + b, 0) < 2) continue;
+      // Uma Faísca sozinha já gera Energia (decisão do Henrique): sem mínimo de soma.
+      // Faísca isolada na horizontal que faz parte de cadeia vertical é contada só na vertical.
+      if (run.length === 1) { const i0 = run[0]; if ((i0 >= C && has(cell(i0 - C), 'Faísca')) || (i0 < N - C && has(cell(i0 + C), 'Faísca'))) continue; }
       const inRun = new Set(run); let cancelled = false;
       for (const i of run) for (const y of nb(i)) if (!inRun.has(y) && has(cell(y), 'Âmbar')) cancelled = true;
       if (cancelled) { cut++; run.forEach(i => notes[i].push('Cadeia de Faísca cortada por Âmbar vizinha')); continue; }
@@ -114,6 +116,17 @@
       for (let c = 0; c < C; c++) if (farm[tr][c]) { const t = p.terrain[c]; gain[t.res] += PNP.G.cfg.terrainBonus; lines.push(`Terreno ${t.name}: +${PNP.G.cfg.terrainBonus} ${PNP.RES_SHORT[t.res]}`); }
     }
 
+    // Míticas passivas automatizadas: Véspera (sozinha produz 1 de cada recurso) e Sostária (sozinha protege de calor e frio)
+    let vesp = 0, fatuo = false;
+    for (let i = 0; i < N; i++) {
+      const cd = cell(i); if (!cd || cd.rar !== 'mitica') continue;
+      const alone = nb(i).every(y => !cell(y));
+      if (cd.name === 'Véspera' && alone) { vesp++; notes[i].push('Sozinha: produz 1 de cada recurso, sem queda no inverno'); }
+      if (cd.name === 'Sostária' && alone) { fatuo = true; notes[i].push('Sozinha: protege do inverno e do calor'); }
+    }
+    if (vesp) lines.push(`Véspera sozinha: +${vesp} de cada recurso (sem queda no inverno)`);
+    if (fatuo) { heat = Math.max(heat, PNP.G.cfg.heatNeed); cool = Math.max(cool, PNP.G.cfg.coolNeed); lines.push('Sostária sozinha: Aquecimento e Resfriamento garantidos'); }
+
     // Estado de cada espaço
     const cells = Array.from({ length: R }, () => Array(C).fill(null));
     for (let i = 0; i < N; i++) {
@@ -121,12 +134,13 @@
       const capTot = Object.values(card.prod).reduce((a, b) => a + b, 0);
       const usedTot = Object.keys(card.prod).reduce((a, k) => a + Math.min(card.prod[k], used[i][k] || 0), 0);
       let state = 'inst', text = 'Instalada, sem sinergia válida.';
-      if (syn[i]) {
+      if (card.rar === 'mitica' && card.aff[0] === 'Arcano') { state = 'arcano'; text = 'Mítica de elemento Arcano: não produz nem faz sinergia por conta própria. ' + card.special; }
+      if (syn[i] && state !== 'arcano') {
         if (usedTot >= capTot) { state = 'full'; text = `Capacidade toda usada (${capTot}/${capTot}).`; }
         else { state = 'syn'; text = `Em sinergia válida. Capacidade livre: ${capTot - usedTot} de ${capTot}.`; }
       }
       cells[r][c] = { state, text, notes: notes[i], used: usedTot, cap: capTot };
     }
-    return { gain, lines, heat, cool, cells };
+    return { gain, lines, heat, cool, cells, vesp, fatuo };
   };
 })(window.PNP);

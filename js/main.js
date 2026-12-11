@@ -7,7 +7,7 @@
       if (el.tagName === 'INPUT') return;                  // checkboxes tratados no 'change'
       PNP.onAction(el);
     });
-    document.addEventListener('change', e => { const el = e.target.closest('input[data-a]'); if (el) PNP.onAction(el); });
+    document.addEventListener('change', e => { const el = e.target.closest('input[data-a],select[data-a]'); if (el) PNP.onAction(el); });
     if (!PNP.load()) PNP.newGame({ players: 4 });
     PNP.render();
   }

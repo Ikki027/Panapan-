@@ -11,7 +11,7 @@ window.PNP = window.PNP || {};
   /* Afinidades, sufixos de nome (manual, seção 4) e chaves de cor/símbolo. */
   PNP.AFF = ['Brasa', 'Maré', 'Âmbar', 'Sopro', 'Seiva', 'Faísca'];
   PNP.SUFFIX = { Brasa: 'fira', Maré: 'aqua', Âmbar: 'lita', Sopro: 'zef', Seiva: 'flora', Faísca: 'zitra' };
-  PNP.AFF_KEY = { Brasa: 'brasa', Maré: 'mare', Âmbar: 'ambar', Sopro: 'sopro', Seiva: 'seiva', Faísca: 'faisca' };
+  PNP.AFF_KEY = { Brasa: 'brasa', Maré: 'mare', Âmbar: 'ambar', Sopro: 'sopro', Seiva: 'seiva', Faísca: 'faisca', Arcano: 'arcano' };
 
   /* Recursos acumuláveis. */
   PNP.RES = ['E', 'I', 'M', 'P'];
@@ -44,10 +44,15 @@ window.PNP = window.PNP || {};
     coolNeed: 4,                                // [EXPERIMENTAL] Resfriamento necessário no verão
     summerLossPct: 25,                          // [EXPERIMENTAL] parcela do estoque perdida no verão sem resfriamento
     transportRounds: 1,                         // o retorno à base leva uma rodada (manual)
-    transportCost: 1,                           // Energia ou Minério por borboleta transportada (manual)
+    expressCost: { M: 1 },                      // [EXPERIMENTAL] Minério pago na captura para a borboleta ir direto à base, sem ocupar o transporte
+    transportCost: 0,                           // transportar não gasta recursos (decisão do Henrique); só há o tempo do retorno
     boxPerLayer: 5,                             // cartas devolvidas à caixa por camada (manual)
     fieldCols: 4, fieldRows: 3,                 // campo 4 x 3
-    terrainBonus: 1                             // [EXPERIMENTAL] bônus fixo dos terrenos da fileira de expansão
+    terrainBonus: 1,                            // [EXPERIMENTAL] bônus fixo dos terrenos da fileira de expansão
+    chrysCounts: { 2: [2, 2], 3: [2, 3], 4: [3, 3] },        // [EXPERIMENTAL] Crisálidas por mesa: [sazonais, comuns] (soma = jogadores + 2)
+    chrysCost: { sazonal: { E: 2 }, comum: {} },  // sazonal: mais cara (poder de escolha), 2 de Energia (decisão do Henrique); comum gratuita
+    costAdj: { comum: 0, rara: 0, exotica: 0 }, // soma (ou subtrai) este valor de cada recurso do custo de captura, por raridade (mínimo 1 em cada recurso)
+    mythLiberation: 3, auriaLiberation: 6       // Quintessência ao libertar uma mítica (Áurea: 6)
   };
 
   /* Terrenos especiais da fileira de expansão [EXPERIMENTAL]:
@@ -60,11 +65,10 @@ window.PNP = window.PNP || {};
   /* Catálogo de equipamentos, melhorias e itens (manual, seção 8).
    * kind: personagem | base | item. Custos são [EXPERIMENTAL]. */
   PNP.CATALOG = [
-    { id: 'rede1', kind: 'personagem', name: 'Rede ampliada', short: 'Captura a 1 espaço de distância.', cost: { M: 3, E: 2 }, requires: null, group: 'rede', level: 1 },
-    { id: 'rede2', kind: 'personagem', name: 'Rede longa', short: 'Captura a até 2 espaços de distância.', cost: { M: 5, I: 3 }, requires: 'rede1', group: 'rede', level: 2 },
+    { id: 'rede', kind: 'personagem', name: 'Rede ampliada', short: 'Alcance de captura passa de 1 (adjacentes) para até 2 espaços.', cost: { M: 4, I: 2 }, requires: null, group: 'rede', level: 1 },
     { id: 'botas1', kind: 'personagem', name: 'Botas de exploração', short: '1 Energia rende 2 espaços de deslocamento.', cost: { M: 2, E: 3 }, requires: null, group: 'botas', level: 1 },
     { id: 'bau', kind: 'base', name: 'Baú de campo', short: '+5 de limite para Iscas, Pólen e Minérios.', cost: { M: 4, P: 2 }, requires: null },
-    { id: 'transporte', kind: 'base', name: 'Transporte aprimorado', short: 'Retorno instantâneo e sem custo de transporte.', cost: { M: 5, E: 3 }, requires: null },
+    { id: 'transporte', kind: 'base', name: 'Transporte aprimorado', short: 'Retorno à base instantâneo (sem esperar a próxima rodada).', cost: { M: 5, E: 3 }, requires: null },
     { id: 'expansao', kind: 'base', name: 'Expansão da fazenda', short: 'Fileira nova de 6 terrenos especiais (jardim 6 × 6).', cost: { M: 6, P: 4 }, requires: null },
     { id: 'armE', kind: 'base', name: 'Armazém de Energia', short: '+5 de limite de Energia.', cost: { M: 2 }, requires: null, storage: 'E' },
     { id: 'armI', kind: 'base', name: 'Armazém de Iscas', short: '+5 de limite de Iscas.', cost: { M: 2 }, requires: null, storage: 'I' },
@@ -74,6 +78,7 @@ window.PNP = window.PNP || {};
     { id: 'ventilador', kind: 'item', name: 'Ventilador de Pólen', short: 'Uso único: metade do Pólen exigido na captura.', cost: { P: 2, I: 1 } },
     { id: 'adaptador', kind: 'item', name: 'Adaptador de ciclo', short: 'Uso único: captura diurnas à noite e noturnas de dia.', cost: { E: 3 } },
     { id: 'matriz', kind: 'item', name: 'Matriz de Realocação', short: 'Uso único: reorganiza comuns e raras da fazenda.', cost: { M: 3, P: 2 } },
+    { id: 'incubadora', kind: 'item', name: 'Incubadora', short: 'Uso único: choca uma Crisálida sazonal fora da estação da cor.', cost: { E: 2, P: 2 }, requires: null },
     { id: 'lure', kind: 'item', name: 'Lure', short: 'Uso único: troca as 4 borboletas de uma fileira do campo.', cost: { M: 2, I: 3 } }
   ];
   PNP.ITEM_SLOTS = 3;
@@ -143,5 +148,25 @@ window.PNP = window.PNP || {};
   /* Sílabas para nomes originais de comuns e raras, sempre fechados com o sufixo da afinidade. */
   PNP.SYLLABLES = ['Bru', 'Cor', 'Ler', 'Nim', 'Tau', 'Vel', 'Kai', 'Sor', 'Pel', 'Mur', 'Dae', 'Ila', 'Oru', 'Fen', 'Gal', 'Hex', 'Jun', 'Lum', 'Nox', 'Qui', 'Ras', 'Syl', 'Tor', 'Ulo', 'Wyn', 'Xan', 'Yrr', 'Zel', 'Amb', 'Bel', 'Cyr', 'Dov', 'Eri', 'Fio', 'Gri', 'Hal', 'Iko', 'Jao', 'Kel', 'Lis', 'Mor', 'Nea', 'Oli', 'Pru', 'Rin', 'Sam', 'Tyr', 'Uri', 'Vor', 'Zia'];
   PNP.EPITHETS = ['Alva', 'Rubra', 'Dourada', 'Lunar', 'Veloz', 'Rara', 'Mansa', 'Antiga', 'Funda', 'Clara'];
+  /* As 15 míticas. kind: 'sazonal' (fortes, nascem de Crisálida sazonal) ou 'comum' (fracas, viradas na própria carta).
+   * Todas têm o elemento Arcano (sem produtividade nem sinergia), exceto Sostária (Brasa, Maré e Sopro).
+   * once: 'estacao' | 'partida' | null (passiva). auto: true = o jogo aplica o efeito; false = texto + botão "registrar uso". */
+  PNP.MYTHS = [
+    { name: 'Cronélia', kind: 'sazonal', once: null, auto: false, text: 'Eco Temporal: um conjunto de borboletas à sua escolha produz de novo na rodada, respeitando limites e estações.' },
+    { name: 'Quiméria', kind: 'sazonal', once: null, auto: false, text: 'Mimetismo Essencial: copia e potencializa as capacidades das borboletas adjacentes (não copia míticas).' },
+    { name: 'Véspera', kind: 'sazonal', once: null, auto: true, text: 'Santuário do Silêncio: sem nenhuma borboleta adjacente, produz 1 de cada recurso por rodada, sem queda no inverno.' },
+    { name: 'Orácula', kind: 'sazonal', once: 'estacao', auto: false, text: 'Interferência na Revoada: no fim da rodada, captura de graça uma borboleta da última linha do campo direto para a fazenda (precisa de espaço livre; não vale para Crisálidas).' },
+    { name: 'Ruína', kind: 'sazonal', once: 'estacao', auto: false, text: 'Degradação: retira uma borboleta da fazenda de um adversário (não vale contra míticas; cada adversário só uma vez na partida).' },
+    { name: 'Prisma', kind: 'sazonal', once: 'estacao', auto: false, text: 'Transmutação: troca qualquer quantidade de um recurso acumulável por outro, 1 por 1.' },
+    { name: 'Eclíptica', kind: 'sazonal', once: 'estacao', auto: false, text: 'Domínio do Ciclo: altera o campo entre dia e noite até o fim do período normal; só as borboletas dessa condição podem ser capturadas.' },
+    { name: 'Instância', kind: 'comum', once: 'estacao', auto: true, text: 'Deslocamento Instantâneo: leva o pesquisador a qualquer espaço do campo, sem custo.' },
+    { name: 'Errantia', kind: 'comum', once: 'partida', auto: false, text: 'Revoada Errante: reorganiza todas as borboletas da fazenda, de qualquer raridade.' },
+    { name: 'Áurea', kind: 'comum', once: null, auto: true, text: 'Essência Abundante: ao ser libertada, concede 6 de Quintessência (o dobro de uma mítica normal).' },
+    { name: 'Dissolução', kind: 'comum', once: null, auto: true, text: 'Transcendência: instalada, a libertação de exóticas dá +1 de Quintessência.' },
+    { name: 'Concórdia', kind: 'comum', once: 'partida', auto: false, text: 'Pacto: troca até duas borboletas de cada lado com outro jogador.' },
+    { name: 'Penumbra', kind: 'comum', once: 'estacao', auto: false, text: 'Véu Sombrio: impede um adversário de usar a habilidade de uma mítica na estação (cada adversário só uma vez).' },
+    { name: 'Inversia', kind: 'comum', once: 'estacao', auto: false, text: 'Interferência: desloca uma borboleta da fazenda de um adversário para outro espaço vazio da mesma fazenda.' },
+    { name: 'Sostária', kind: 'comum', once: null, auto: true, text: 'Fogo Fátuo: Brasa, Maré e Sopro. Sozinha, sem ninguém adjacente, protege a fazenda do inverno e do calor.', aff: ['Brasa', 'Maré', 'Sopro'] }
+  ];
   PNP.COMMON_SPECIES_PER_AFF = 5; // [EXPERIMENTAL] cópias de comuns: 5 espécies por afinidade
 })(window.PNP);

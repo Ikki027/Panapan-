@@ -1,16 +1,16 @@
 /* style.css — Visual do protótipo. Cores como variáveis; modo escuro automático. */
 :root{
-  --bg:#f6f3ec;--surface:#fffdf8;--ink:#2a2620;--muted:#6f675a;--line:#ddd5c4;--accent:#c4651a;--accent-ink:#fff;
+  --arc-bg:#efe3f6;--bg:#f6f3ec;--surface:#fffdf8;--ink:#2a2620;--muted:#6f675a;--line:#ddd5c4;--accent:#c4651a;--accent-ink:#fff;
   --brasa:#c0392b;--mare:#2471a3;--ambar:#9a6a2f;--sopro:#6b7480;--seiva:#2e8b57;--faisca:#c9a100;
   --brasa-bg:#fbe5e1;--mare-bg:#dcecf7;--ambar-bg:#f0e3d2;--sopro-bg:#e8eaed;--seiva-bg:#dff1e6;--faisca-bg:#fbf1c9;
   --ok:#1e7d46;--err:#b3261e;--zone:#2f7fd1;--shadow:0 1px 3px rgba(0,0,0,.12);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17150f;--surface:#221f17;--ink:#efe9da;--muted:#a79f8d;--line:#3a3527;--accent:#e08a3c;--accent-ink:#1a1206;
+  --arc-bg:#2f2238;--bg:#17150f;--surface:#221f17;--ink:#efe9da;--muted:#a79f8d;--line:#3a3527;--accent:#e08a3c;--accent-ink:#1a1206;
   --brasa-bg:#3d211d;--mare-bg:#1b2f40;--ambar-bg:#3a2e1d;--sopro-bg:#2b2f35;--seiva-bg:#1c3326;--faisca-bg:#3a3410;
   --ok:#59c485;--err:#ff8a80;--zone:#6db0f5;--shadow:none}}
 :root[data-theme="dark"]{
-  --bg:#17150f;--surface:#221f17;--ink:#efe9da;--muted:#a79f8d;--line:#3a3527;--accent:#e08a3c;--accent-ink:#1a1206;
+  --arc-bg:#2f2238;--bg:#17150f;--surface:#221f17;--ink:#efe9da;--muted:#a79f8d;--line:#3a3527;--accent:#e08a3c;--accent-ink:#1a1206;
   --brasa-bg:#3d211d;--mare-bg:#1b2f40;--ambar-bg:#3a2e1d;--sopro-bg:#2b2f35;--seiva-bg:#1c3326;--faisca-bg:#3a3410;
   --ok:#59c485;--err:#ff8a80;--zone:#6db0f5;--shadow:none}
 *{box-sizing:border-box}
@@ -51,6 +51,9 @@ main{max-width:980px;margin:0 auto;padding:10px 12px}
 .card.a-seiva{border-left-color:var(--seiva);background:var(--seiva-bg)}.card.a-faisca{border-left-color:var(--faisca);background:var(--faisca-bg)}
 .card.b-brasa{border-right-color:var(--brasa)}.card.b-mare{border-right-color:var(--mare)}.card.b-ambar{border-right-color:var(--ambar)}
 .card.b-sopro{border-right-color:var(--sopro)}.card.b-seiva{border-right-color:var(--seiva)}.card.b-faisca{border-right-color:var(--faisca)}
+.card.a-arcano{border-left-color:#8e44ad;background:var(--arc-bg)}.card.mitica{box-shadow:0 0 0 2px #8e44ad inset}.card.crisalida{border-style:dotted;border-width:2px 2px 2px 6px;border-color:#8e44ad;background:var(--arc-bg)}
+.fm.st-arcano{border-color:#8e44ad;border-width:3px;background:var(--arc-bg)}.lg.st-arcano{border-color:#8e44ad}.panel.hatch{border-color:#8e44ad;border-width:2px}
+.aff-arcano{color:#8e44ad}
 .card.sel{outline:3px solid var(--accent)}
 .aff{font-weight:700;margin-left:4px;white-space:nowrap}sup{font-size:.75em}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin:2px 3px 0 0;font-size:12px;background:var(--surface)}.chip.bad{border-color:var(--err);color:var(--err)}.chip.sel{border-color:var(--accent);background:var(--faisca-bg)}
@@ -89,3 +92,99 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 12px;display:flex;justify-content:center;z-index:25}.bar button{width:100%;max-width:520px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;max-width:92vw;z-index:40;box-shadow:var(--shadow)}
 @media (max-width:560px){.fc{min-height:112px}.card{font-size:11.5px;padding:3px 4px}.fm{min-height:60px}.gauges{grid-template-columns:1fr}}
+
+.freedlist{margin-top:6px}details>summary{cursor:pointer;margin:6px 0}
+
+/* ---- Cartas em formato de asas de borboleta: simétricas, asas de cima maiores, recorte no topo e embaixo ---- */
+.card{
+  position:relative;
+  border-radius:38px 38px 26px 26px / 30px 30px 22px 22px;
+  padding:10px 16px 9px;
+  border-width:2px 5px 2px 5px;
+  -webkit-mask:radial-gradient(circle 9px at 50% -2px,transparent 96%,#000 100%),radial-gradient(circle 6px at 50% calc(100% + 2px),transparent 96%,#000 100%);
+  -webkit-mask-composite:source-in;
+          mask:radial-gradient(circle 9px at 50% -2px,transparent 96%,#000 100%),radial-gradient(circle 6px at 50% calc(100% + 2px),transparent 96%,#000 100%);
+          mask-composite:intersect;
+}
+.card .nm{text-align:center}
+.card .row2{justify-content:center;text-align:center;flex-wrap:wrap;gap:2px 8px}
+.card .sub,.card .cost{text-align:center}
+.card .cost{justify-content:center}
+.card.exotica{border-width:2px 5px 2px 5px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+.card.crisalida{border-width:2px 5px 2px 5px}
+/* cores das afinidades como variáveis: a exótica de dupla afinidade usa as duas */
+.a-brasa{--ca:var(--brasa);--ba:var(--brasa-bg)}.a-mare{--ca:var(--mare);--ba:var(--mare-bg)}.a-ambar{--ca:var(--ambar);--ba:var(--ambar-bg)}
+.a-sopro{--ca:var(--sopro);--ba:var(--sopro-bg)}.a-seiva{--ca:var(--seiva);--ba:var(--seiva-bg)}.a-faisca{--ca:var(--faisca);--ba:var(--faisca-bg)}
+.b-brasa{--cb:var(--brasa);--bb:var(--brasa-bg)}.b-mare{--cb:var(--mare);--bb:var(--mare-bg)}.b-ambar{--cb:var(--ambar);--bb:var(--ambar-bg)}
+.b-sopro{--cb:var(--sopro);--bb:var(--sopro-bg)}.b-seiva{--cb:var(--seiva);--bb:var(--seiva-bg)}.b-faisca{--cb:var(--faisca);--bb:var(--faisca-bg)}
+/* dupla afinidade: duas metades, uma cor por afinidade, com uma linha no meio (o "corpo" da borboleta) */
+.card[class*=" b-"]{
+  background:linear-gradient(90deg,var(--ba) calc(50% - 1px),color-mix(in srgb,var(--ca) 40%,var(--cb)) calc(50% - 1px) calc(50% + 1px),var(--bb) calc(50% + 1px));
+  border-top-color:var(--line);border-bottom-color:var(--line);
+}
+.card[class*=" b-"] .nm,.card[class*=" b-"] .rar,.card[class*=" b-"] .sub,.card[class*=" b-"] .row2 span{text-shadow:0 0 3px var(--surface),0 0 3px var(--surface)}
+@media (max-width:560px){.card{padding:7px 5px 6px;border-radius:22px 22px 14px 14px / 18px 18px 12px 12px;border-width:2px 3px 2px 3px;font-size:11px}.card .nm{overflow-wrap:break-word;word-break:normal;hyphens:auto}.card .cost{gap:2px}}
+
+/* ================= Ambientação (céu, clima e astros): só visual ================= */
+#amb-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.amb-grad{position:absolute;inset:0;transition:background 1.6s ease,opacity 1.6s ease;opacity:1}
+/* céu de dia, por estação (transparente o bastante para o texto continuar legível) */
+.amb-grad.day.s0{background:linear-gradient(#bfe3f4cc,#e4f3d8aa 55%,#fbe9f0aa)}
+.amb-grad.day.s1{background:linear-gradient(#8fd0f2cc,#d9eef7aa 55%,#fff1c2aa)}
+.amb-grad.day.s2{background:linear-gradient(#c9dbe8cc,#f4dfba99 60%,#efc79a99)}
+.amb-grad.day.s3{background:linear-gradient(#d4e2ee,#eef3f7aa 60%,#f5f7faaa)}
+.amb-grad.day.s4{background:linear-gradient(#d9cdf0cc,#f2dfe6aa 60%,#f7e2cfaa)}
+.amb-grad.day.heat{background:linear-gradient(#ffd8a0cc,#ffe9c2aa 55%,#ffc98aaa)}
+.amb-grad.day.rub::after{content:"";position:absolute;right:-8%;top:-14%;width:60vmax;height:60vmax;background:radial-gradient(circle,#ffd35a55,transparent 62%)}
+/* céu de noite */
+.amb-grad.night{background:linear-gradient(#0d1633,#232a5a 60%,#3d3366)}
+.amb-grad.night.s1{background:linear-gradient(#0e1a44,#26356e 60%,#5a3f6e)}
+.amb-grad.night.s2{background:linear-gradient(#1a1838,#38305c 60%,#633d52)}
+.amb-grad.night.s3{background:linear-gradient(#08122e,#1c2d5e 60%,#3a5384)}
+.amb-grad.night.s4{background:linear-gradient(#1d1240,#38245e 60%,#69386a)}
+.amb-grad.night.rubn{background:linear-gradient(#2a0f24,#4a1f3e 60%,#7a2f38)}
+.amb-fx{position:absolute;inset:0}
+/* estrelas */
+.st{position:absolute;border-radius:50%;background:#fff;opacity:.85;animation:twk 4s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:1}}
+/* nuvens */
+.cloud{position:absolute;left:-30%;width:calc(150px*var(--s,1));fill:#fff;opacity:.75;animation:drift linear infinite}
+.cloud.dark{fill:#8d98a8;opacity:.85}
+.night .cloud,.amb-grad.night~.amb-fx .cloud{fill:#9aa4c4;opacity:.45}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(160vw)}}
+/* chuva, neve, folhas, brasas */
+.rd{position:absolute;top:-20px;width:2px;height:16px;background:linear-gradient(transparent,#8fb8e8);opacity:.7;transform:rotate(12deg);animation:rain linear infinite}
+@keyframes rain{from{transform:translate(0,-5vh) rotate(12deg)}to{transform:translate(var(--w,0),108vh) rotate(12deg)}}
+.sn{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:snow linear infinite}
+@keyframes snow{from{transform:translate(0,-5vh)}50%{transform:translate(var(--w,0),50vh)}to{transform:translate(calc(var(--w,0)*-1),108vh)}}
+.lf{position:absolute;top:-10px;width:9px;height:6px;border-radius:0 80% 0 80%;background:#c58a2f;opacity:.85;animation:leaf linear infinite}
+@keyframes leaf{from{transform:translate(-10vw,10vh) rotate(0)}to{transform:translate(110vw,60vh) rotate(720deg)}}
+.em{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 6px #ff6a1a;opacity:.9;animation:ember linear infinite}
+@keyframes ember{from{transform:translate(0,0);opacity:.9}to{transform:translate(var(--w,0),-80vh);opacity:0}}
+.fogband{position:absolute;left:-10%;width:120%;height:28%;background:linear-gradient(transparent,#ffffffaa,transparent);filter:blur(12px);animation:fogm 24s ease-in-out infinite alternate}
+.fogband.f1{top:25%}.fogband.f2{top:58%;animation-duration:32s;animation-direction:alternate-reverse}
+@keyframes fogm{from{transform:translateX(-4%)}to{transform:translateX(6%)}}
+/* astro no cantinho (sol de dia, duas luas de noite) */
+#amb-astro{position:fixed;top:4px;right:6px;width:84px;height:70px;z-index:30;pointer-events:none;transition:opacity 1s}
+#amb-astro svg{width:100%;height:100%;overflow:visible}
+#amb-astro .rays{transform-origin:50px 50px;animation:spin 60s linear infinite}
+#amb-astro .sun.strong{filter:drop-shadow(0 0 10px #ffb938)}
+#amb-astro .sun{filter:drop-shadow(0 0 5px #ffcf6a)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#amb-astro.day.rain,#amb-astro.day.snow,#amb-astro.day.fog,#amb-astro.day.clouds{opacity:.55}
+#amb-astro.night.rain,#amb-astro.night.snow{opacity:.5}
+/* o painel de jogo fica sobre o céu, mas bem legível */
+main{background:color-mix(in srgb,var(--bg) 66%,transparent);border-radius:14px}
+.top{background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding-right:96px}
+.astro-note{display:inline-block;margin-left:6px;color:var(--muted)}
+html.amb-off main{background:none}html.amb-off .top{background:var(--surface)}
+@media (max-width:560px){#amb-astro{width:62px;height:52px}.top{padding-right:70px}.astro-note{display:block;margin-left:0}}
+@media (prefers-reduced-motion:reduce){.cloud,.rd,.sn,.lf,.em,.fogband,.st,#amb-astro .rays{animation:none!important}.cloud{left:20%}}
+
+/* ---- ajustes ---- */
+.ajs h4{margin:12px 0 4px;color:var(--accent)}
+.ajrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-end;margin:6px 0;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.ajrow>b{flex:1 1 100%}
+.ajrow .f{flex:1 1 110px}
+.ajrow input{width:100%}
+textarea#aj_text{width:100%;font:12px/1.35 ui-monospace,Consolas,monospace;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}

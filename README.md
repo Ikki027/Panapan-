@@ -39,3 +39,9 @@ O jogo salva sozinho no navegador. A aba "Jogo" reinicia e muda os parâmetros s
 - `build.js`: gera o arquivo único (`node build.js`, precisa de Node).
 
 Veja também `PENDENCIAS.md` (o que é provisório e o que o manual ainda não define).
+
+## Ajustes de reservas e custos (sem mexer em código)
+- Aba **Jogo → Ajustes de reservas e custos**: reserva máxima e inicial de cada recurso, custo de cada equipamento/melhoria/item, ajuste de custo de captura por raridade, custo das Crisálidas, envio expresso e outros números.
+- **Salvar** grava no navegador (vale para quem estiver usando aquele navegador). **Salvar e reiniciar** também começa uma partida nova com os valores.
+- Para valer para todo mundo que abrir o site: toque em **Copiar ajustes**, copie o texto e cole em `js/ajustes-padrao.js` no GitHub (lápis → Commit changes), no formato `window.PNP_AJUSTES_PADRAO = { ... };`.
+- O custo de cada espécie individual não é editável um a um: o ajuste é por raridade (soma ou subtrai de cada recurso do custo).

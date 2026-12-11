@@ -4,7 +4,7 @@
  * Posição: p.pos = {r,c} no campo, ou null = zona neutra (fora do campo).
  * Custo de andar: 1 Energia por espaço (distância Manhattan). Botas: metade
  * (arredondando para cima). Entrar do zona neutra: 1 + distância à borda.
- * Alcance de captura: 0 (mesmo espaço) + Rede (0/1/2) + Binóculos + carta sazonal.
+ * Alcance de captura: 1 com a Rede curta inicial (mesmo espaço e adjacentes ortogonais), 2 com a Rede ampliada + Binóculos + carta sazonal.
  * ===================================================================== */
 (function (PNP) {
   'use strict';
@@ -13,7 +13,7 @@
 
   PNP.cellRC = i => ({ r: Math.floor(i / G().cfg.fieldCols), c: i % G().cfg.fieldCols });
   PNP.cellIdx = (r, c) => r * G().cfg.fieldCols + c;
-  PNP.baseReach = p => (p.up.rede2 ? 2 : p.up.rede1 ? 1 : 0);
+  PNP.baseReach = p => (p.up.rede ? 2 : 1);          // Rede curta inicial: 1 (adjacentes ortogonais); Rede ampliada: 2
   PNP.reachOf = (p, useBin) => PNP.baseReach(p) + PNP.modReach() + (useBin ? 1 : 0);
 
   /* passos brutos entre a posição atual e o espaço i */
@@ -48,7 +48,7 @@
     opts = opts || {}; const g = G(), card = g.field[i];
     if (!card) return { ok: false, why: 'Espaço vazio: não há borboleta aqui.' };
     if (!opts.adapt && card.period !== 'misto' && card.period !== periodNow()) return { ok: false, why: `Só pode ser capturada de ${card.period === 'dia' ? 'dia' : 'noite'}. Agora é ${periodNow()}.` };
-    if (p.cargo.length >= g.cfg.cargo) return { ok: false, why: `Transporte cheio (${g.cfg.cargo}). Envie as borboletas para a base.` };
+    if (!opts.express && p.cargo.length >= g.cfg.cargo) return { ok: false, why: `Transporte cheio (${g.cfg.cargo}). Envie as borboletas para a base.` };
     const reach = PNP.reachOf(p, opts.bin), t = PNP.cellRC(i), C = g.cfg.fieldCols, R = g.cfg.fieldRows;
     // melhor ponto de parada
     let best = null;
@@ -63,6 +63,7 @@
     for (const k of PNP.RES) if (need[k]) need[k] = Math.max(0, need[k] - PNP.modCostMinus(k));
     if (opts.bin) for (const k of PNP.RES) if (need[k]) need[k] = Math.ceil(need[k] / 2);
     if (opts.vent && need.P) need.P = Math.ceil(need.P / 2);
+    if (opts.express) { const ec = g.cfg.expressCost || { M: 1 }; for (const k of PNP.RES) if (ec[k]) need[k] = (need[k] || 0) + ec[k]; }   // envio expresso: paga Minério e a borboleta vai direto à base
     const res = { ...p.res }; if (res.E < best.mv) return { ok: false, why: `Faltam ${best.mv - res.E} de Energia para chegar (custo de andar ${best.mv}).`, mv: best.mv, need };
     res.E -= best.mv;
     const pay = {}; let miss = 0;
@@ -80,11 +81,20 @@
     if (!plan.here) { let st = PNP.rawSteps(p, plan.at); if (p.up.botas1) st = Math.ceil(st / 2); p.freeLeft = Math.max(0, (p.freeLeft || 0) - st); p.res.E -= plan.mv; p.pos = PNP.cellRC(plan.at); }
     for (const k of PNP.RES) p.res[k] -= plan.pay[k] || 0;
     p.q -= plan.miss;
-    const card = plan.card; g.field[i] = null; p.cargo.push(card);
+    let card = plan.card; g.field[i] = null;
+    if (card.rar === 'crisalida' && card.kind === 'comum') {                 // comum: vira a carta na hora
+      const real = PNP.mythCard(card.myth); PNP.log(`${p.name} virou a Crisálida comum: nasceu ${real.name}!`); card = real; p.myth++;
+    }
+    if (card.rar === 'crisalida' && card.kind === 'sazonal' && (PNP.seasonOf(g.round) === card.color || PNP.seasonOf(g.round) === 4)) {
+      // sazonal capturada na própria estação da cor: desabrocha na mesma hora (decisão do Henrique)
+      p.queue.push({ ...card, viaCapture: true }); PNP.log(`${p.name} capturou uma Crisálida sazonal na estação da cor: ela desabrocha na hora! Escolha a mítica.`);
+    } else if (opts && opts.express) { PNP.receive(p, [card]); PNP.log(`${p.name} pagou o envio expresso: ${card.name} foi direto para a base, sem ocupar o transporte.`); }
+    else p.cargo.push(card);
     ['bin', 'vent', 'adapt'].forEach(k => { if (opts && opts[k]) PNP.consumeItem(p, { bin: 'binoculos', vent: 'ventilador', adapt: 'adaptador' }[k]); });
     let msg = `${p.name} capturou ${card.name}`;
     if (plan.mv) msg += ` (andou ${plan.mv})`; if (plan.miss) msg += `, usando ${plan.miss} Quintessência`;
-    if (!p.species[card.name]) { p.species[card.name] = 1; p.q += 1; msg += ', espécie nova: +1 Quintessência'; } else p.species[card.name]++;
+    if (card.rar === 'crisalida' || card.rar === 'mitica') { /* sem bônus de espécie nova (provisório) */ }
+    else if (!p.species[card.name]) { p.species[card.name] = 1; p.q += 1; msg += ', espécie nova: +1 Quintessência'; } else p.species[card.name]++;
     PNP.log(msg + '.'); PNP.save(); return true;
   };
 
@@ -96,8 +106,8 @@
     for (const k of (payWith === 'M' ? ['M', 'E'] : ['E', 'M'])) { const t = Math.min(rest, p.res[k]); take[k] = t; rest -= t; }
     if (rest > 0) { PNP.toast(`Faltam ${rest} de Energia ou Minério para transportar.`); return false; }
     p.res.E -= take.E; p.res.M -= take.M;
-    if (p.up.transporte) { p.base.push(...p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) com o Transporte aprimorado: já estão na base.`); }
-    else { p.arriving.push(...p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) à base. Chegam no início da próxima rodada.`); }
+    if (p.up.transporte) { PNP.receive(p, p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) com o Transporte aprimorado: já estão na base.`); }
+    else { p.arriving.push(...p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) à base. Chegam ${g.period === 'dia' ? 'à noite' : 'no início da próxima rodada'}.`); }
     p.cargo = []; PNP.save(); return true;
   };
 
