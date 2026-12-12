@@ -1955,6 +1955,7 @@ window.PNP_AJUSTES_PADRAO = {};
   };
   /* custo em Energia depois de Botas e passos grátis da carta sazonal */
   PNP.moveCost = function (p, i) {
+    if (!p.pos && !p.entered) return 0;                                  // a primeira entrada no campo, na partida inteira, é gratuita
     let steps = PNP.rawSteps(p, i);
     if (p.up.botas1) steps = Math.ceil(steps / 2);
     const paid = Math.max(0, steps - (p.freeLeft || 0));
@@ -1969,7 +1970,7 @@ window.PNP_AJUSTES_PADRAO = {};
     if (p.res.E < cost) { PNP.toast(`Faltam ${cost - p.res.E} de Energia para chegar lá (custo ${cost}).`); return false; }
     let steps = PNP.rawSteps(p, i); if (p.up.botas1) steps = Math.ceil(steps / 2);
     p.freeLeft = Math.max(0, (p.freeLeft || 0) - steps);
-    p.res.E -= cost; p.pos = PNP.cellRC(i);
+    p.res.E -= cost; p.pos = PNP.cellRC(i); p.entered = true;
     PNP.log(`${p.name} andou até o espaço ${i + 1} (custo ${cost} de Energia).`); PNP.save(); return true;
   };
   PNP.leaveField = function () { const p = PNP.curPlayer(); p.pos = null; PNP.log(`${p.name} voltou à zona neutra.`); PNP.save(); };
@@ -3402,7 +3403,7 @@ window.PNP = window.PNP || {};
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13b (captura sem andar)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13d (primeira entrada grátis)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -3575,7 +3576,7 @@ window.PNP = window.PNP || {};
     const cur = o.cur, st = ['fcell', o.card ? 'occ' : 'vazio', o.sel ? 'sel' : '', /zone/.test(o.cls) ? 'zone' : '', /path/.test(o.cls) ? 'path' : '', /reachable/.test(o.cls) ? 'reachable' : '', here.length ? 'here' : ''].join(' ');
     let bar = '', foot = o.mine ? (o.steps === 0 ? 'aqui' : 'andar ' + o.mc) : '';
     if (o.sel && o.mine) {
-      if (o.card) { const ok = o.plan && o.plan.ok; bar = `<span class="cbar"><button class="cfm${ok ? '' : ' dis'}" data-a="capture" title="${ok ? 'Confirmar a captura desta carta' : (o.plan ? o.plan.why : '')}">Confirmar captura</button><button class="cfx" data-a="cell" data-i="${i}" title="Cancelar">×</button></span>`; if (!ok && o.plan) foot = `<span class="why">${o.plan.why}</span>`; }
+      if (o.card) { const ok = o.plan && o.plan.ok; const okm = o.steps !== 0 && o.vp.res.E >= o.mc; bar = `<span class="cbar"><button class="cfm${ok ? '' : ' dis'}" data-a="capture" title="${ok ? 'Confirmar a captura desta carta' : (o.plan ? o.plan.why : '')}">Capturar</button>${o.steps === 0 ? '' : `<button class="cfm${okm ? '' : ' dis'}" data-a="move" title="${okm ? 'Andar até este espaço' : 'Energia insuficiente para andar até aqui'}">Andar até aqui</button>`}<button class="cfx" data-a="cell" data-i="${i}" title="Cancelar">×</button></span>`; if (!ok && o.plan) foot = `<span class="why">${o.plan.why}</span>`; }
       else { const ok = o.vp.res.E >= o.mc; bar = `<span class="cbar"><button class="cfm${ok ? '' : ' dis'}" data-a="move" title="Confirmar o passo">Confirmar andar</button><button class="cfx" data-a="cell" data-i="${i}" title="Cancelar">×</button></span>`; if (!ok) foot = '<span class="why">Energia insuficiente para andar</span>'; }
     }
     const pawns = here.map(p => SK.pawn(p, cur && cur.id === p.id)).join('');
@@ -3733,7 +3734,7 @@ window.PNP = window.PNP || {};
       if (card) {
         const plan = PNP.capturePlan(vp, i, { useQ: U.useQ, bin: !!U.items.binoculos && PNP.hasItem(vp, 'binoculos'), vent: !!U.items.ventilador && PNP.hasItem(vp, 'ventilador'), adapt: !!U.items.adaptador && PNP.hasItem(vp, 'adaptador'), express: !!U.items.express }), ok = plan.ok;
         s = `<div class="ms-card">${SK.card(card, { sel: false })}</div><div class="ms-info"><b>${co} · ${card.name}</b>${ok ? `<p class="ok">Dá para capturar daqui, sem andar.</p><div class="ms-cost">${costs({ cost: plan.need })}</div>` : `<p class="err">${plan.why}</p>`}
-          <div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="capture">Confirmar captura</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`;
+          <div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="capture">Capturar</button>${PNP.rawSteps(vp, i) === 0 ? '' : `<button class="cfm${vp.res.E >= PNP.moveCost(vp, i) ? '' : ' dis'}" data-a="move">Andar até aqui (${PNP.moveCost(vp, i)} Energia)</button>`}<button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`;
       } else { const ok = vp.res.E >= PNP.moveCost(vp, i); s = `<div class="ms-info solo"><b>Espaço ${co}</b><p>${PNP.rawSteps(vp, i) === 0 ? 'Você já está aqui.' : ok ? `Andar até aqui custa ${PNP.moveCost(vp, i)} de Energia.` : 'Energia insuficiente para andar até aqui.'}</p><div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="move">Confirmar andar</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`; }
     }
     /* fazenda: zoom e rolagem */
