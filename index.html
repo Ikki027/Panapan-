@@ -1104,6 +1104,378 @@ body[data-ahr=sombrio][data-season="4"]{--s1:#3e3358;--s2:#5a4c80;--s3:#241c3a;-
   .gm .bc.n2 .o{width:18px;height:18px}
 }
 
+/* ---- d14f: indicação clara da borboleta escolhida para instalar ---- */
+.gm .ibar{margin:10px 0 12px;padding:10px 12px;border:2px solid #8a6420;border-radius:10px;background:linear-gradient(#fbf4e0,#f1e4c2)}
+.gm .ibar.empty{display:flex;gap:10px;align-items:center;font-size:13px;opacity:.85}
+.gm .ibar .ib-h{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;font-size:13.5px}
+.gm .ibar .ib-h b{font-size:15px}
+.gm .ibar.has-sel{border-color:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.28)}
+.gm .ibar.has-sel .ib-h span{color:#14502f}
+.gm .ib-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px}
+.gm .ib-b{all:unset;box-sizing:border-box;position:relative;flex:0 0 132px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px;border-radius:10px;border:2px solid transparent}
+.gm .ib-b .ib-t{position:relative;width:124px;height:116px;border-radius:8px;overflow:hidden}
+.gm .ib-b .ib-t .mc{position:absolute;inset:3px;width:auto}
+.gm .ib-b.on{border-color:#2e8b57;background:rgba(46,139,87,.14);transform:translateY(-2px)}
+.gm .ib-b:not(.on){opacity:.82}
+.gm .ib-badge{font-size:12px;font-weight:700;color:#fff;background:#2e8b57;border-radius:999px;padding:2px 10px}
+.gm .ib-pick{font-size:12px;color:#6b4e1c;border:1px dashed #8a6420;border-radius:999px;padding:1px 10px}
+.gm .tile.free{animation:ibpulse 1.4s ease-in-out infinite;background-image:linear-gradient(rgba(46,139,87,.10),rgba(46,139,87,.10))}
+@keyframes ibpulse{0%,100%{outline-color:rgba(46,139,87,.95)}50%{outline-color:rgba(46,139,87,.35)}}
+.gm .tile .ghost{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:11px;line-height:1.15;color:#0f4a2a;opacity:0;transition:opacity .12s;pointer-events:none;background:rgba(236,250,240,.88)}
+.gm .tile .ghost i{font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.gm .tile.free:hover .ghost,.gm .tile.free:focus .ghost{opacity:1}
+#ipill{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;z-index:62;display:flex;gap:8px;align-items:center;max-width:94vw;background:#14502f;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:13px}
+#ipill .ip-t{opacity:.85}#ipill b{white-space:nowrap}#ipill .ip-h{opacity:.8;font-size:12px}
+#ipill button{all:unset;cursor:pointer;background:#fff;color:#14502f;font-weight:700;border-radius:999px;padding:4px 12px;font-size:12px}
+@media (max-width:760px){
+  #ipill{bottom:124px;font-size:12.5px;padding:6px 6px 6px 12px}#ipill .ip-h{display:none}
+  .gm .ib-b{flex-basis:112px}.gm .ib-b .ib-t{width:104px;height:98px}
+  .gm .tile .ghost{display:none}
+}
+
+/* ---- d14g: cabeçalho compacto no celular ---- */
+.gm .top .ps,.gm .top .mpiles,.gm .top .tapm{display:none}
+@media (max-width:760px){
+  .gm .top{padding:8px 10px 6px!important}
+  .gm .top .ttl{gap:8px;align-items:center}
+  .gm .top .seal{flex:0 0 auto}.gm .top .seal svg{width:30px;height:30px}
+  .gm .top h1{display:flex;flex-direction:column;gap:1px;margin:0;font-size:22px!important;line-height:1.05}
+  .gm .top h1 .sub{font-size:12px!important;white-space:nowrap}
+  .gm .top h1 .sub .s2{display:none}
+  .gm .top .trait{display:flex!important;flex-direction:column;gap:2px;margin:4px 0 5px!important;max-height:none!important;white-space:normal!important;overflow:visible!important;font-size:12.5px!important;line-height:1.3}
+  .gm .top .trait>b{display:none}
+  .gm .top .trait .trb{display:none}
+  .gm .top .trait.open .trb{display:block;order:3;padding-top:3px;border-top:1px dashed rgba(100,70,30,.35)}
+  .gm .top .trait .mod{order:1;display:block;font-size:12.5px}
+  .gm .top .trait .mod .mn{text-decoration:none;font-weight:700;color:#8a3f1c}
+  .gm .top .trait .mpiles{display:block;order:2;font-size:11.5px;opacity:.85}.gm .top .trait .mpiles b{font-weight:700}
+  .gm .top .trait .tapm{display:block;order:4;font-size:10.5px;opacity:.65}
+  .gm .top .trait.open .tapm{display:none}
+  .gm .top .players{display:grid!important;grid-template-columns:repeat(4,1fr);gap:5px;overflow:visible!important;padding:0}
+  .gm .top .players.n2{grid-template-columns:repeat(2,1fr)}.gm .top .players.n3{grid-template-columns:repeat(3,1fr)}
+  .gm .top .ptab{min-height:38px!important;padding:2px 6px!important;font-size:12.5px!important;gap:4px;justify-content:center;min-width:0}
+  .gm .top .ptab .pn{display:none}.gm .top .ptab .ps{display:inline;font-weight:700}
+  .gm .top .ptab i{width:10px;height:10px}.gm .top .ptab em{font-size:12px}.gm .top .ptab em svg{width:15px;height:15px}
+}
+@media (max-width:760px){
+  .gm .top .seal{width:42px!important;height:42px!important;min-width:0!important;padding:0!important;margin:0!important;border-width:2px!important}
+  .gm .top .seal svg{width:30px!important;height:30px!important}
+  .gm .top h1{font-size:21px!important}
+  .gm .top .trait .tapm{display:none!important}
+  .gm .top .trait .mod::after{content:' ▾';color:#8a6420}.gm .top .trait.open .mod::after{content:' ▴'}
+  .gm .top .trait{margin:3px 0 4px!important;gap:1px}
+  .gm .top .trait .mpiles{font-size:11px}
+  .gm .top .players{gap:4px}
+  .gm .top .ptab{min-height:34px!important}
+}
+@media (max-width:760px){
+  .gm .top{position:relative;padding:6px 10px 5px!important}
+  .gm .top .trait .mpiles{position:absolute;right:12px;top:8px;display:flex!important;flex-direction:column;align-items:flex-end;font-size:10.5px;line-height:1.2;text-align:right;opacity:.9;pointer-events:none}
+  .gm .top .trait .mpiles b{font-size:11px}
+  .gm .top h1{margin-right:96px}
+  .gm .top .ptab{padding:2px 4px!important;gap:3px;font-size:12px!important}
+  .gm .top .ptab em{gap:1px}.gm .top .ptab em svg{width:13px!important;height:13px!important}
+}
+
+/* ---- d14g: selo pequeno nas Crisálidas (sem texto sobre o desenho) ---- */
+.gm .bc .seatag.ico{left:auto;right:5px;bottom:5px;transform:none;width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:17px;line-height:1;font-style:normal;white-space:normal;border-width:1.5px;box-shadow:0 1px 4px rgba(40,20,60,.35)}
+.gm .bc .seatag.ico i{display:none}
+.gm .bc .seatag.ico svg{width:17px;height:17px}
+.gm .bc.n2 .seatag.ico{bottom:5px}
+@media (max-width:760px){
+  .gm .bc .seatag.ico{width:20px;height:20px;right:3px;bottom:3px;font-size:14px}.gm .bc .seatag.ico svg{width:13px;height:13px}
+  .gm .bc.n2>header{display:flex!important;flex-direction:column;align-items:flex-start;gap:0!important;flex-wrap:nowrap!important}
+  .gm .bc.n2>header h3{white-space:nowrap;overflow:hidden;max-width:100%;line-height:1.15}
+  .gm .bc.n2>header .rar,.gm .fgrid .bc.n2 .rar{display:block!important;font-size:8.5px!important;text-transform:uppercase;letter-spacing:.07em;font-style:normal;font-weight:700;margin-top:0;line-height:1.1;color:#6b5a3e}
+  .gm .bc.r-rara>header .rar{color:#2f6ea8!important}.gm .bc.r-exotica>header .rar{color:#8b3a9a!important}.gm .bc.r-mitica>header .rar{color:#a06a10!important}.gm .bc.r-crisalida>header .rar{color:#6a4a8a!important}
+}
+@media (max-width:760px){
+  .gm .top .trait{position:static!important}
+  .gm .bc.r-crisalida>header .rar{display:none!important}
+  .gm .bc .sp{width:18px!important;height:18px!important;font-size:11px!important;line-height:18px!important;top:-6px!important;right:-6px!important}
+}
+@media (max-width:760px){
+  #mnav button[data-m="more"]{flex:0 0 56px;display:flex;align-items:center;justify-content:center}
+  #mnav button{font-size:12px!important}
+}
+@media (max-width:760px){
+  .gm .fgrid .bc.r-crisalida.n2 .rar,.gm .bc.r-crisalida.n2>header .rar{display:none!important}
+  .gm .bc.n2>header h3{text-overflow:ellipsis}
+}
+
+/* ---- d14h: produção e captura bem separadas em todas as cartas ---- */
+.gm .bc.n2 .row2{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lb per" "pcs per";align-items:center;column-gap:6px;padding:3px 6px 4px;border-top:1.5px solid rgba(181,138,60,.7)}
+.gm .bc.n2 .row2 .lb{grid-area:lb;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a3e;line-height:1}
+.gm .bc.n2 .row2 .pcs{grid-area:pcs;display:flex;gap:8px;align-items:center}
+.gm .bc.n2 .row2 .per{grid-area:per;align-self:end}
+.gm .bc.n2 .pc{display:inline-flex;align-items:center;gap:3px}
+.gm .bc.n2 .pc .med{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf4,#f6ecd0);border:2.5px solid var(--pcol,#8a6420);box-shadow:0 1px 3px rgba(60,40,10,.3)}
+.gm .bc.n2 .pc .med svg{width:22px;height:22px}
+.gm .bc.n2 .pc b{font-size:22px}
+.gm .bc.n2 .req{display:block;padding:3px 6px 4px;margin:0 -2px;background:linear-gradient(rgba(100,70,30,.13),rgba(100,70,30,.06));border-top:1.5px solid rgba(138,100,32,.55);border-radius:0 0 6px 6px}
+.gm .bc.n2 .req>small{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a3e;margin:0 0 2px;line-height:1}
+.gm .bc.n2 .req .rc{display:flex;flex-wrap:wrap;gap:4px}
+.gm .bc.n2 .req .chip{font-size:14px;padding:1px 7px 1px 4px;border-radius:6px;background:#fffaf0;border:1.5px solid #9b7a3a;display:inline-flex;align-items:center;gap:3px}
+.gm .bc.n2 .req .chip svg{width:17px;height:17px}
+.gm .bc.r-crisalida.n2>header{justify-content:center}
+.gm .bc.r-crisalida.n2>header h3{text-align:center}
+.gm .bc.r-crisalida.n2 .req{margin-top:auto}
+@media (max-width:760px){
+  .gm .bc.n2 .req>small{display:none}
+  .gm .bc.n2 .req{padding:2px 3px 2px;margin:0}
+  .gm .bc.n2 .req .chip{font-size:10.5px;padding:0 3px 0 2px;gap:1px;border-width:1px}
+  .gm .bc.n2 .req .chip svg{width:12px;height:12px}
+  .gm .fgrid .bc.n2 .req{display:block!important}
+  .gm .bc.n2 .row2 .lb{display:none}
+  .gm .bc.n2 .row2{padding:2px 2px 2px;grid-template-areas:"pcs per"}
+  .gm .bc.n2 .pc .med{width:24px;height:24px;border-width:2px}.gm .bc.n2 .pc .med svg{width:15px;height:15px}
+  .gm .fgrid .bc.n2 .pc b{font-size:15px}
+}
+
+/* ---- d14h: cabeçalho do celular com o instrumento celeste (Sol, Lua, eclipse) ---- */
+@media (max-width:760px){
+  .gm .top .celest{display:block!important;position:absolute;right:8px;top:6px;width:104px;margin:0;z-index:5;justify-self:auto}
+  .gm .top .celest .dial{display:block;width:104px;height:52px;border-radius:52px 52px 4px 4px}
+  .gm .top .celest .ev{display:none;position:absolute;right:0;top:56px;width:200px;z-index:30;margin:0;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .gm .top .celest.open .ev{display:block}
+  .gm .top .celest .ev b{font-size:17px}.gm .top .celest .ev small{font-size:12px}
+  .gm .top h1{margin-right:112px!important}
+  .gm .top .trait .mpiles{display:none!important}
+  .gm .top .trait{margin-right:0}
+  .gm .top .players{display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;overflow:visible}
+  .gm .top .brk{display:none!important}
+  .gm .top .ptab{flex:1 1 0;min-height:30px!important;padding:1px 3px!important;font-size:12px!important;border-radius:8px}
+  .gm .top .ptab i{width:9px;height:9px}.gm .top .ptab em svg{width:12px!important;height:12px!important}.gm .top .ptab em{font-size:11.5px}
+  .gm .top .pilew{display:flex!important;flex:0 0 auto;order:0;margin:0!important;padding:2px 5px!important;gap:0;cursor:pointer;min-height:30px;align-items:center}
+  .gm .top .pilew .pile.k-disc,.gm .top .pilew .pile.k-ahr,.gm .top .pilew .pile small{display:none!important}
+  .gm .top .pilew .pile svg{width:24px;height:22px}
+  .gm .top .pilew .pilepop{position:fixed;left:10px;right:10px;top:84px;width:auto;max-height:70vh;overflow:auto;z-index:80}
+  .gm .top .pilew:hover .pilepop,.gm .top .pilew:focus .pilepop,.gm .top .pilew:focus-within .pilepop{display:none}
+  .gm .top .pilew.open .pilepop{display:block}
+}
+@media (max-width:760px){
+  .gm .top .celest{grid-area:auto!important}
+  .gm .fgrid .bc.n2{padding:5px 5px 4px!important}
+  .gm .bc.n2 .row2{grid-template-columns:1fr!important;grid-template-areas:"pcs" "per"!important;row-gap:1px;padding:2px 1px 1px!important}
+  .gm .bc.n2 .row2 .per{justify-self:end;align-self:auto}.gm .bc.n2 .row2 .per svg{width:13px;height:13px}
+  .gm .bc.n2 .pc .med{width:20px!important;height:20px!important;border-width:2px!important}.gm .bc.n2 .pc .med svg{width:13px!important;height:13px!important}
+  .gm .bc.n2 .pc b,.gm .fgrid .bc.n2 .pc b{font-size:13px!important}
+  .gm .bc.n2 .pcs{gap:5px!important}
+  .gm .bc.n2 .req .rc{display:grid!important;grid-template-columns:1fr 1fr;gap:1px 3px}
+  .gm .bc.n2 .req .chip{justify-content:center;width:auto!important}
+}
+@media (max-width:760px){
+  .gm .top .celest{width:88px!important}.gm .top .celest .dial{width:88px!important;height:44px!important;border-radius:44px 44px 4px 4px}
+  .gm .top h1{margin-right:96px!important}.gm .top h1 .sub{font-size:11px!important}
+}
+
+/* ---- d14i: borboleta em destaque, raridade pela moldura, jogador da vez maior, barra fina, fazenda sem nomes ---- */
+.gm .mc .nm{display:none!important}
+.gm .mc.r-crisalida .cst{font-size:11px}
+.gm .mc .ill{flex:1 1 auto}
+.gm .mc .bf{width:calc(100% + 22px);margin:0 -11px}
+.gm .mc .pp{padding-bottom:1px}
+@media (max-width:760px){
+  /* barra de baixo mais fina */
+  #mnav{height:42px!important}
+  #mnav button{font-size:12px!important;min-height:36px!important}
+  #mnav button[data-m="more"]{flex:0 0 46px}#mnav button[data-m="more"] svg{width:21px;height:21px}
+  #mmore{bottom:46px!important}#msheet{bottom:42px!important}#foot{bottom:46px!important}
+  #sheetwrap{margin-bottom:96px!important}
+  /* cartas do campo: desenho é o destaque */
+  .gm .fgrid{gap:7px 6px!important}
+  .gm .fgrid .bc.n2{aspect-ratio:3/4!important;padding:4px 4px 3px!important}
+  .gm .fgrid .bc.n2 .rar,.gm .fgrid .bc.n2>header .rar{display:none!important}
+  .gm .fgrid .bc.n2>header h3{font-size:11px}
+  .gm .fgrid .bc.n2 .ill{flex:1 1 auto;min-height:0}
+  .gm .fgrid .bc.n2 .bf{width:calc(100% + 14px);margin:-3px -7px -3px}
+  .gm .fgrid .bc.n2 .row2{padding:1px 0 0!important;grid-template-areas:"pcs"!important}
+  .gm .fgrid .bc.n2 .row2 .per{display:none}
+  .gm .fgrid .bc.n2 .pc .med{width:16px!important;height:16px!important;border-width:1.5px!important}.gm .fgrid .bc.n2 .pc .med svg{width:10px!important;height:10px!important}
+  .gm .fgrid .bc.n2 .pc b,.gm .fgrid .bc.n2 .pc b{font-size:11px!important}
+  .gm .fgrid .bc.n2 .req{padding:1px 2px!important}
+  .gm .fgrid .bc.n2 .req .rc{grid-template-columns:repeat(3,auto)!important;gap:1px 2px;justify-content:center}
+  .gm .fgrid .bc.n2 .req .chip{font-size:9.5px!important;padding:0 2px 0 1px!important}.gm .fgrid .bc.n2 .req .chip svg{width:10px!important;height:10px!important}
+  /* moldura por raridade (sem texto) */
+  .gm .fgrid .bc.r-comum.n2{box-shadow:inset 0 0 0 1px rgba(120,100,70,.5)}
+  .gm .fgrid .bc.r-rara.n2{box-shadow:inset 0 0 0 2.5px #2f6ea8,inset 0 0 0 4px #fff7,0 0 0 1.5px #2f6ea8}
+  .gm .fgrid .bc.r-exotica.n2{box-shadow:inset 0 0 0 2.5px #8b3a9a,inset 0 0 0 4.5px #e2b84a,0 0 0 2px #8b3a9a,0 0 8px 1px rgba(139,58,154,.55)}
+  .gm .fgrid .bc.r-mitica.n2{box-shadow:inset 0 0 0 2.5px #d9a520,inset 0 0 0 4.5px #fff3c0,0 0 0 2px #b8860b,0 0 10px 2px rgba(240,190,60,.8)}
+  .gm .fgrid .bc.n2 .o,.gm .fgrid .bc.n2 .d{display:none}
+  /* ficha ampliada: raridade por escrito só aqui */
+  #msheet .ms-card{flex:0 0 52%!important;max-width:230px}
+  #msheet .bc.n2 .rar{display:block!important}
+  /* jogadores: o da vez é maior */
+  .gm .top .players{align-items:stretch}
+  .gm .top .ptab{flex:1 1 0;transition:flex-grow .4s ease;min-height:26px!important;font-size:11px!important;opacity:.85}
+  .gm .top .ptab.turn{flex:2.6 1 0;min-height:34px!important;font-size:14px!important;opacity:1;animation:pgrow .45s ease-out}
+  .gm .top .ptab.turn .pn{display:inline!important;white-space:nowrap}.gm .top .ptab.turn .ps{display:none!important}
+  .gm .top .ptab.turn i{width:12px;height:12px}.gm .top .ptab.turn em{font-size:13px}
+  @keyframes pgrow{from{flex-grow:1}to{flex-grow:2.6}}
+  /* cabeçalho: texto nunca entra no desenho */
+  .gm .top h1 .sub{white-space:normal!important;display:flex!important;flex-wrap:wrap;gap:0 4px;max-width:100%}
+  .gm .top h1{margin-right:98px!important}
+  /* fazenda: só imagem e recurso */
+  .gm .fgrid2 .mc .bf{width:calc(100% + 18px);margin:0 -9px}
+}
+@media (max-width:760px){.gm .fgrid .bc.n2 .ill{overflow:hidden!important}.gm .fgrid .bc.n2 .bf{width:calc(100% + 4px)!important;margin:-2px -2px!important}}
+.gm .fgrid2 .mc:not(.r-crisalida) .pp{position:absolute;right:2px;bottom:2px;z-index:3}
+.gm .fgrid2 .mc:not(.r-crisalida) .ill{position:absolute;inset:2px 0 0 0}
+.gm .fgrid2 .mc:not(.r-crisalida) .bf{width:calc(100% + 8px);margin:0 -4px;max-height:100%}
+/* d14i-2: cores de borda no celular: comum sem, rara azul, exótica dourada, mítica e crisálida roxa */
+@media (max-width:760px){
+  .gm .fgrid .bc.r-comum.n2{box-shadow:none!important}
+  .gm .fgrid .bc.r-rara.n2{box-shadow:inset 0 0 0 2px #2f6ea8,0 0 0 1px #2f6ea8!important}
+  .gm .fgrid .bc.r-exotica.n2{box-shadow:inset 0 0 0 2px #e2b01c,0 0 0 1px #e2b01c!important}
+  .gm .fgrid .bc.r-mitica.n2,.gm .fgrid .bc.r-crisalida.n2{box-shadow:inset 0 0 0 2px #7b3fa0,0 0 0 1px #7b3fa0!important}
+}
+@media (max-width:760px){.gm .fgrid .bc.r-comum.n2{border-color:transparent!important}.gm .fgrid .bc.r-comum.n2 .fr{border-color:transparent!important;box-shadow:none!important}.gm .fgrid .bc.r-comum.n2::after{border-image:none!important;border-color:transparent!important}}
+/* d14j: selo dia/noite, ícones sem moldura, topo com um só jogador */
+.gm .bc .pbadge{display:none}
+@media (max-width:760px){
+  .gm .bc.n2 .pbadge{display:block;position:absolute;right:1px;top:1px;width:19px;height:19px;z-index:4;filter:drop-shadow(0 0 1.5px #fff)}
+  .gm .bc.n2 .pbadge svg{width:100%;height:100%;display:block}
+  #msheet .bc.n2 .pbadge{width:30px;height:30px}
+  .gm .bc.n2 .row2 .per{display:none!important}
+  .gm .bc.n2 .row2{grid-template-areas:"pcs"!important}
+  .gm .bc.n2 .pc .med{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0}
+  .gm .bc.n2 .pc .med svg{width:17px!important;height:17px!important}
+  .gm .fgrid .bc.n2 .pc .med svg{width:15px!important;height:15px!important}
+  .gm .bc.n2 .pc b,.gm .fgrid .bc.n2 .pc b{font-size:14px!important}
+  .gm .bc.n2 .pc{gap:1px}
+  .gm .bc.n2 .req{background:none!important;border-top:1px solid rgba(138,100,32,.35)!important}
+  .gm .bc.n2 .req .chip,.gm .fgrid .bc.n2 .req .chip{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;font-size:12px!important;font-weight:700}
+  .gm .bc.n2 .req .chip svg,.gm .fgrid .bc.n2 .req .chip svg{width:12px!important;height:12px!important}
+  .gm .fgrid .bc.n2 .req .rc{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 4px}
+  #msheet .bc.n2 .pc .med svg{width:22px!important;height:22px!important}#msheet .bc.n2 .pc b{font-size:20px!important}
+  #msheet .bc.n2 .req .chip{font-size:15px!important}#msheet .bc.n2 .req .chip svg{width:16px!important;height:16px!important}
+  /* topo: só o jogador em foco; toque abre a lista */
+  .gm .top .players .ptab{display:none!important}
+  .gm .top .players .ptab.on{display:flex!important;flex:1 1 auto;min-height:34px!important;font-size:14px!important;opacity:1;animation:none}
+  .gm .top .players .ptab.on .pn{display:inline!important}.gm .top .players .ptab.on .ps{display:none!important}
+  .gm .top .players .ptab.on::after{content:'▾';margin-left:auto;color:#8a6420}
+  .gm .top .players.open{flex-wrap:wrap!important}
+  .gm .top .players.open .ptab{display:flex!important;flex:1 1 40%;min-height:34px!important;font-size:13px!important;opacity:1;animation:none}
+  .gm .top .players.open .ptab .pn{display:inline!important}.gm .top .players.open .ptab .ps{display:none!important}
+  .gm .top .players.open .pilew{flex:0 0 auto}
+}
+@media (max-width:760px){.gm .top h1 .sub{display:block!important;white-space:normal!important;line-height:1.25}.gm .top h1 .sub>span{display:inline}}
+/* d14k */
+@media (max-width:760px){
+  .gm .bc.n2>header{display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px!important;flex-wrap:nowrap!important}
+  .gm .bc.n2>header h3{flex:1 1 auto;min-width:0}
+  .gm .bc.n2 .pbadge{position:static!important;flex:0 0 auto;width:15px!important;height:15px!important;filter:none}
+  #msheet .bc.n2 .pbadge{width:24px!important;height:24px!important}
+  .gm .fgrid .bc.n2{overflow:hidden}
+  .gm .fgrid .bc.n2 .req .rc{flex-wrap:nowrap!important;gap:0 3px!important;justify-content:center}
+  .gm .fgrid .bc.n2 .req .chip{font-size:10.5px!important;padding:0!important;gap:1px!important;white-space:nowrap}
+  .gm .fgrid .bc.n2 .req .chip svg{width:10px!important;height:10px!important}
+  .gm .fgrid .bc.n2 .pc .med svg{width:12px!important;height:12px!important}
+  .gm .fgrid .bc.n2 .pc b{font-size:12px!important}
+  #msheet .bc.n2 .req .rc{flex-wrap:wrap!important}
+  /* balão do jogador se adapta ao nome */
+  .gm .top .players{justify-content:flex-start}
+  .gm .top .players .ptab.on{flex:0 1 auto!important;width:auto;max-width:calc(100% - 66px);padding:1px 10px 1px 6px!important}
+  .gm .top .players .ptab.on .pn{display:inline-block!important;max-width:150px;overflow:hidden;white-space:nowrap}
+  .gm .top .players .ptab.on::after{margin-left:4px}
+  .gm .top .players.open .ptab{flex:0 1 auto!important}
+}
+@media (max-width:760px){
+  .gm .fgrid .bc.n2::after{border-image:none!important;border-color:transparent!important}
+  .gm .fgrid .bc.n2{border-color:transparent!important}
+  .gm .fgrid .bc.r-rara.n2{box-shadow:inset 0 0 0 3px #2f6ea8!important}
+  .gm .fgrid .bc.r-exotica.n2{box-shadow:inset 0 0 0 3px #e2b01c!important}
+  .gm .fgrid .bc.r-mitica.n2,.gm .fgrid .bc.r-crisalida.n2{box-shadow:inset 0 0 0 2px #7b3fa0!important}
+  .gm .fgrid .bc.n2 .fr{inset:2px}
+}
+/* d14m: faixa de baixo compacta, uma só linha divisória, símbolos de tamanho único */
+.gm .bc.n2 .row2{border-top:0!important;padding:2px 6px 3px!important;margin-top:auto}
+.gm .bc.n2 .row2 .lb,.gm .bc.n2 .req>small{font-size:8.5px;letter-spacing:.14em}
+.gm .bc.n2 .pc .med{width:24px!important;height:24px!important;border-width:2px!important}
+.gm .bc.n2 .pc .med svg{width:15px!important;height:15px!important}
+.gm .bc.n2 .pc b{font-size:17px!important}
+.gm .bc.n2 .row2 .pcs{gap:7px}
+.gm .bc.n2 .req{padding:2px 6px 3px!important;border-top:1.5px solid rgba(138,100,32,.55)!important;margin:0 -2px -1px!important}
+.gm .bc.n2 .req .chip{font-size:13px!important;padding:0 6px 0 3px!important}
+.gm .bc.n2 .req .chip svg{width:14px!important;height:14px!important}
+.gm .bc.n2 .req .rc{flex-wrap:nowrap!important;gap:4px}
+.gm .bc.n2 .per{transform:scale(.9)}
+@media (max-width:760px){
+  .gm .fgrid .bc.n2 .row2{padding:1px 1px 1px!important;border-top:0!important}
+  .gm .fgrid .bc.n2 .pc .med{width:auto!important;height:auto!important;border:0!important}
+  .gm .fgrid .bc.n2 .pc .med svg{width:13px!important;height:13px!important}
+  .gm .fgrid .bc.n2 .pc b{font-size:13px!important}
+  .gm .fgrid .bc.n2 .req{padding:2px 1px 1px!important;margin:0!important;border-top:1px solid rgba(138,100,32,.5)!important}
+  .gm .fgrid .bc.n2 .req .chip{font-size:11px!important;padding:0!important}
+  .gm .fgrid .bc.n2 .req .chip svg{width:11px!important;height:11px!important}
+  .gm .fgrid .bc.n2 .req .rc{gap:0 4px!important}
+  .gm .fgrid .bc.n2 .ill{margin-bottom:2px}
+}
+/* d14n: computador: sem molduras nos símbolos, sem textos Produz/Captura/Dia-noite */
+@media (min-width:761px){
+  .gm .bc.n2 .row2 .lb,.gm .bc.n2 .req>small,.gm .bc.n2 .per small{display:none!important}
+  .gm .bc.n2 .pc .med{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0}
+  .gm .bc.n2 .pc .med svg{width:22px!important;height:22px!important}
+  .gm .bc.n2 .pc b{font-size:20px!important}
+  .gm .bc.n2 .row2{padding:6px 10px 4px!important;grid-template-areas:"pcs per"!important}
+  .gm .bc.n2 .row2 .per{align-self:center!important;transform:none}.gm .bc.n2 .row2 .per svg{width:20px;height:20px}
+  .gm .bc.n2 .req{background:none!important;border-top:1.5px solid rgba(138,100,32,.45)!important;padding:6px 10px 8px!important;margin:0!important}
+  .gm .bc.n2 .req .chip{background:none!important;border:0!important;box-shadow:none!important;padding:0 3px!important;font-size:17px!important;font-weight:700}
+  .gm .bc.n2 .req .chip svg{width:18px!important;height:18px!important}
+  .gm .bc.n2 .req .rc{gap:6px 10px}
+}
+/* d14o: computador: símbolos maiores, selo sol/lua igual ao do celular, só o texto "Captura" */
+@media (min-width:761px){
+  .gm .bc.n2>header{display:flex!important;align-items:center;gap:8px}
+  .gm .bc.n2>header h3{flex:1 1 auto;min-width:0}
+  .gm .bc.n2 .pbadge{display:block!important;position:static;flex:0 0 auto;width:28px;height:28px}
+  .gm .bc.n2 .pbadge svg{width:100%;height:100%;display:block}
+  .gm .bc.n2 .row2 .per{display:none!important}
+  .gm .bc.n2 .row2{grid-template-areas:"pcs"!important;padding:8px 12px 6px!important}
+  .gm .bc.n2 .row2 .pcs{gap:16px}
+  .gm .bc.n2 .pc .med svg{width:36px!important;height:36px!important}
+  .gm .bc.n2 .pc b{font-size:32px!important}
+  .gm .bc.n2 .pc{gap:4px}
+  .gm .bc.n2 .req{display:flex!important;align-items:center;gap:12px;padding:7px 12px 9px!important}
+  .gm .bc.n2 .req>small{display:inline-block!important;font-size:13px!important;letter-spacing:.04em;text-transform:none;font-style:italic;color:#6b5a3e;margin:0;flex:0 0 auto}
+  .gm .bc.n2 .req .rc{gap:6px 14px;flex-wrap:wrap}
+  .gm .bc.n2 .req .chip{font-size:22px!important}
+  .gm .bc.n2 .req .chip svg{width:24px!important;height:24px!important}
+}
+/* d14p: sinergia bem visível: conexões energizadas entre cartas, brilho e faíscas subindo */
+.gm .mc.syn{animation:synpulse 1.8s ease-in-out infinite alternate!important;box-shadow:0 0 0 3px #ffe08a,0 0 18px 6px rgba(255,190,40,.85),0 2px 3px rgba(0,0,0,.35)!important}
+@keyframes synpulse{to{box-shadow:0 0 0 3px #fff3c0,0 0 30px 11px rgba(255,200,60,1),0 2px 3px rgba(0,0,0,.35)}}
+.gm .tile.live{z-index:2}
+.gm .lk{z-index:9!important;border-radius:9px!important;background-size:220% 100%!important;box-shadow:0 0 12px 4px rgba(255,185,40,.9),inset 0 0 0 2px #fff6cc!important;animation:lkflow 1s linear infinite}
+.gm .lk.h{right:auto!important;left:-15px!important;top:calc(50% - 8px)!important;width:30px!important;height:16px!important;background-image:linear-gradient(90deg,#ff9f1c,#fff7cf,#ff9f1c)!important}
+.gm .lk.v{bottom:auto!important;top:-15px!important;left:calc(50% - 8px)!important;width:16px!important;height:30px!important;background-size:100% 220%!important;background-image:linear-gradient(#ff9f1c,#fff7cf,#ff9f1c)!important;animation:lkflowv 1s linear infinite}
+@keyframes lkflow{from{background-position:0 0}to{background-position:-220% 0}}
+@keyframes lkflowv{from{background-position:0 0}to{background-position:0 -220%}}
+.gm .spk{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;border-radius:inherit}
+.gm .spk i{position:absolute;bottom:6%;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fff,#ffd45a 60%,transparent 70%);box-shadow:0 0 6px 2px rgba(255,210,80,.9);opacity:0;animation:spkrise 2.6s ease-in infinite}
+.gm .spk i:nth-child(1){left:12%;animation-delay:0s}.gm .spk i:nth-child(2){left:30%;animation-delay:.7s}.gm .spk i:nth-child(3){left:50%;animation-delay:1.4s}.gm .spk i:nth-child(4){left:68%;animation-delay:.35s}.gm .spk i:nth-child(5){left:85%;animation-delay:1.9s}
+@keyframes spkrise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-95px) scale(1.1);opacity:0}}
+@media (max-width:760px){
+  .gm .lk.h{right:auto!important;left:-11px!important;width:22px!important;height:12px!important;top:calc(50% - 6px)!important}
+  .gm .lk.v{bottom:auto!important;top:-11px!important;height:22px!important;width:12px!important;left:calc(50% - 6px)!important}
+  .gm .spk i{width:5px;height:5px}
+}
+/* d14q: ponte exatamente no meio da divisa entre as duas cartas */
+.gm .lk.h{left:calc(-3px - 15px)!important;right:auto!important;top:calc(50% - 8px)!important;width:30px!important;height:16px!important}
+.gm .lk.v{top:calc(-3px - 15px)!important;bottom:auto!important;left:calc(50% - 8px)!important;width:16px!important;height:30px!important}
+@media (max-width:760px){
+  .gm .lk.h{left:calc(-3px - 9px)!important;top:calc(50% - 5px)!important;width:18px!important;height:10px!important}
+  .gm .lk.v{top:calc(-3px - 9px)!important;left:calc(50% - 5px)!important;width:10px!important;height:18px!important}
+}
+/* d14r: ponte singela e exatamente centrada na divisa (a borda de 4px do cartão desloca a origem) */
+.gm .lk{box-shadow:0 0 6px 1px rgba(255,185,40,.8),inset 0 0 0 1px #fff6cc!important;border-radius:6px!important}
+.gm .lk.h{left:-16px!important;right:auto!important;width:16px!important;height:6px!important;top:calc(50% - 3px)!important}
+.gm .lk.v{top:-16px!important;bottom:auto!important;width:6px!important;height:16px!important;left:calc(50% - 3px)!important}
+@media (max-width:760px){
+  .gm .lk.h{left:-14px!important;width:12px!important;height:5px!important;top:calc(50% - 2.5px)!important}
+  .gm .lk.v{top:-14px!important;height:12px!important;width:5px!important;left:calc(50% - 2.5px)!important}
+}
+
 
 </style>
 <script>try{var cl=localStorage.getItem('panapana-skin')==='classic';document.getElementById(cl?'atlas-css':'classic-css').remove();}catch(e){document.getElementById('classic-css').remove();}</script>
@@ -1150,7 +1522,13 @@ window.PNP = window.PNP || {};
     seed: 0,                                    // 0 = aleatória
     seasonLengths: [3, 3, 3, 3],                // manual: 4 estações de 3 rodadas + Ah-Rimã (13 rodadas). A lista de especificação cita inverno com 4; decisão: manual.
     storage: { E: 15, I: 10, M: 10, P: 10 },    // limites de estoque (decisão: Energia 15, demais 10)
-    start: { E: 5, I: 2, M: 0, P: 2 },          // [EXPERIMENTAL] Energia 5 e Minérios 0 vêm do manual; Isca e Pólen iniciais são provisórios
+    start: { E: 8, I: 5, M: 3, P: 5 },          // [EXPERIMENTAL] decisão do Henrique (d14e): Energia 8, Isca 5, Pólen 5, Minério 3
+    // [EXPERIMENTAL, vindos de simulação com 30 partidas de 4 jogadores] ligar/desligar cada ajuste de equilíbrio:
+    rareNoMinEarly: false,                       // [substituída pelas faixas de custo do d14c] raras da primavera/verão trocam Minério por Energia
+    energyForIsca: false,                        // [substituída pelas faixas de custo do d14c] raras e exóticas trocam Isca por Energia
+    winterKeepGarden: true,                     // o Pólen do jardim não entra na redução pela metade do inverno
+    rarePeriodSingle: true,                     // [EXPERIMENTAL] raras só de dia ou só de noite (só as comuns ficam ativas nos dois períodos); false = como antes (parte das raras mistas)
+    costIscaShare: 0.3,                         // [EXPERIMENTAL] parte livre do custo de raras e exóticas: chance de cada unidade ser Isca (o resto é Pólen); a Isca é escassa
     cargo: 3,                                   // capacidade do transporte (manual)
     gardenPollen: 1,                            // produção natural do jardim (manual)
     heatNeed: 3,                                // [EXPERIMENTAL] Aquecimento que protege do inverno
@@ -1247,23 +1625,32 @@ window.PNP = window.PNP || {};
   /* Composição do baralho de borboletas (Pontos em aberto, proposta atual):
    * por afinidade e estação: [comuns, raras]. As exóticas vêm das famílias abaixo. */
   PNP.COMPOSITION = {
-    Maré: [[3, 3], [1, 4], [0, 4], [0, 1]], Seiva: [[5, 1], [5, 1], [0, 1], [0, 3]],
-    Faísca: [[5, 2], [4, 1], [4, 3], [0, 4]], Âmbar: [[2, 1], [3, 1], [5, 2], [0, 4]],
+    Maré: [[3, 3], [1, 4], [0, 4], [0, 1]], Seiva: [[4, 1], [4, 1], [0, 1], [0, 3]],
+    Faísca: [[4, 2], [3, 1], [4, 3], [0, 4]], Âmbar: [[4, 1], [5, 1], [5, 2], [0, 4]],
     Sopro: [[2, 1], [1, 4], [0, 2], [0, 1]], Brasa: [[1, 1], [0, 0], [1, 0], [0, 1]]
   };
   /* Famílias de exóticas (nomes do manual) e quantas entram em cada estação. */
   PNP.FAMILIES = [
-    ['Maré', 'Seiva', [0, 0, 3, 0], 'Lotusaquaflora'], ['Maré', 'Faísca', [1, 0, 0, 2], 'Nuvemquazitra'],
-    ['Maré', 'Âmbar', [0, 0, 1, 0], 'Coralaqualita'], ['Maré', 'Sopro', [0, 0, 0, 1], 'Brumáquazef'],
-    ['Seiva', 'Faísca', [0, 0, 1, 0], 'Estelaflorazitra'], ['Seiva', 'Âmbar', [0, 0, 0, 3], 'Raizlitaflora'],
-    ['Seiva', 'Sopro', [0, 0, 1, 1], 'Samambazeflora'], ['Seiva', 'Brasa', [0, 0, 0, 2], 'Rubrafiraflora'],
-    ['Faísca', 'Âmbar', [0, 0, 0, 2], 'Tempestalitazitra'], ['Faísca', 'Sopro', [2, 0, 1, 2], 'Aurazefitra'],
-    ['Faísca', 'Brasa', [0, 2, 0, 0], 'Pirafirazitra'], ['Âmbar', 'Sopro', [0, 3, 0, 0], 'Crislitazef'],
-    ['Âmbar', 'Brasa', [0, 0, 0, 1], 'Safiralita'], ['Sopro', 'Brasa', [0, 0, 1, 2], 'Fumazefira']
+    ['Maré', 'Seiva', [0, 0, 3, 0], 'aquaflora', ['Lis', 'Alga', 'Junco', 'Ninfa', 'Lotus']], ['Maré', 'Faísca', [1, 0, 0, 2], 'aquazitra', ['Orva', 'Nuvem', 'Cinti', 'Prisma', 'Gelo']],
+    ['Maré', 'Âmbar', [0, 0, 1, 0], 'aqualita', ['Coral', 'Perola', 'Sal', 'Marfim']], ['Maré', 'Sopro', [0, 0, 0, 1], 'aquazef', ['Bruma', 'Nebli', 'Espuma', 'Maresia']],
+    ['Seiva', 'Faísca', [0, 0, 1, 0], 'florazitra', ['Fada', 'Vaga', 'Estrela', 'Brilho']], ['Seiva', 'Âmbar', [0, 0, 0, 3], 'litaflora', ['Raiz', 'Cipo', 'Cera', 'Casca', 'Musgo']],
+    ['Seiva', 'Sopro', [0, 0, 1, 1], 'zeflora', ['Samamba', 'Folha', 'Broto', 'Pluma']], ['Seiva', 'Brasa', [0, 0, 0, 2], 'firaflora', ['Rubra', 'Ardo', 'Cinza', 'Fagu']],
+    ['Faísca', 'Âmbar', [0, 0, 0, 2], 'litazitra', ['Rela', 'Trova', 'Raio', 'Cente']], ['Faísca', 'Sopro', [2, 0, 1, 2], 'zefitra', ['Aura', 'Lumi', 'Albor', 'Celes', 'Cometa']],
+    ['Faísca', 'Brasa', [0, 2, 0, 0], 'firazitra', ['Pira', 'Sol', 'Igni', 'Chispa']], ['Âmbar', 'Sopro', [0, 3, 0, 0], 'litazef', ['Cris', 'Opa', 'Quar', 'Cobre']],
+    ['Âmbar', 'Brasa', [0, 0, 0, 1], 'firalita', ['Safi', 'Rubi', 'Topa', 'Citri']], ['Sopro', 'Brasa', [0, 0, 1, 2], 'zefira', ['Fuma', 'Cinza', 'Vapo', 'Calda']]
   ];
 
   /* Sílabas para nomes originais de comuns e raras, sempre fechados com o sufixo da afinidade. */
   PNP.SYLLABLES = ['Bru', 'Cor', 'Ler', 'Nim', 'Tau', 'Vel', 'Kai', 'Sor', 'Pel', 'Mur', 'Dae', 'Ila', 'Oru', 'Fen', 'Gal', 'Hex', 'Jun', 'Lum', 'Nox', 'Qui', 'Ras', 'Syl', 'Tor', 'Ulo', 'Wyn', 'Xan', 'Yrr', 'Zel', 'Amb', 'Bel', 'Cyr', 'Dov', 'Eri', 'Fio', 'Gri', 'Hal', 'Iko', 'Jao', 'Kel', 'Lis', 'Mor', 'Nea', 'Oli', 'Pru', 'Rin', 'Sam', 'Tyr', 'Uri', 'Vor', 'Zia'];
+  /* Radicais com sentido (d14l): nome de comum/rara = radical + sufixo da afinidade. */
+  PNP.STEMS = {
+    Brasa: ['Cinza', 'Chama', 'Lava', 'Magma', 'Tiza', 'Rubra', 'Ocre', 'Vulca', 'Fagu', 'Ardo', 'Carva', 'Auro', 'Ruiva', 'Torra', 'Sirio', 'Cratera', 'Ember'],
+    Maré: ['Onda', 'Orva', 'Gota', 'Lagu', 'Delta', 'Espuma', 'Mare', 'Coral', 'Cascata', 'Poca', 'Fonte', 'Alga', 'Riacho', 'Brisa', 'Lago'],
+    Âmbar: ['Opa', 'Crista', 'Safi', 'Rubi', 'Topa', 'Quartzo', 'Jade', 'Pedra', 'Cobre', 'Ouro', 'Prata', 'Gema', 'Rocha', 'Basalto', 'Mica', 'Onixo', 'Berilo', 'Granito', 'Turquesa', 'Amba'],
+    Sopro: ['Brisa', 'Vento', 'Aura', 'Pluma', 'Sopra', 'Raja', 'Venta', 'Nebli', 'Asa', 'Eter', 'Ceu', 'Leve', 'Bruma', 'Ciclo', 'Turbi', 'Voa'],
+    Seiva: ['Lotus', 'Musgo', 'Folha', 'Broto', 'Ramo', 'Raiz', 'Cipo', 'Vinha', 'Hera', 'Trevo', 'Orquide', 'Jasmi', 'Rosa', 'Lirio', 'Petala', 'Semente', 'Mata', 'Relva', 'Fruta', 'Bambu'],
+    Faísca: ['Raio', 'Brilho', 'Luz', 'Estrela', 'Relam', 'Cente', 'Fulgo', 'Lume', 'Aurora', 'Prisma', 'Neon', 'Lampe', 'Tesla', 'Volta', 'Arco', 'Eletra', 'Clara']
+  };
   PNP.EPITHETS = ['Alva', 'Rubra', 'Dourada', 'Lunar', 'Veloz', 'Rara', 'Mansa', 'Antiga', 'Funda', 'Clara'];
   /* As 15 míticas. kind: 'sazonal' (fortes, nascem de Crisálida sazonal) ou 'comum' (fracas, viradas na própria carta).
    * Todas têm o elemento Arcano (sem produtividade nem sinergia), exceto Sostária (Brasa, Maré e Sopro).
@@ -1374,13 +1761,21 @@ window.PNP_AJUSTES_PADRAO = {};
     return arr;
   };
   const cap = s => s[0].toUpperCase() + s.slice(1);
+  const join = (stem, suf) => { stem = stem.toLowerCase(); if (stem[stem.length - 1] === suf[0]) stem = stem.slice(0, -1); return cap(stem + suf); };
 
   /* Custos provisórios por raridade (padrões do manual, seção 6):
    * comum: Iscas, Energia, Pólen (nunca Minérios) | rara: também Minérios em algumas | exótica: qualquer, com mais. */
+  let ISCA_SHARE = 0.5;                                  // chance de cada unidade livre de custo (rara/exótica) ser Isca em vez de Pólen
   let COST_ADJ = { comum: 0, rara: 0, exotica: 0 };      // ajuste de custo por raridade (aba Jogo → Ajustes)
   function makeCost(rar, r) {
     const c = makeCost0(rar, r), d = COST_ADJ[rar] | 0;
     if (d) for (const k of Object.keys(c)) c[k] = Math.max(1, c[k] + d);
+    return c;
+  }
+  /* Ajustes de equilíbrio (cfg.rareNoMinEarly / cfg.energyForIsca): trocam Minério ou Isca por Energia nas raras e exóticas. */
+  function adjRare(c, s, cfg, exo) {
+    if (cfg && cfg.rareNoMinEarly && s <= 1 && c.M && !exo) { c.E = (c.E || 0) + c.M; delete c.M; }
+    if (cfg && cfg.energyForIsca && c.I) { c.E = (c.E || 0) + c.I; delete c.I; }
     return c;
   }
   function makeCost0(rar, r) {
@@ -1388,30 +1783,44 @@ window.PNP_AJUSTES_PADRAO = {};
       const v = r();
       return v < 0.34 ? { I: 2 } : v < 0.67 ? { P: 2 } : { I: 1, P: 1 };
     }
-    const pool = ['I', 'E', 'P', 'M'];
-    const pick = PNP.shuffle([...pool], r);
-    const n = rar === 'rara' ? (r() < 0.5 ? 2 : 3) : 3;
-    if (rar === 'exotica' && !pick.slice(0, n).includes('M')) pick[n - 1] = 'M';
-    if (rar === 'rara' && r() < 0.35 && !pick.slice(0, n).includes('M')) pick[n - 1] = 'M';
-    const cost = {};
-    if (rar === 'rara') pick.slice(0, n).forEach(k => cost[k] = 1 + (r() < 0.4 ? 1 : 0));
-    else pick.slice(0, n).forEach(k => cost[k] = 1 + (r() < 0.55 ? 1 : 0) + (r() < 0.15 ? 1 : 0));
+    // Faixas de custo por raridade (decisão do Henrique, d14c). Total = soma das unidades de recurso.
+    //   Rara: 3 a 4 no total, só Isca, Pólen e Energia (Energia opcional e sempre 1), sem Minério.
+    //   Exótica: 4 a 5 no total, Isca, Pólen, Energia e Minério; no máximo 2 de Minério e 2 de Energia; sempre pelo menos 1 de Isca ou Pólen.
+    const cost = {}, add = (k, n) => { if (n > 0) cost[k] = (cost[k] || 0) + n; };
+    const spread = n => { for (let i = 0; i < n; i++) add(r() < ISCA_SHARE ? 'I' : 'P', 1); };
+    if (rar === 'rara') {
+      const T = r() < 0.5 ? 3 : 4, e = r() < 0.5 ? 1 : 0;
+      add('E', e); spread(T - e);
+    } else {
+      const T = r() < 0.5 ? 4 : 5;
+      let m = r() < 0.25 ? 0 : (r() < 0.67 ? 1 : 2), e = r() < 0.4 ? 0 : (r() < 0.7 ? 1 : 2);
+      while (T - m - e < 1) { if (e > 0) e--; else m--; }
+      add('M', m); add('E', e); spread(T - m - e);
+      if (cost.M && cost.E && cost.I && cost.P) {   // regra do Henrique (d14l): nenhuma carta exige os quatro recursos
+        const from = cost.I <= cost.P ? 'I' : 'P', to = from === 'I' ? 'P' : 'I'; cost[to] += cost[from]; delete cost[from];
+      }
+    }
     return cost;
   }
 
   /* Constrói as 4 camadas (uma por estação). Cada carta:
    * { id, name, rar, aff:[..], prod:{aff:n}, period:'dia'|'noite'|'misto', cost:{R:n}, layer, special:null } */
   PNP.buildLayers = function (seed, cfg) {
+    ISCA_SHARE = (cfg && typeof cfg.costIscaShare === 'number') ? cfg.costIscaShare : 0.5;
     COST_ADJ = Object.assign({ comum: 0, rara: 0, exotica: 0 }, (cfg && cfg.costAdj) || {});
     const r = PNP.rng(seed + 101), names = new Set(); let id = 0;
     const pool = PNP.shuffle([...PNP.SYLLABLES], r); let sp = 0;
     const syl = () => pool[(sp++) % pool.length];
+    const stemPool = {}, famK = {};
+    for (const a of PNP.AFF) stemPool[a] = PNP.shuffle([...PNP.STEMS[a]], r);
+    const stemI = {};
+    const stemOf = a => { const i = stemI[a] = (stemI[a] || 0); stemI[a]++; return stemPool[a][i % stemPool[a].length]; };
     const species = {};
     for (const a of PNP.AFF) {
       species[a] = [];
       for (let k = 0; k < PNP.COMMON_SPECIES_PER_AFF; k++) {
-        let nm; do { nm = syl() + PNP.SUFFIX[a]; } while (names.has(nm));
-        names.add(nm); species[a].push({ name: cap(nm), cost: makeCost('comum', r) });
+        let nm; do { nm = join(stemOf(a), PNP.SUFFIX[a]); } while (names.has(nm));
+        names.add(nm); species[a].push({ name: nm, cost: makeCost('comum', r) });
       }
     }
     const layers = [];
@@ -1424,19 +1833,19 @@ window.PNP_AJUSTES_PADRAO = {};
           layer.push({ name: sp0.name, rar: 'comum', aff: [a], prod: { [a]: 1 }, period: 'misto', cost: { ...sp0.cost }, special: null });
         }
         for (let k = 0; k < ra; k++) {
-          let nm; do { nm = cap(syl() + syl().toLowerCase() + PNP.SUFFIX[a]); } while (names.has(nm));
+          let nm, tr = 0; do { nm = join(stemOf(a), PNP.SUFFIX[a]); if (++tr > 40) nm = join(stemOf(a) + syl().toLowerCase(), PNP.SUFFIX[a]); } while (names.has(nm));
           names.add(nm);
-          layer.push({ name: nm, rar: 'rara', aff: [a], prod: { [a]: 2 }, period: r() < 0.5 ? 'misto' : (r() < 0.5 ? 'dia' : 'noite'), cost: makeCost('rara', r), special: null });
+          layer.push({ name: nm, rar: 'rara', aff: [a], prod: { [a]: 2 }, period: (cfg && cfg.rarePeriodSingle === false) ? (r() < 0.5 ? 'misto' : (r() < 0.5 ? 'dia' : 'noite')) : (r() < 0.5 ? 'dia' : 'noite'), cost: adjRare(makeCost('rara', r), s, cfg), special: null });
         }
       }
-      for (const [a, b, cnt, fam] of PNP.FAMILIES) {
+      for (const [a, b, cnt, ending, stems] of PNP.FAMILIES) {
         for (let k = 0; k < cnt[s]; k++) {
           let nm, t = 0;
-          do { nm = fam + ' ' + PNP.EPITHETS[Math.floor(r() * PNP.EPITHETS.length)]; t++; } while (names.has(nm) && t < 40);
+          do { nm = join(stems[(famK[ending] = (famK[ending] || 0) + 1) - 1 < stems.length ? famK[ending] - 1 : Math.floor(r() * stems.length)], ending); t++; if (names.has(nm) && t > 3) nm = join(stems[Math.floor(r() * stems.length)] + syl().toLowerCase(), ending); } while (names.has(nm) && t < 60);
           names.add(nm);
           const total = r() < 0.6 ? 2 : 3, first = total === 3 && r() < 0.5 ? 2 : 1;
           const prod = total === 2 ? { [a]: 1, [b]: 1 } : { [a]: first, [b]: 3 - first };
-          layer.push({ name: nm, rar: 'exotica', aff: [a, b], prod, period: r() < 0.5 ? 'dia' : 'noite', cost: makeCost('exotica', r), special: null });
+          layer.push({ name: nm, rar: 'exotica', aff: [a, b], prod, period: r() < 0.5 ? 'dia' : 'noite', cost: adjRare(makeCost('exotica', r), s, cfg, true), special: null });
         }
       }
       PNP.shuffle(layer, r);
@@ -1886,7 +2295,7 @@ window.PNP_AJUSTES_PADRAO = {};
     if (s === 2 && gain.M > 0) { gain.M += 1; lines.push('Outono: +1 Minério'); }
     if (s === 3) {
       if (a.heat >= g.cfg.heatNeed) lines.push(`Inverno: protegido (Aquecimento ${a.heat} ≥ ${g.cfg.heatNeed})`);
-      else { for (const k of PNP.RES) gain[k] = Math.floor(gain[k] / 2); lines.push(`Inverno: produção pela metade (Aquecimento ${a.heat}, precisa de ${g.cfg.heatNeed})`); }
+      else { for (const k of PNP.RES) { const gp = (k === 'P' && g.cfg.winterKeepGarden) ? g.cfg.gardenPollen : 0; gain[k] = Math.floor((gain[k] - gp) / 2) + gp; } lines.push(`Inverno: produção pela metade (Aquecimento ${a.heat}, precisa de ${g.cfg.heatNeed})`); }
     }
     if (a.vesp) for (const k of PNP.RES) gain[k] += a.vesp;          // Véspera não sofre queda no inverno
     const F = fx(), idx = g.players.indexOf(p), fl = g.modFlags || {};
@@ -3014,8 +3423,8 @@ window.PNP = window.PNP || {};
       if (!(PNP.skin && PNP.skin.on)) panel += `<div class="btns"><button data-a="move" ${vp.res.E < PNP.moveCost(vp, sel) ? 'class="dis"' : ''}>Andar até aqui</button>${card ? `<button class="pri ${plan.ok ? '' : 'dis'}" data-a="capture">Capturar</button>` : ''}</div></div>`;
     }
     const lure = mine && PNP.hasItem(vp, 'lure') ? `<button data-a="lure" class="${UI.mode === 'lure' ? 'pri' : ''}">${UI.mode === 'lure' ? 'Toque numa fileira do campo…' : 'Usar Lure'}</button>` : '';
-    return `<section class="card-sec"><h2>Campo ${g.cfg.fieldCols}×${g.cfg.fieldRows}</h2>
-      <p class="hint">Toque num espaço para ver o custo de andar e de capturar. Pontos coloridos são pesquisadores. Capturadas aguardam o transporte para a base.</p>
+    return `<section class="card-sec">${SKIN() ? '' : `<h2>Campo ${g.cfg.fieldCols}×${g.cfg.fieldRows}</h2>
+      <p class="hint">Toque num espaço para ver o custo de andar e de capturar. Pontos coloridos são pesquisadores. Capturadas aguardam o transporte para a base.</p>`}
       <div class="${(PNP.skin && PNP.skin.on) ? 'fgrid' : 'field'}" style="--cols:${C}">${cells}</div>
       <div class="neutral">${(PNP.skin && PNP.skin.on) ? '' : '🏠 '}Zona neutra: ${neutral.map(p => (PNP.skin && PNP.skin.on) ? PNP.skin.pawn(p, false, true) : `<span class="tk" style="--pc:${p.color}">${p.name.replace('Jogador ', 'J')}</span>`).join('') || '—'}</div>
       ${panel}
@@ -3099,8 +3508,9 @@ window.PNP = window.PNP || {};
       else info = `<div class="panel"><p>${hc ? (PNP.brasaConflict(vp.farm, r, c, hc) ? '<span class="err">Posição bloqueada: Brasa não pode ficar ao lado de Maré ou Seiva.</span>' : 'Espaço livre: toque para instalar a borboleta escolhida.') : 'Espaço vazio.'}</p></div>`;
     }
     const gain = PNP.production(vp);
-    return `<section class="card-sec"><h2>Fazenda de ${vp.name} (${R}×6)</h2>
+    return `<section class="card-sec">${SKIN() ? '' : `<h2>Fazenda de ${vp.name} (${R}×6)</h2>`}
       ${resBar(vp)}
+      ${SKIN() ? PNP.skin.installBar(vp, UI.hand, mine) : ''}
       ${SKIN() ? '' : `      <div class="gauges">${gauge('🔥 Aquecimento', gz.heat, gz.heatNeed)}${gauge('🌊 Resfriamento', gz.cool, gz.coolNeed)}</div>
       <p class="hint">Aquecimento (Brasas amplificadas por Sopros) protege do inverno. Resfriamento (Maré e Sopro) protege no verão. São indicadores, não recursos.</p>
       <div class="legend"><span class="lg st-inst">sem sinergia</span><span class="lg st-syn">em sinergia, capacidade livre</span><span class="lg st-full">capacidade toda usada</span><span class="lg st-arcano">mítica Arcano</span><span class="lg blocked">bloqueado</span></div>`}
@@ -3109,7 +3519,7 @@ window.PNP = window.PNP || {};
         <ul class="small">${gain.lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`}
       ${chrysPanel(g, vp, mine)}
       ${freedPanel(vp)}
-      <div class="panel"><h3>Base (já chegaram)</h3><div class="hand">${vp.base.map((c, i) => `<div data-a="hand" data-i="${i}">${cardHTML(c, { noCost: true, sel: UI.hand === i })}</div>`).join('') || '<em>Nenhuma. Envie capturas pelo transporte.</em>'}</div></div>
+      ${SKIN() ? '' : `<div class="panel"><h3>Base (já chegaram)</h3><div class="hand">${vp.base.map((c, i) => `<div data-a="hand" data-i="${i}">${cardHTML(c, { noCost: true, sel: UI.hand === i })}</div>`).join('') || '<em>Nenhuma. Envie capturas pelo transporte.</em>'}</div></div>`}
     </section>`;
   }
 
@@ -3403,7 +3813,7 @@ window.PNP = window.PNP || {};
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13d (primeira entrada grátis)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d14r (ponte singela e centrada)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -3422,7 +3832,7 @@ window.PNP = window.PNP || {};
   const cls = c => ['bc', 'r-' + c.rar, 'a-' + ak[c.aff[0]], c.aff[1] ? 'b-' + ak[c.aff[1]] : '', c.rar === 'crisalida' ? (c.kind === 'sazonal' ? 'sz sz-' + c.color : 'crc') : ''].join(' ');
   function card(c) {
     const ill = c.rar === 'crisalida' ? A.chrysalis({ kind: c.kind, season: c.color }) : A.butterfly(c);
-    const tag = c.rar !== 'crisalida' ? '' : c.kind === 'sazonal' ? `<span class="seatag"><i></i>Desabrocha no ${A.SZ[c.color].n}</span>` : `<span class="seatag flip">↻ Vire ao capturar</span>`;
+    const tag = c.rar !== 'crisalida' ? '' : c.kind === 'sazonal' ? `<span class="seatag ico" title="Desabrocha no ${A.SZ[c.color].n}" aria-label="Desabrocha no ${A.SZ[c.color].n}">${A.seasonIcon(c.color, 16)}</span>` : `<span class="seatag ico flip" title="Ao capturar, a carta vira e revela a mítica" aria-label="Vire ao capturar">↻</span>`;
     const abil = c.special ? `<span class="sp" title="Habilidade">✦</span><div class="abil-pop"><b>${c.name}</b>${c.special}</div>` : '';
     if (S.layout === 'B') {
       return `<article class="${cls(c)} lay-b"><h3>${c.name}</h3>
@@ -3434,21 +3844,26 @@ window.PNP = window.PNP || {};
   /* ----- carta refinada: ilustração, nome, produção grande, captura discreta; fundo com os símbolos da afinidade bem suaves ----- */
   const cornG = (pos, col) => `<svg viewBox="0 0 22 22" class="o ${pos}" aria-hidden="true"><g fill="none" stroke="${col}" stroke-width="1.1" stroke-linecap="round"><path d="M2 20V8Q2 2 8 2H20"/><circle cx="9" cy="9" r="2.6"/><path d="M9 6.4V4M9 11.6V14M6.4 9H4M11.6 9H14" stroke-width=".8"/></g></svg>`;
   const bgp = aff => { let o = ''; for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) { const kk = aff[(r + q) % aff.length], x = 4 + q * 25 + (r % 2) * 12.5 + ((r * 7 + q * 3) % 5) * .6, y = 2 + r * 12.4 + ((r * 5 + q * 9) % 7) * .5, rot = ((r * 37 + q * 53) % 50) - 25; o += `<span style="left:${x}%;top:${y}%;transform:rotate(${rot}deg)">${A.affIcon(kk, 34)}</span>`; } return o; };
+  const sunPart = (clip) => `<g${clip ? ' clip-path="url(#pbL)"' : ''}><circle cx="12" cy="12" r="5" fill="#f2a91c" stroke="#a8640c" stroke-width="1"/>${[0,1,2,3,4,5,6,7].map(i => `<path d="M12 2.6v2.6" stroke="#c47a16" stroke-width="1.6" stroke-linecap="round" transform="rotate(${i * 45} 12 12)"/>`).join('')}</g>`;
+  const dnBadge = p => `<span class="pbadge" title="${perTxt(p)}" aria-label="${perTxt(p)}"><svg viewBox="0 0 24 24" aria-hidden="true">${p === 'dia' ? sunPart(false) : p === 'noite' ? '<path d="M15 3.4A8.6 8.6 0 1 0 20.6 15 7 7 0 0 1 15 3.4Z" fill="#dfe5fa" stroke="#4a5280" stroke-width="1.1"/>' : `<defs><clipPath id="pbL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="pbR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs>${sunPart(true)}<g clip-path="url(#pbR)"><circle cx="12" cy="12" r="8.4" fill="#dfe5fa" stroke="#4a5280" stroke-width="1.1"/><circle cx="15.5" cy="9.5" r="1.3" fill="#9aa3cc"/><circle cx="14.5" cy="15.5" r="1" fill="#9aa3cc"/></g><path d="M12 2v20" stroke="#6b5a3e" stroke-width=".7"/>`}</svg></span>`;
   function cardN2(c, ill, tag, abil) {
     const a = c.aff[0], b = c.aff[1], P = PNP.PAL[a] || PNP.PAL.Arcano, Q = PNP.PAL[b || a] || P, rar = c.rar;
     const special = rar === 'crisalida' || rar === 'mitica';
     const bg = special ? '' : b ? `--bg:linear-gradient(160deg,${P.l}55 0%,#fbf4e0 46%,${Q.l}66 100%),linear-gradient(#fbf4e0,#fbf4e0);` : `--bg:linear-gradient(#fbf4e0,${P.l}55),linear-gradient(#fbf4e0,#fbf4e0);`;
     const orns = rar === 'rara' ? ['tl', 'tr', 'bl', 'br'].map(p => `<i class="d ${p}"></i>`).join('') : rar === 'exotica' ? [['tl', P.m], ['tr', Q.m], ['bl', Q.m], ['br', P.m]].map(([p, col]) => cornG(p, col)).join('') : rar === 'mitica' ? ['tl', 'tr', 'bl', 'br'].map(p => cornG(p, '#8a6420')).join('') : '';
-    const prods = c.aff.map(x => c.prod[x] ? `<span class="pc">${A.affIcon(x, 26)}<b>${c.prod[x]}</b></span>` : '').join('');
+    const prods = c.aff.map(x => c.prod[x] ? `<span class="pc" style="--pcol:${(PNP.PAL[x] || P).m}"><i class="med">${A.affIcon(x, 24)}</i><b>${c.prod[x]}</b></span>` : '').join('');
+    const chrys = rar === 'crisalida';
+    const head = chrys ? `<header><h3>Crisálida</h3></header>` : `<header><h3>${c.name}</h3><span class="rar">${RARN[c.rar]}</span>${special ? '' : dnBadge(c.period)}</header>`;
+    const prodRow = chrys ? '' : `<div class="row2"><small class="lb">Produz</small><div class="pcs">${prods || '<span class="pc none">não produz</span>'}</div><span class="per">${A.perIcon(c.period, 16)}<small>${perTxt(c.period)}</small></span></div>`;
     return `<article class="${cls(c)} lay-a n2" style="${bg}--a:${P.m};--b:${Q.m}"><div class="bgp">${bgp(c.aff)}</div><div class="fr"></div>${orns}
-      <header><h3>${c.name}</h3><span class="rar">${RARN[c.rar]}</span></header>
+      ${head}
       <figure class="ill">${ill}${tag}</figure>
-      <div class="row2"><div class="pcs">${prods || '<span class="pc none">não produz</span>'}</div><span class="per">${A.perIcon(c.period, 16)}<small>${perTxt(c.period)}</small></span></div>
-      <div class="req"><small>Captura</small>${costs(c)}</div>${abil}</article>`;
+      ${prodRow}
+      <div class="req"><small>Captura</small><div class="rc">${costs(c)}</div></div>${abil}</article>`;
   }
   const mini = (c, syn, link, tip) => {
     if (c.rar === 'crisalida') { const rd = PNP.chrysReady(c); return `<div class="mc ${cls(c)}${rd ? ' ready' : ''}" title="${c.name} — não produz; ${rd ? 'pronta para desabrochar' : 'aguarda a estação'}">${link}<figure class="ill">${A.chrysalis({ kind: c.kind, season: c.color })}</figure><span class="nm">${c.kind === 'sazonal' ? 'Crisálida ' + PNP.SEASON_NAMES[c.color] : 'Crisálida'}</span><span class="pp"><small class="cst">${rd ? 'pronta ✦' : 'aguarda'}</small></span></div>`; }
-    return `<div class="mc ${cls(c)}${syn ? ' syn' : ''}" title="${c.name} — ${tip}">${link}<figure class="ill">${A.butterfly(c)}</figure><span class="nm">${c.name}</span><span class="pp">${chips(c)}</span></div>`;
+    return `<div class="mc ${cls(c)}${syn ? ' syn' : ''}" title="${c.name} — ${tip}">${link}${syn ? '<span class="spk"><i></i><i></i><i></i><i></i><i></i></span>' : ''}<figure class="ill">${A.butterfly(c)}</figure><span class="nm">${c.name}</span><span class="pp">${chips(c)}</span></div>`;
   };
   const EVENT = {
     'dia-rubedo': ['Rubedo em plena força', 'O sol de Aster domina o céu'],
@@ -3605,10 +4020,10 @@ window.PNP = window.PNP || {};
     return `<header class="top">${A.headerDeco(s, SB ? 'sombrio' : '')}<div class="ttl">
         <div class="seal">${A.seasonIcon(s, 44, SB ? 'sombrio' : '')}</div>
         <div><div class="kick">Atlas de Aster · Folio ${g.round}</div>
-        <h1>${PNP.seasonName(g.round)}<span class="sub">Rodada ${g.round}/${PNP.totalRounds()} · ${SB ? 'rodada final' : PNP.roundInSeason(g.round) + 'ª da estação'} · Mês ${PNP.monthName(g.round)} · ${S.period === 'dia' ? 'Dia' : 'Noite'}</span></h1></div></div>
-      <div class="trait"><b>Estação.</b> ${PNP.SEASON_TRAIT[s]}${m ? ` <span class="mod">${m.name}: ${m.text}</span>` : ''}</div>
+        <h1>${PNP.seasonName(g.round)}<span class="sub"><span class="s1">Rodada ${g.round}/${PNP.totalRounds()}</span><span class="s2"> · ${SB ? 'rodada final' : PNP.roundInSeason(g.round) + 'ª da estação'}</span><span class="s3"> · Mês ${PNP.monthName(g.round)}</span><span class="s4"> · ${S.period === 'dia' ? 'Dia' : 'Noite'}</span></span></h1></div></div>
+      <div class="trait"><b>Estação.</b> <span class="trb">${PNP.SEASON_TRAIT[s]}</span>${m ? ` <span class="mod"><u class="mn">${m.name}:</u> ${m.text}</span>` : ''}<span class="mpiles"><span>Baralho <b>${g.deck.length}</b></span><span>Descarte <b>${g.discard.length}</b></span><span>Ah-Rimã <b>${g.ahrima.length}</b></span></span><small class="tapm">toque para ver a regra da estação</small></div>
       <div class="celest">${dial()}<div class="ev ev-${S.astro}"><b>${ev[0]}</b><small>${ev[1]}</small></div></div>
-      <nav class="players">${g.players.map(p => `<button class="ptab${UI.view === p.id ? ' on' : ''}${cur && cur.id === p.id ? ' turn' : ''}" data-a="view" data-i="${p.id}" style="--pc:${p.color}"><i></i>${p.name}${cur && cur.id === p.id ? ' ●' : ''}<em>${A.resIcon('Q', 19)}${p.q}</em></button>`).join('')}${piles(g)}</nav></header>`;
+      <nav class="players n${g.players.length}">${g.players.map(p => `<button class="ptab${UI.view === p.id ? ' on' : ''}${cur && cur.id === p.id ? ' turn' : ''}" data-a="view" data-i="${p.id}" style="--pc:${p.color}"><i></i><span class="pn">${p.name}</span><span class="ps">${/^Jogador (\d)$/.test(p.name) ? 'J' + p.name.slice(-1) : p.name.slice(0, 7)}</span>${cur && cur.id === p.id ? ' ●' : ''}<em>${A.resIcon('Q', 19)}${p.q}</em></button>`).join('')}${piles(g)}</nav></header>`;
   }
   const TABS = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['estacao', 'Estação'], ['sazonais', 'Sazonais'], ['registro', 'Registro'], ['borb', 'Borboletário'], ['jogo', 'Jogo']];
   const bms = () => `<div id="bms">${TABS.map((t, i) => `<button class="bm bm${i}${PNP.UI.tab === t[0] ? ' on' : ''}" data-a="tab" data-t="${t[0]}"><span>${t[1]}</span></button>`).join('')}</div>`;
@@ -3645,6 +4060,18 @@ window.PNP = window.PNP || {};
         <div class="gline">${A.resIcon('P', 22)}<b>+${cfg.gardenPollen} Pólen</b><small>por rodada, produção natural do jardim</small></div></div></div>`;
   }
 
+  /* Barra "Na base, prontas para instalar": mostra as borboletas que chegaram, qual está escolhida e o que fazer. */
+  SK.installBar = function (vp, hi, mine) {
+    const n = vp.base.length, hc = hi != null ? vp.base[hi] : null;
+    if (!n) return `<div class="ibar empty"><b>Base</b><span>Nenhuma borboleta esperando para ser instalada. Capture e envie pelo transporte.</span></div>`;
+    const tiles = vp.base.map((c, i) => `<button type="button" class="ib-b${hi === i ? ' on' : ''}" data-a="hand" data-i="${i}" title="${c.name}"><div class="tile has ib-t t${i % 4}">${mini(c, false, '', RARN[c.rar] || '')}</div>${hi === i ? '<span class="ib-badge">✔ escolhida</span>' : '<span class="ib-pick">escolher</span>'}</button>`).join('');
+    const msg = !mine ? 'Não é a vez deste jogador.' : hc ? `Instalando <b>${hc.name}</b>. Toque num espaço <u>verde tracejado</u> da fazenda. Toque na mesma borboleta para cancelar.` : 'Toque numa borboleta daqui para escolher, depois toque num espaço livre da fazenda.';
+    return `<div class="ibar${hc ? ' has-sel' : ''}"><div class="ib-h"><b>Na base, prontas para instalar (${n})</b><span>${msg}</span></div><div class="ib-row">${tiles}</div></div>`;
+  };
+  SK.installPill = function (vp, hi, mine) {
+    const hc = hi != null && mine ? vp.base[hi] : null; if (!hc) return '';
+    return `<div id="ipill"><span class="ip-t">Instalando</span><b>${hc.name}</b><span class="ip-h">toque num espaço verde da fazenda</span><button type="button" data-a="hand" data-i="${hi}">cancelar</button></div>`;
+  };
   SK.bench = (vp, gz, gain) => bench({ gain: gain.gain, heat: gz.heat, cool: gz.cool, lines: gain.lines, hn: gz.heatNeed, cn: gz.coolNeed });
   SK.farmGrid = function (vp, a, hc, mine, fsel) {
     const R = vp.farm.length, F = vp.farm; let h = '';
@@ -3655,14 +4082,15 @@ window.PNP = window.PNP || {};
       let inner = '';
       if (cd) {
         const L = (r2, c2) => lv && F[r2] && F[r2][c2] && live(r2, c2) && share(cd, F[r2][c2]);
-        const link = (L(r, c + 1) ? '<i class="lk h"></i>' : '') + (L(r + 1, c) ? '<i class="lk v"></i>' : '');
+        const link = (L(r, c - 1) ? '<i class="lk h"></i>' : '') + (L(r - 1, c) ? '<i class="lk v"></i>' : '');
         inner = mini(cd, lv, link, a.cells[r][c].text);
       } else inner = `<span class="tuft t${(r + c) % 3}"></span>`;
       let ex = '';
       if (!cd && hc && mine) ex = PNP.brasaConflict(F, r, c, hc) ? ' blocked' : ' free';
       if (fsel && fsel.r === r && fsel.c === c) ex += ' sel';
       const terr = vp.terrain && r === R - 1 ? `<small class="terr">${A.resIcon(vp.terrain[c].res, 14)} ${vp.terrain[c].name}</small>` : '';
-      h += `<div class="tile t${t}${cd ? ' has' : ''}${lv ? ' live' : ''}${ex}" data-a="fcell" data-r="${r}" data-c="${c}"><span class="coord">${co}</span>${inner}${terr}</div>`;
+      const ghost = (!cd && hc && mine && /free/.test(ex)) ? `<span class="ghost"><i>instalar</i><b>${hc.name}</b></span>` : '';
+      h += `<div class="tile t${t}${cd ? ' has' : ''}${lv ? ' live' : ''}${ex}" data-a="fcell" data-r="${r}" data-c="${c}"><span class="coord">${co}</span>${inner}${ghost}${terr}</div>`;
     }
     return `<div class="fgrid2">${h}</div>`;
   };
@@ -3716,14 +4144,29 @@ window.PNP = window.PNP || {};
 
   /* ----- celular: barra de abas embaixo, folha de confirmação, zoom da fazenda ----- */
   const MQ = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
-  const MORE = [['estacao', 'Estação'], ['registro', 'Registro'], ['jogo', 'Jogo']];
+  const MORE = [['borb', 'Borboletário'], ['registro', 'Registro'], ['jogo', 'Jogo']];
+  /* Pílula fixa "Instalando <nome>": fica na tela enquanto há uma borboleta escolhida na aba Fazenda (fora do livro, para o fixed funcionar). */
+  /* No celular, reduz o nome de cada carta até caber numa linha só. */
+  function fitNames() {
+    if (!MQ.matches) return;
+    document.querySelectorAll('.gm .bc.n2>header h3,.gm .top .players .ptab.on .pn').forEach(h => {
+      h.style.fontSize = ''; let f = parseFloat(getComputedStyle(h).fontSize) || 12, n = 0;
+      while (h.scrollWidth > h.clientWidth + 1 && f > 6 && n++ < 24) { f -= 0.5; h.style.fontSize = f + 'px'; }
+    });
+  }
+  function pillLayer(g, vp) {
+    const old = document.getElementById('ipill'); if (old) old.remove();
+    const U = PNP.UI, cur = g.over ? null : PNP.curPlayer(), mine = cur && vp && cur.id === vp.id;
+    if (U.tab !== 'fazenda' || U.hand == null || !mine || !vp.base[U.hand]) return;
+    document.body.insertAdjacentHTML('beforeend', SK.installPill(vp, U.hand, mine));
+  }
   function mobileLayer(g, vp) {
     const U = PNP.UI, on = MQ.matches;
     document.body.classList.toggle('mob', on);
     let nav = document.getElementById('mnav'), more = document.getElementById('mmore'), sh = document.getElementById('msheet');
     if (!on) { [nav, more, sh].forEach(x => x && x.remove()); return; }
-    const T = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['borb', 'Borboletário'], ['sazonais', 'Sazonais']];
-    const html = `<div id="mnav">${T.map(t => `<button data-a="tab" data-t="${t[0]}" class="${U.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button data-m="more" class="${MORE.some(m => m[0] === U.tab) ? 'on' : ''}">Mais</button></div>
+    const T = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['estacao', 'Estação'], ['sazonais', 'Sazonais']];
+    const html = `<div id="mnav">${T.map(t => `<button data-a="tab" data-t="${t[0]}" class="${U.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button data-m="more" class="${MORE.some(m => m[0] === U.tab) ? 'on' : ''}" aria-label="Mais opções" title="Mais opções"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
       <div id="mmore" hidden>${MORE.map(t => `<button data-a="tab" data-t="${t[0]}" class="${U.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>`;
     if (!nav) document.body.insertAdjacentHTML('beforeend', html); else { nav.outerHTML = html.split('<div id="mmore"')[0]; more.outerHTML = '<div id="mmore"' + html.split('<div id="mmore"')[1]; }
     /* folha com a carta ampliada e os botões de confirmar (sem arrastar) */
@@ -3756,6 +4199,7 @@ window.PNP = window.PNP || {};
     const z = e.target.closest('[data-z]');
     if (z) { const U = PNP.UI; U.mz = Math.max(1, Math.min(3, (U.mz || 1) + (+z.dataset.z) * .5)); const fg = document.querySelector('.fgrid2'); if (fg) fg.style.width = (U.mz * 100) + '%'; e.stopImmediatePropagation(); return; }
     const t = e.target.closest('.top .trait'); if (t) t.classList.toggle('open');
+    if (MQ.matches) { const pt = e.target.closest('.top .players .ptab'); if (pt) { const pl = pt.closest('.players'); if (!pl.classList.contains('open')) { pl.classList.add('open'); e.stopImmediatePropagation(); return; } } else document.querySelectorAll('.top .players.open').forEach(x => x.classList.remove('open')); const pw = e.target.closest('.top .pilew'); const cl = e.target.closest('.top .celest'); document.querySelectorAll('.top .pilew.open,.top .celest.open').forEach(x => { if (x !== pw && x !== cl) x.classList.remove('open'); }); if (pw) pw.classList.toggle('open'); if (cl) cl.classList.toggle('open'); }
   }, true);
   /* pinça com dois dedos na fazenda */
   (function () { let d0 = 0, z0 = 1; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -3780,7 +4224,7 @@ window.PNP = window.PNP || {};
     sheet.innerHTML = `${bms()}<section class="pg ptop solo">${orn()}${marg(3)}<main>${header(g)}${SK.resBar(vp)}<div class="gmbody">${body}</div></main><div class="folio">— ${g.round} —</div>${cn()}</section>`;
     $('#foot').innerHTML = g.over ? '' : `<footer class="bar"><button class="pri" data-a="end">Terminar a vez de ${cur.name}</button></footer>`;
     if (!$('#ctl')) document.body.insertAdjacentHTML('beforeend', ctlBar()); else $('#ctl').outerHTML = ctlBar();
-    fx(); window.scrollTo(0, scroll); mobileLayer(g, vp);
+    fx(); window.scrollTo(0, scroll); mobileLayer(g, vp); pillLayer(g, vp); fitNames(); requestAnimationFrame(fitNames);
     const t = $('#toast'); if (t && !$('#sheetwrap').contains(t)) { }
   };
   document.addEventListener('click', e => { const b = e.target.closest('.bc'); document.querySelectorAll('.bc.open').forEach(x => x !== b && x.classList.remove('open')); if (b && b.querySelector('.abil-pop')) b.classList.toggle('open'); });
