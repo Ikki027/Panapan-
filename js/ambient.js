@@ -73,12 +73,29 @@
   function drops(n, cls) { let h = ''; for (let i = 0; i < n; i++) h += `<i class="${cls}" style="left:${R(0, 100, i + 2)}%;animation-duration:${cls === 'rd' ? R(.55, .9, i) : R(5, 10, i)}s;animation-delay:${-R(0, 6, i + 5)}s;--w:${R(-30, 30, i)}px"></i>`; return h; }
   function stars(n) { let h = ''; for (let i = 0; i < n; i++) h += `<i class="st" style="left:${R(0, 100, i + 4)}%;top:${R(0, 70, i + 8)}%;animation-delay:${-R(0, 5, i)}s;width:${R(1, 2.6, i + 3)}px;height:${R(1, 2.6, i + 3)}px"></i>`; return h; }
 
+  /* Vida da estação sobre a paisagem: pétalas, borboletas, vaga-lumes, folhas, neve, lanternas. */
+  function bfly(i) {
+    const c = ['#f7a8c8', '#ffd36b', '#9ad0f5', '#c9a4e8', '#ffffff'][i % 5], top = R(12, 62, i + 3), dur = R(38, 70, i + 5), del = -R(0, dur, i + 9), sc = R(.7, 1.15, i + 2);
+    return `<div class="bf" style="top:${top}%;animation-duration:${dur}s;animation-delay:${del}s;--s:${sc}"><svg viewBox="0 0 40 30"><g class="wg"><ellipse cx="13" cy="11" rx="11" ry="8" fill="${c}"/><ellipse cx="14" cy="21" rx="8" ry="6" fill="${c}" opacity=".85"/></g><g class="wg r"><ellipse cx="27" cy="11" rx="11" ry="8" fill="${c}"/><ellipse cx="26" cy="21" rx="8" ry="6" fill="${c}" opacity=".85"/></g><rect x="19" y="7" width="2" height="16" rx="1" fill="#5a4636"/></svg></div>`;
+  }
+  const fall = (n, cls, cols, dur0, dur1) => { let h = ''; for (let i = 0; i < n; i++) h += `<i class="${cls}" style="left:${R(0, 100, i + 61)}%;background:${cols[i % cols.length]};animation-duration:${R(dur0, dur1, i + 4)}s;animation-delay:${-R(0, dur1, i + 8)}s;--w:${R(-90, 90, i)}px;--r:${R(180, 720, i)}deg"></i>`; return h; };
+  const flies = n => { let h = ''; for (let i = 0; i < n; i++) h += `<i class="ff" style="left:${R(2, 98, i + 71)}%;top:${R(35, 92, i + 41)}%;animation-duration:${R(5, 11, i)}s,${R(2.5, 5, i + 3)}s;animation-delay:${-R(0, 9, i)}s,${-R(0, 4, i)}s;--w:${R(-70, 70, i)}px;--v:${R(-50, 40, i + 1)}px"></i>`; return h; };
+  function seasonLife(s) {
+    let h = '';
+    if (s.season === 0) { h += fall(s.night ? 8 : 24, 'pt', ['#ffc3d8', '#ffffff', '#ffadc9'], 9, 18); if (s.night) h += flies(10); else for (let i = 0; i < 3; i++) h += bfly(i); }
+    if (s.season === 1) { if (s.night) h += flies(26); else { h += fall(16, 'pol', ['#ffe08a', '#fff2b8'], 10, 22); for (let i = 0; i < 4; i++) h += bfly(i + 2); } }
+    if (s.season === 2) h += fall(s.night ? 14 : 28, 'lf2', ['#d9642b', '#e8963a', '#c2412d', '#f0b84a'], 9, 19);
+    if (s.season === 3 && s.wx !== 'snow') h += fall(26, 'sn2', ['#ffffff'], 11, 22);
+    if (s.season === 4) h += fall(20, 'orb', ['#ffd98a', '#ffe9b0'], 12, 24);
+    return h;
+  }
+
   /* ---------- montagem ---------- */
   function ensureDom() {
     let sky = document.getElementById('amb-sky');
     if (!sky) {
       sky = document.createElement('div'); sky.id = 'amb-sky'; sky.setAttribute('aria-hidden', 'true');
-      sky.innerHTML = '<div class="amb-grad"></div><div class="amb-fx"></div>';
+      sky.innerHTML = '<div class="amb-scenes"></div><div class="amb-grad"></div><div class="amb-fx"></div>';
       document.body.insertBefore(sky, document.body.firstChild);
       const astro = document.createElement('div'); astro.id = 'amb-astro'; astro.setAttribute('aria-hidden', 'true'); document.body.appendChild(astro);
     }
@@ -99,9 +116,15 @@
       const s = PNP.ambientState(g), key = [s.season, s.night, s.wx, s.astro].join('|');
       if (key === A.key) return; A.key = key;
       const fx = sky.querySelector('.amb-fx'), grad = sky.querySelector('.amb-grad');
-      grad.className = 'amb-grad ' + (s.night ? 'night' : 'day') + ' s' + s.season + (s.wx === 'heat' ? ' heat' : '') + (s.astro === 'rubedo' && !s.night ? ' rub' : '') + (s.astro === 'rubedo' && s.night ? ' rubn' : '');
+      // paisagem em aquarela da estação (criada uma vez, troca com transição suave)
+      const sc = sky.querySelector('.amb-scenes');
+      if (!sc.children.length) for (let i = 0; i < 5; i++) { const d = document.createElement('div'); d.className = 'scn'; d.dataset.s = i; d.innerHTML = PNP.sceneSVG(i); sc.appendChild(d); }
+      sc.querySelectorAll('.scn').forEach(d => d.classList.toggle('on', +d.dataset.s === s.season));
+      // luz por cima da paisagem: período do dia + astro em destaque
+      grad.className = 'amb-grad ' + (s.night ? 'night' : 'day') + ' a-' + s.astro + (s.wx === 'heat' ? ' heat' : '') + ' s' + s.season;
       let h = '';
-      if (s.night && s.wx !== 'rain' && s.wx !== 'snow') h += stars(s.wx === 'clouds' || s.wx === 'fog' ? 18 : 46);
+      if (s.night && s.wx !== 'rain' && s.wx !== 'snow') h += stars(s.wx === 'clouds' || s.wx === 'fog' ? 14 : 36);
+      h += seasonLife(s);
       if (s.wx === 'clear' || s.wx === 'heat') h += clouds(s.night ? 1 : 2, false);
       if (s.wx === 'clouds') h += clouds(6, false);
       if (s.wx === 'rain') h += clouds(6, true) + drops(70, 'rd');

@@ -9,7 +9,7 @@
   const RSYM = { E: '🔋', I: '🍎', M: '⛏️', P: '🌼' };
   const SEASON_ICON = ['🌸', '☀️', '🍂', '❄️', '🌀'];
   const PER = { dia: '☀️ Dia', noite: '🌙 Noite', misto: '☀️🌙 Dia e noite' };
-  PNP.SYM = SYM;
+  PNP.SYM = SYM; PNP.RSYM = RSYM;
   const sup = n => `<sup>${n}</sup>`;
   const cap = s => s[0].toUpperCase() + s.slice(1);
   const $ = id => document.getElementById(id);
@@ -17,16 +17,20 @@
   const affTxt = c => c.aff.map(a => `<span class="aff aff-${PNP.AFF_KEY[a]}" title="${a}">${SYM[a]}${c.prod[a] ? sup(c.prod[a]) : ''}</span>`).join('');
   const rarLbl = r => r === 'exotica' ? 'Exótica' : r === 'crisalida' ? 'Crisálida' : r === 'mitica' ? 'Mítica' : cap(r);
 
+  /* Carta: nome no alto; custo de captura em coluna vertical à esquerda; produtividade em coluna à direita;
+   * no centro, o período de atividade e a raridade; habilidade/aviso em faixa embaixo. */
+  const PERI = { dia: '☀️', noite: '🌙', misto: '☀️🌙' };
   function cardHTML(c, o) {
     o = o || {};
+    if (PNP.skin && PNP.skin.on) return PNP.skin.card(c, o);
     const cls = ['card', c.rar, 'a-' + PNP.AFF_KEY[c.aff[0]], c.aff[1] ? 'b-' + PNP.AFF_KEY[c.aff[1]] : '', o.sel ? 'sel' : ''].join(' ');
-    return `<div class="${cls}"><div class="nm">${c.name}</div>
-      <div class="row2"><span class="rar">${rarLbl(c.rar)}</span><span>${affTxt(c)}</span></div>
-      <div class="sub">${PER[c.period]}</div>
-      ${o.noCost ? '' : `<div class="cost">${costChips(c.cost, o.ok)}</div>`}
-      ${c.special ? `<div class="sub">✦ ${c.special}</div>` : ''}${o.extra || ''}</div>`;
+    const costCol = o.noCost ? '' : `<div class="ccost" title="Custo de captura">${PNP.RES.filter(k => c.cost[k]).map(k => `<span class="cc${o.ok && o.ok[k] === false ? ' bad' : ''}" title="${PNP.RES_NAME[k]}">${RSYM[k]}<b>${c.cost[k]}</b></span>`).join('') || '<span class="cc free">grátis</span>'}</div>`;
+    const prodCol = `<div class="cprod" title="Produtividade">${c.aff.map(a => `<span class="aff aff-${PNP.AFF_KEY[a]}" title="${a}">${SYM[a]}${c.prod[a] ? `<b>${c.prod[a]}</b>` : ''}</span>`).join('')}</div>`;
+    return `<div class="${cls}${o.noCost ? ' nocost' : ''}"><div class="nm">${c.name}</div>
+      <div class="cbody">${costCol}<div class="cmid"><span class="cper" title="Período de atividade">${PERI[c.period]}</span><span class="rar">${rarLbl(c.rar)}</span></div>${prodCol}</div>
+      ${c.special ? `<div class="sub spec">✦ ${c.special}</div>` : ''}${o.extra || ''}</div>`;
   }
-  const resBar = p => `<div class="res">${PNP.RES.map(k => `<span title="${PNP.RES_NAME[k]}">${RSYM[k]} ${PNP.RES_SHORT[k]} <b>${p.res[k]}</b>/${PNP.limit(p, k)}</span>`).join('')}<span class="q" title="Quintessência">✨ Quintessência <b>${p.q}</b></span></div>`;
+  const resBar = p => (PNP.skin && PNP.skin.on) ? '' : `<div class="res">${PNP.RES.map(k => `<span title="${PNP.RES_NAME[k]}">${RSYM[k]} ${PNP.RES_SHORT[k]} <b>${p.res[k]}</b>/${PNP.limit(p, k)}</span>`).join('')}<span class="q" title="Quintessência">✨ Quintessência <b>${p.q}</b></span></div>`;
   const gauge = (label, v, need) => `<div class="gauge ${v >= need ? 'ok' : ''}"><span>${label} <b>${v}</b>/${need}</span><i style="width:${Math.min(100, Math.round(100 * v / need))}%"></i></div>`;
 
   /* ---------- cabeçalho ---------- */
@@ -67,6 +71,11 @@
       const card = g.field[i], here = g.players.filter(p => p.pos && PNP.cellIdx(p.pos.r, p.pos.c) === i);
       const mc = mine ? PNP.moveCost(vp, i) : 99, can = mine && card === null && vp.res.E >= mc;
       const cls = ['fc', card ? 'occ' : 'vazio', sel === i ? 'sel' : '', zone.has(i) ? 'zone' : '', path.has(i) ? 'path' : '', mine && vp.res.E >= mc && !(vp.pos && PNP.cellIdx(vp.pos.r, vp.pos.c) === i) ? 'reachable' : ''].join(' ');
+      if (PNP.skin && PNP.skin.on) {
+        const selPlan = (mine && sel === i && card) ? plan : null;
+        cells += PNP.skin.fcell({ i, card, here, cls, mine, mc, vp, sel: sel === i, plan: selPlan, steps: mine ? PNP.rawSteps(vp, i) : null, cur });
+        continue;
+      }
       cells += `<div class="${cls}" data-a="cell" data-i="${i}">
         ${card ? cardHTML(card, { noCost: false }) : '<div class="empty-txt">vazio</div>'}
         <div class="tokens">${here.map(p => `<i style="background:${p.color}" title="${p.name}"></i>`).join('')}</div>
@@ -86,13 +95,13 @@
           <label><input type="checkbox" data-a="useq" ${UI.useQ ? 'checked' : ''}> Cobrir faltas com Quintessência</label>
           ${['binoculos', 'ventilador', 'adaptador'].filter(id => PNP.hasItem(vp, id)).map(id => `<label><input type="checkbox" data-a="item" data-k="${id}" ${UI.items[id] ? 'checked' : ''}> Usar ${PNP.catalogItem(id).name}</label>`).join('')}</div>`;
       }
-      panel += `<div class="btns"><button data-a="move" ${vp.res.E < PNP.moveCost(vp, sel) ? 'class="dis"' : ''}>Andar até aqui</button>${card ? `<button class="pri ${plan.ok ? '' : 'dis'}" data-a="capture">Capturar</button>` : ''}</div></div>`;
+      if (!(PNP.skin && PNP.skin.on)) panel += `<div class="btns"><button data-a="move" ${vp.res.E < PNP.moveCost(vp, sel) ? 'class="dis"' : ''}>Andar até aqui</button>${card ? `<button class="pri ${plan.ok ? '' : 'dis'}" data-a="capture">Capturar</button>` : ''}</div></div>`;
     }
     const lure = mine && PNP.hasItem(vp, 'lure') ? `<button data-a="lure" class="${UI.mode === 'lure' ? 'pri' : ''}">${UI.mode === 'lure' ? 'Toque numa fileira do campo…' : 'Usar Lure'}</button>` : '';
     return `<section class="card-sec"><h2>Campo ${g.cfg.fieldCols}×${g.cfg.fieldRows}</h2>
       <p class="hint">Toque num espaço para ver o custo de andar e de capturar. Pontos coloridos são pesquisadores. Capturadas aguardam o transporte para a base.</p>
-      <div class="field" style="--cols:${C}">${cells}</div>
-      <div class="neutral">🏠 Zona neutra: ${neutral.map(p => `<span class="tk" style="--pc:${p.color}">${p.name.replace('Jogador ', 'J')}</span>`).join('') || '—'}</div>
+      <div class="${(PNP.skin && PNP.skin.on) ? 'fgrid' : 'field'}" style="--cols:${C}">${cells}</div>
+      <div class="neutral">${(PNP.skin && PNP.skin.on) ? '' : '🏠 '}Zona neutra: ${neutral.map(p => (PNP.skin && PNP.skin.on) ? PNP.skin.pawn(p, false, true) : `<span class="tk" style="--pc:${p.color}">${p.name.replace('Jogador ', 'J')}</span>`).join('') || '—'}</div>
       ${panel}
       <div class="btns">${mine && vp.pos ? '<button data-a="leave">Voltar à zona neutra</button>' : ''}${lure}${mine && UI.mode === 'tele' ? '<span class="ok">Instância: toque num espaço do campo para ir até lá.</span>' : ''}</div>
       ${cargoBlock(g, vp, mine)}
@@ -149,7 +158,7 @@
       if (!card && hc && mine && !PNP.brasaConflict(vp.farm, r, c, hc)) cls += ' free';
       if (UI.farmSel && UI.farmSel.r === r && UI.farmSel.c === c) cls += ' sel';
       if (vp.terrain && r === R - 1) extra = `<small class="terr">${RSYM[vp.terrain[c].res]} ${vp.terrain[c].name}</small>`;
-      grid += `<div class="${cls}" data-a="fcell" data-r="${r}" data-c="${c}">${card ? `<div class="nm">${card.name}</div><div class="row2"><span class="rar">${rarLbl(card.rar)}</span>${affTxt(card)}</div>` : '<span class="empty-txt">·</span>'}${extra}</div>`;
+      grid += `<div class="${cls}" data-a="fcell" data-r="${r}" data-c="${c}">${card && PNP.skin && PNP.skin.on ? PNP.skin.mini(card) : card ? `<div class="nm">${card.name}</div><div class="row2"><span class="rar">${rarLbl(card.rar)}</span>${affTxt(card)}</div>` : '<span class="empty-txt">·</span>'}${extra}</div>`;
     }
     let info = '';
     if (UI.farmSel) {
@@ -259,7 +268,7 @@
         ${f('s0', c.seasonLengths[0], 'Rodadas na Primavera')}${f('s1', c.seasonLengths[1], 'Rodadas no Verão')}${f('s2', c.seasonLengths[2], 'Rodadas no Outono')}${f('s3', c.seasonLengths[3], 'Rodadas no Inverno')}
       </div>
       ${ajustesForm()}
-      <h3>Ambientação</h3>
+      ${(PNP.skin && PNP.skin.on) ? '<h3>Visual</h3><p class="hint">O visual Atlas (céu, estação, astros e efeitos) acompanha a partida sozinho. Use a barra “Visual” no canto da tela para ajustar os efeitos ou voltar ao estilo clássico.</p>' : `      <h3>Ambientação</h3>
       <div class="panel cfgs">
         <label class="f"><span><input type="checkbox" data-a="ambtoggle" ${PNP.ambient.on() ? 'checked' : ''}> Mostrar céu, clima e astros (de noite o tema fica escuro, de dia claro)</span></label>
         <label class="f">Pré-visualizar período<select data-a="ambsel" data-k="period"><option value="">automático</option><option value="dia">dia</option><option value="noite">noite</option></select></label>
@@ -267,7 +276,7 @@
         <label class="f">Astro em destaque<select data-a="ambsel" data-k="astro"><option value="">automático</option><option value="rubedo">Rubedo (sol forte, lua rubra)</option><option value="albedo">Albedo (lua branca forte)</option><option value="nigredo">Nigredo (eclipse)</option></select></label>
         <label class="f">Estação<select data-a="ambsel" data-k="season"><option value="">automática</option><option value="0">primavera</option><option value="1">verão</option><option value="2">outono</option><option value="3">inverno</option><option value="4">Ah-Rimã</option></select></label>
       </div>
-      <p class="hint">A ambientação é só visual. O clima vem da carta sazonal da rodada. Os astros de Aster em destaque (Rubedo, Albedo, Nigredo) são uma proposta de ambientação, a validar com o autor do RPG.</p>
+      <p class="hint">A ambientação é só visual. O clima vem da carta sazonal da rodada. Os astros de Aster em destaque (Rubedo, Albedo, Nigredo) são uma proposta de ambientação, a validar com o autor do RPG.</p>`}
       <div class="btns"><button class="pri" data-a="applycfg">Reiniciar com estes parâmetros</button><button data-a="restart">Reiniciar (mesmos parâmetros, nova semente)</button></div>
       <p class="hint">O jogo é salvo sozinho neste navegador a cada ação.</p></section>`;
   }
@@ -286,12 +295,14 @@
     const vp = g.players[Math.min(UI.view, g.players.length - 1)];
     const mine = !g.over && PNP.curPlayer().id === vp.id;
     let body = '';
-    if (UI.tab === 'campo') body = (mine ? resBar(vp) : `<p class="hint">Vendo ${vp.name} (não é a vez dele).</p>${resBar(vp)}`) + hatchPanel(g, vp, mine) + fieldTab(g, vp, mine);
+    if (UI.tab === 'campo') body = (mine ? '' : `<p class="hint">Vendo ${vp.name} (não é a vez dele).</p>`) + (PNP.skin && PNP.skin.on ? '' : resBar(vp)) + hatchPanel(g, vp, mine) + fieldTab(g, vp, mine);
     else if (UI.tab === 'fazenda') body = farmTab(g, vp, mine);
     else if (UI.tab === 'estacao') body = stationTab(g, vp, mine);
     else if (UI.tab === 'sazonais') body = seasonTab(g);
+    else if (UI.tab === 'borb') body = `<section class="card-sec"><h2>Borboletário de ${vp.name}</h2>${freedPanel(vp)}</section>`;
     else if (UI.tab === 'registro') body = `<section class="card-sec"><h2>Registro</h2><ol class="log">${g.log.slice(0, 120).map(l => `<li>${l}</li>`).join('')}</ol></section>`;
     else body = gameTab(g);
+    if (PNP.skin && PNP.skin.on) { PNP.skin.render(g, vp, finalBlock(g) + body); PNP.ambient.syncControls(); return; }
     app.innerHTML = header(g) + `<main>${finalBlock(g)}${body}</main>` +
       (g.over ? '' : `<footer class="bar"><button class="pri" data-a="end">Terminar a vez de ${PNP.curPlayer().name}</button></footer>`) + '<div id="toast" hidden></div>';
     PNP.ambient.syncControls(); PNP.ambient.update();                                   // ambientação (céu, clima, astros)
@@ -317,6 +328,8 @@
       case 'ambsel': { const pv = Object.assign({}, PNP.ambient.state().preview || {}); const v = el.value; if (v === '') delete pv[d.k]; else pv[d.k] = d.k === 'season' ? +v : v; PNP.ambient.preview(Object.keys(pv).length ? pv : null); break; }
       case 'view': UI.view = +d.i; UI.sel = null; UI.hand = null; UI.farmSel = null; break;
       case 'tab': UI.tab = d.t; break;
+      case 'skin': try { localStorage.setItem('panapana-skin', d.v); } catch (e) { } location.reload(); return;
+      case 'fx': try { localStorage.setItem('panapana-fx', d.v); } catch (e) { } if (PNP.skin) PNP.skin.fx = d.v; break;
       case 'cell': {
         const i = +d.i; if (!needMine()) break;
         if (UI.mode === 'tele') { PNP.teleport(i); UI.mode = null; UI.sel = null; break; }

@@ -1,3 +1,15 @@
+# Panapaná — protótipo jogável com o visual Atlas
+
+**Como subir no GitHub:** envie todo o conteúdo desta pasta (index.html, css/, js/, fonts/) para o repositório, substituindo os arquivos antigos, e abra com Ctrl+F5.
+
+- O visual padrão agora é o **Atlas** (livro, estações, astros, cartas em selo, pinos dos pesquisadores, Travessia no Ah-Rimã).
+- Na barra "Visual" (canto inferior) dá para ligar/desligar os efeitos (Completos, Moderados, Desligados) e voltar ao **Estilo clássico**.
+- Andar e capturar pedem confirmação: toque na carta e depois no botão pequeno "Confirmar andar" / "Confirmar captura".
+- As regras e os dados do jogo não foram alterados (só js/ui.js ganhou ganchos para o visual; o motor é o mesmo).
+- Ainda não adaptado ao celular (desktop primeiro).
+
+---
+
 # Protótipo Panapaná — A Grande Obra de Aster
 
 Protótipo jogável (2 a 4 jogadores, versão principal com 4) para testar o núcleo do jogo: campo, captura, transporte, fazenda, sinergias, estações, Estação de controle e Quintessência. Sem míticas e sem casulos nesta versão.

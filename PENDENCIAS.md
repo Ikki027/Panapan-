@@ -56,3 +56,10 @@ Combo do Ah-Rimã, eventos sazonais definitivos, regras de cópias de comuns, ef
 
 ## Ajustes (11/12)
 - Aba Jogo → Ajustes: reservas, custos de itens, ajuste de custo por raridade, Crisálidas, envio expresso. Salvos no navegador; `js/ajustes-padrao.js` vale para todos. Custo por espécie individual não é editável.
+
+
+## Visual Atlas (etapa 2)
+- [ ] Adaptar ao celular (a tela ainda estoura na largura de 390px).
+- [ ] Trocar os emojis restantes dentro dos painéis (🔥 🌊 ✨ etc.) pelos ícones do Atlas.
+- [ ] Testar uma partida completa até o Ah-Rimã sombrio com capturas reais e as libertações finais.
+- [ ] Validar com o autor do RPG a ligação Ah-Rimã final = Travessia.

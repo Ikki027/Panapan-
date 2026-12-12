@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protótipo Panapaná</title>
-<link rel="stylesheet" href="css/style.css">
+<script>
+/* Estilo Atlas (padrão) ou Clássico (localStorage panapana-skin = classic) */
+(function(){var c=false;try{c=localStorage.getItem('panapana-skin')==='classic';}catch(e){}
+document.write(c?'<link rel="stylesheet" href="css/style.css">':'<link rel="stylesheet" href="css/atlas.css"><link rel="stylesheet" href="css/legacy.css"><link rel="stylesheet" href="css/atlas-game.css">');})();
+</script>
 </head>
 <body>
-<div id="app"></div>
+<div id="app" class="gm"></div>
 <!-- Ordem importa: dados → cartas → estado → regras → interface → início. Scripts clássicos: abre com duplo clique. -->
 <script src="js/config.js"></script>
 <script src="js/ajustes-padrao.js"></script>
@@ -20,8 +24,11 @@
 <script src="js/rules-move.js"></script>
 <script src="js/rules-upgrades.js"></script>
 <script src="js/rules-myth.js"></script>
+<script src="js/scenes.js"></script>
 <script src="js/ambient.js"></script>
+<script src="js/atlas-art.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/atlas-skin.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
