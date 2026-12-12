@@ -1982,14 +1982,11 @@ window.PNP_AJUSTES_PADRAO = {};
     if (!opts.adapt && card.period !== 'misto' && card.period !== periodNow()) return { ok: false, why: `Só pode ser capturada de ${card.period === 'dia' ? 'dia' : 'noite'}. Agora é ${periodNow()}.` };
     if (!opts.express && p.cargo.length >= g.cfg.cargo) return { ok: false, why: `Transporte cheio (${g.cfg.cargo}). Envie as borboletas para a base.` };
     const reach = PNP.reachOf(p, opts.bin), t = PNP.cellRC(i), C = g.cfg.fieldCols, R = g.cfg.fieldRows;
-    // melhor ponto de parada
-    let best = null;
-    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-      if (Math.abs(r - t.r) + Math.abs(c - t.c) > reach) continue;
-      const here = p.pos && p.pos.r === r && p.pos.c === c, ix = PNP.cellIdx(r, c);
-      const cost = here ? 0 : PNP.moveCost(p, ix);
-      if (!best || cost < best.mv) best = { mv: cost, at: ix, here };
-    }
+    // a captura é feita a distância, do lugar onde o pesquisador está: ele não anda e continua no mesmo espaço
+    if (!p.pos) return { ok: false, why: 'O pesquisador está na zona neutra: ande até um espaço do campo para poder capturar.' };
+    const dist = Math.abs(p.pos.r - t.r) + Math.abs(p.pos.c - t.c);
+    if (dist > reach) return { ok: false, why: `Fora do alcance (${dist} espaço(s); alcance ${reach}). Ande até um espaço mais perto antes de capturar.` };
+    const best = { mv: 0, at: PNP.cellIdx(p.pos.r, p.pos.c), here: true };
     // custo de captura
     const need = { ...card.cost };
     Object.assign(need, PNP.modAdjustCost(need, card));
@@ -3007,7 +3004,7 @@ window.PNP = window.PNP || {};
       if (!card) panel += `<p>Espaço vazio. Andar até aqui custa <b>${PNP.moveCost(vp, sel)}</b> 🔋 (${PNP.rawSteps(vp, sel)} espaço(s)${vp.up.botas1 ? ', Botas' : ''}${vp.freeLeft ? `, ${vp.freeLeft} passo(s) grátis` : ''}).</p>`;
       else {
         panel += `<p>Alcance de captura: <b>${PNP.reachOf(vp, o.bin)}</b>. Posições de onde dá para capturar estão em destaque azul.</p>`;
-        panel += plan.ok ? `<p class="ok">✔ Dá para capturar. Andar: ${plan.mv} 🔋${plan.miss ? ` · ${plan.miss} ✨ cobrindo falta de recursos` : ''}. Custo: ${costChips(plan.need)}</p>` : `<p class="err">✖ ${plan.why}</p>`;
+        panel += plan.ok ? `<p class="ok">✔ Dá para capturar. Sem andar${plan.miss ? ` · ${plan.miss} ✨ cobrindo falta de recursos` : ''}. Custo: ${costChips(plan.need)}</p>` : `<p class="err">✖ ${plan.why}</p>`;
         panel += `<div class="opts">
           <label><input type="checkbox" data-a="item" data-k="express" ${UI.items.express ? 'checked' : ''}> Envio expresso: pagar ${Object.entries(g.cfg.expressCost || { M: 1 }).map(([k, v]) => v + ' ' + PNP.RES_SHORT[k]).join(' + ')} e a borboleta vai direto à base (sem ocupar o transporte)</label>
           <label><input type="checkbox" data-a="useq" ${UI.useQ ? 'checked' : ''}> Cobrir faltas com Quintessência</label>
@@ -3405,7 +3402,7 @@ window.PNP = window.PNP || {};
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13 (versão final)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13b (captura sem andar)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -3735,7 +3732,7 @@ window.PNP = window.PNP || {};
       const card = g.field[i], C = g.cfg.fieldCols, co = 'ABC'.charAt(Math.floor(i / C)) + (i % C + 1);
       if (card) {
         const plan = PNP.capturePlan(vp, i, { useQ: U.useQ, bin: !!U.items.binoculos && PNP.hasItem(vp, 'binoculos'), vent: !!U.items.ventilador && PNP.hasItem(vp, 'ventilador'), adapt: !!U.items.adaptador && PNP.hasItem(vp, 'adaptador'), express: !!U.items.express }), ok = plan.ok;
-        s = `<div class="ms-card">${SK.card(card, { sel: false })}</div><div class="ms-info"><b>${co} · ${card.name}</b>${ok ? `<p class="ok">Dá para capturar. Andar: ${plan.mv} de Energia.</p><div class="ms-cost">${costs({ cost: plan.need })}</div>` : `<p class="err">${plan.why}</p>`}
+        s = `<div class="ms-card">${SK.card(card, { sel: false })}</div><div class="ms-info"><b>${co} · ${card.name}</b>${ok ? `<p class="ok">Dá para capturar daqui, sem andar.</p><div class="ms-cost">${costs({ cost: plan.need })}</div>` : `<p class="err">${plan.why}</p>`}
           <div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="capture">Confirmar captura</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`;
       } else { const ok = vp.res.E >= PNP.moveCost(vp, i); s = `<div class="ms-info solo"><b>Espaço ${co}</b><p>${PNP.rawSteps(vp, i) === 0 ? 'Você já está aqui.' : ok ? `Andar até aqui custa ${PNP.moveCost(vp, i)} de Energia.` : 'Energia insuficiente para andar até aqui.'}</p><div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="move">Confirmar andar</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`; }
     }
