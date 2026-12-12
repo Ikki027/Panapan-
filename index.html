@@ -232,6 +232,12 @@ textarea#aj_text{width:100%;font:12px/1.35 ui-monospace,Consolas,monospace;backg
 .card .spec{margin-top:3px;font-size:.8em;text-align:center}
 @media (max-width:560px){.card .cbody{gap:2px}.card .cc{font-size:.85em;padding:0 4px 0 3px}.card .cper{font-size:1.1em}.card .rar{font-size:.72em}.card .nm{padding:0 3px}}
 
+/* janela de escolha da mítica (Crisálida que desabrochou) */
+#hwroot .hatchwin{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}
+#hwroot .hw-box{position:relative;max-width:900px;max-height:90vh;overflow:auto;width:100%;padding:18px;border-radius:8px;background:#fff}
+#hwroot .hw-x{position:absolute;right:8px;top:8px}
+#hwroot .hw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
 </style>
 <style id="atlas-css">
 /* =====================================================================
@@ -942,6 +948,162 @@ body[data-ahr=sombrio][data-season="4"]{--s1:#3e3358;--s2:#5a4c80;--s3:#241c3a;-
 .gm .chrp .btns,.gm .chrp button{margin-top:6px}
 .gm .shopi{background:rgba(255,250,236,.85);border:1px solid #8a6420;border-radius:6px 14px 6px 14px}
 
+/* ---- Crisálidas na fazenda e janela de escolha da mítica ---- */
+.gm .mc.ready{box-shadow:0 0 0 2px #fff6c8,0 0 14px 3px var(--sz,#b58cf0)}
+.gm .mc .cst{font-family:var(--pena,serif);font-style:italic;font-size:13px;color:var(--szd,#3f2560)}
+.gm .plate.chrp.ready{box-shadow:0 0 14px var(--sz,#b58cf0);cursor:pointer}
+.gm .hatchwin{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(40,28,14,.55);padding:16px}
+.gm .hw-box{position:relative;max-width:980px;max-height:90vh;overflow:auto;width:100%;padding:22px 24px;border:2px solid #8a6420;border-radius:8px;background:linear-gradient(#f3ead0,#e6d8b4);box-shadow:inset 0 0 0 3px rgba(255,248,210,.6),0 12px 40px rgba(0,0,0,.45)}
+.gm .hw-box h3{margin:0 0 4px;text-align:center;font-variant:small-caps;letter-spacing:.06em;font-size:24px;color:var(--szd,#3f2560)}
+.gm .hw-sub{text-align:center;margin:0 0 14px;font-style:italic;color:var(--ink2)}
+.gm .hw-x{position:absolute;right:10px;top:8px;width:34px;height:34px;min-height:0;padding:0;font-size:22px;line-height:1;border-radius:50%}
+.gm .hw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.gm .hw-opt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.gm .hw-opt p{margin:0;font-size:13.5px;line-height:1.3}
+.gm .hw-card{width:200px;pointer-events:none}
+.gm .hw-card .req{display:none}
+.gm .chrysp .mesa{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}.gm .chrysp .mesa .plate .glass{aspect-ratio:1.3}
+
+/* barras de baixo: compactas, só pílulas pequenas nos cantos (sem faixas largas) */
+#foot{height:44px}
+.gm .bar,#foot .bar{left:auto;right:10px;bottom:8px;width:auto;padding:0;background:none;border:0;box-shadow:none}
+.gm .bar button,#foot .bar button{min-height:0;height:30px;padding:0 14px;font-size:13px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#ctl{left:10px;right:auto;bottom:8px;width:auto;max-width:calc(100vw - 260px);gap:4px 8px;padding:3px 8px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:11px;background:rgba(255,250,236,.9)}
+#ctl b{font-size:10px}
+#ctl button{font-size:11px!important;padding:1px 7px!important;line-height:1.3}
+
+/* ---------- carta refinada (n2) ---------- */
+.gm .bc.n2{padding:12px 14px 11px!important;overflow:visible}
+.gm .bc.n2:not(.r-crisalida):not(.r-mitica){background-image:var(--bg)!important;background-blend-mode:normal!important}
+.gm .bc.n2 .fr{position:absolute;inset:3px;border:1px solid rgba(181,138,60,.55);border-radius:3px;pointer-events:none;z-index:1}
+.gm .bc.n2.r-rara .fr{border:1.6px solid #b58a3c}
+.gm .bc.n2.r-exotica .fr,.gm .bc.n2.r-mitica .fr{border:1.6px solid #b58a3c;box-shadow:0 0 0 3px rgba(251,244,224,.95),0 0 0 4px rgba(181,138,60,.7)}
+.gm .bc.n2 .d{position:absolute;width:8px;height:8px;background:#b58a3c;transform:rotate(45deg);z-index:3}.gm .bc.n2 .d.tl{left:-1px;top:-1px}.gm .bc.n2 .d.tr{right:-1px;top:-1px}.gm .bc.n2 .d.bl{left:-1px;bottom:-1px}.gm .bc.n2 .d.br{right:-1px;bottom:-1px}
+.gm .bc.n2 .o{position:absolute;width:24px;height:24px;z-index:3}.gm .bc.n2 .o.tl{left:-1px;top:-1px}.gm .bc.n2 .o.tr{right:-1px;top:-1px;transform:scaleX(-1)}.gm .bc.n2 .o.bl{left:-1px;bottom:-1px;transform:scaleY(-1)}.gm .bc.n2 .o.br{right:-1px;bottom:-1px;transform:scale(-1,-1)}
+.gm .bc.n2 .bgp{position:absolute;inset:0;overflow:hidden;opacity:.085;pointer-events:none;z-index:0}
+.gm .bc.n2 .bgp span{position:absolute;width:15%;aspect-ratio:1}.gm .bc.n2 .bgp svg{width:100%;height:100%}
+.gm .bc.n2>header,.gm .bc.n2>.ill,.gm .bc.n2>.row2,.gm .bc.n2>.req{position:relative;z-index:2}
+.gm .bc.n2>header{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0 4px}
+.gm .bc.n2 h3{font-size:17.5px;font-weight:700;margin:0;font-style:normal}
+.gm .bc.n2 .rar{font-size:12.5px;font-style:italic;color:#6b5a3e}
+.gm .bc.n2 .ill{margin:0;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.gm .bc.n2 .ill .bf{width:100%;margin:0;height:auto;max-height:100%}
+.gm .bc.n2 .row2{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 3px;border-top:1px solid rgba(181,138,60,.6)}
+.gm .bc.n2 .pcs{display:flex;gap:9px}.gm .bc.n2 .pc{display:inline-flex;align-items:center;gap:4px}.gm .bc.n2 .pc b{font-size:24px;line-height:1;font-weight:700}.gm .bc.n2 .pc.none{font-size:12px;font-style:italic;color:#6b5a3e}
+.gm .bc.n2 .req{display:flex;align-items:center;gap:5px;padding:4px 6px 2px;border-top:1px solid rgba(181,138,60,.35);flex-wrap:wrap}
+.gm .bc.n2 .req small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a3e;margin-right:3px}
+.gm .bc.n2 .req .chip{font-size:13px;padding:0 6px 0 3px}
+.gm .bc.n2 .seatag{bottom:0}
+
+.gm .sea li{border-left:4px solid #9a9486;padding-left:8px}.gm .sea li.t-f{border-left-color:#4f7a3c}.gm .sea li.t-d{border-left-color:#8c2f39}.gm .sea li.t-n,.gm .sea li.t-c{border-left-color:#9a9486}
+
+/* ---------- Estação (bancada) ---------- */
+.gm .est h2{font-family:Cardo,serif;font-style:italic;font-weight:400;font-size:34px;color:#8a5a22;margin:6px 0 2px}
+.gm .est .sub{margin:0 0 14px;color:#5b4d3a;font-size:15px}
+.gm .est .shelf{margin:18px 0 8px;display:flex;align-items:center;gap:12px;font-variant:small-caps;letter-spacing:.07em;font-size:19px;color:#9a5b36}.gm .est .shelf::before,.gm .est .shelf::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#b58a3c)}.gm .est .shelf::after{transform:scaleX(-1)}
+.gm .est .slots{display:flex;gap:14px;justify-content:center;margin:8px 0 4px}.gm .est .slot{width:92px;height:92px;border:2px dashed #b58a3c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:italic;color:#8a7a5a;font-size:13px;background:rgba(255,250,236,.5)}
+.gm .est .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.gm .est .grid.g3{grid-template-columns:repeat(3,1fr)}
+.gm .est .it{position:relative;padding:14px 14px 12px;border:1.5px solid #8a6420;border-radius:6px;background:linear-gradient(#fbf4e0,#efe2c0);box-shadow:inset 0 0 0 3px rgba(255,248,210,.55),0 3px 8px rgba(60,40,20,.22);display:flex;flex-direction:column;gap:6px}
+.gm .est .it .em{width:54px;height:54px;border-radius:50%;border:1.5px solid #b58a3c;background:radial-gradient(circle,#fffaf0,#efe0b8);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.gm .est .it h4{margin:2px 0 0;text-align:center;font-family:Cardo,serif;font-size:18px;color:#2a2620;font-weight:700}
+.gm .est .it p{margin:0;text-align:center;font-size:13.5px;line-height:1.3;color:#5b4d3a;min-height:36px}
+.gm .est .pr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:2px}.gm .est .pr span{display:inline-flex;align-items:center;gap:3px;padding:0 8px 0 3px;border:1px solid rgba(43,38,48,.28);border-radius:99px;background:rgba(255,252,242,.8);font-size:14px}.gm .est .pr span.no{opacity:.45}
+.gm .est .st{text-align:center;margin-top:4px;min-height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.gm .est .buy{min-height:0!important;height:30px;padding:0 20px!important;border-radius:15px!important;border:1px solid #6b4a1a!important;background:linear-gradient(#e9c36a,#c99a3f)!important;color:#2a1a05!important;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.gm .est .lack{font-style:italic;font-size:12.5px;color:#8a5a4a}.gm .est .seal{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a4a,#8d2a22 70%);color:#ffe9d0;font-size:12px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,220,190,.35);font-style:italic}
+.gm .est .it.own{background:linear-gradient(#f3ead0,#e6d5a8)}
+.gm .est .slot.full{border-style:solid;background:rgba(255,250,236,.85);font-style:normal;color:#3a3226;text-align:center;font-size:13px;padding:6px}
+.gm .est .st .buy{cursor:pointer}
+
+/* ---------- Jogo (páginas, passos) ---------- */
+.gm .est .tabs2{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}.gm .est .tabs2 button{padding:6px 16px;border:1px solid #8a6420;border-radius:16px;background:rgba(255,250,236,.7);font-size:15px;color:#5b4d3a}.gm .est .tabs2 button.on{background:#2f5d4a;color:#fff;border-color:#2f5d4a}
+.gm .est .page{border:1.5px solid #8a6420;border-radius:6px;background:linear-gradient(#fbf4e0,#f1e5c4);padding:16px 22px;box-shadow:inset 0 0 0 3px rgba(255,248,210,.55),0 3px 8px rgba(60,40,20,.2)}
+.gm .est .row{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dotted rgba(138,100,32,.45)}.gm .est .row:last-child{border-bottom:0}
+.gm .est .row .lb{flex:1;font-size:17px;color:#2a2620;display:flex;align-items:center;gap:10px}.gm .est .row .lb small{display:block;font-size:12.5px;color:#7a6a4a;font-style:italic}
+.gm .est .stp{display:inline-flex;align-items:center;border:1px solid #8a6420;border-radius:16px;background:#fffaf0;overflow:hidden}.gm .est .stp i{font-style:normal;width:34px;text-align:center;font-size:20px;color:#8a5a22;cursor:pointer;line-height:30px}.gm .est .stp b{min-width:40px;text-align:center;font-size:18px}
+.gm .est .def{font-size:12px;color:#7a6a4a;min-width:150px;text-align:right}.gm .est .def.chg{color:#9a5b36;font-weight:700}.gm .est .rst{font-size:12px;border:1px solid #b58a3c;border-radius:10px;padding:1px 9px;color:#8a5a22;background:transparent}
+.gm .est .foot{display:flex;gap:10px;justify-content:center;margin-top:16px}.gm .est .foot .buy.alt{background:linear-gradient(#fbf4e0,#e9dcb8)!important;color:#5b3a10!important}
+.gm .est .adv{margin-top:12px;font-size:14px;color:#7a6a4a;border-top:1px solid rgba(138,100,32,.4);padding-top:8px}
+.gm .est .seas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gm .est .sc{border:1.5px solid #8a6420;border-radius:6px;padding:10px 10px 8px;background:rgba(255,250,236,.75)}
+.gm .est .sc h5{margin:0 0 8px;text-align:center;font-family:Cardo,serif;font-style:italic;font-weight:400;font-size:21px;color:#8a5a22;display:flex;align-items:center;justify-content:center;gap:8px}
+.gm .est .mc2{padding:6px 8px;margin-bottom:6px;border-radius:4px;border-left:4px solid #999;background:#fffaf0;font-size:12.5px;line-height:1.25;color:#3a3226}.gm .est .mc2 b{display:block;font-size:14px;font-family:Cardo,serif}
+.gm .est .mc2.f{border-color:#4c8a5a}.gm .est .mc2.n{border-color:#8a8a8a}.gm .est .mc2.d{border-color:#a8473a}.gm .est .mc2.c{border-color:#c9b98a;opacity:.85}.gm .est .mc2 em{font-size:11px;font-style:normal;letter-spacing:.06em;text-transform:uppercase;float:right}
+.gm .est .mc2.f em{color:#3f7a4c}.gm .est .mc2.d em{color:#9a3a2e}.gm .est .mc2.n em,.gm .est .mc2.c em{color:#6a6a6a}
+.gm .est .leg{display:flex;gap:16px;justify-content:center;font-size:13px;color:#5b4d3a;margin-bottom:12px}
+.gm .est .tabs2 button{font-family:inherit;cursor:pointer;min-height:36px}.gm .est .tabs2 button.on{background:#2f5d46;color:#fff;border-color:#2f5d46}
+.gm .est .stp input{width:54px;border:0;background:transparent;text-align:center;font:700 18px Cardo,serif;color:#2a2620;-moz-appearance:textfield;padding:0}.gm .est .stp input::-webkit-inner-spin-button{display:none}
+.gm .est .stp i{cursor:pointer;user-select:none;min-height:36px;line-height:36px}.gm .est .stp.chg{border-color:#9a5b36;box-shadow:0 0 0 2px rgba(201,154,63,.35)}
+.gm .est .row.g4{flex-wrap:wrap;gap:10px}.gm .est .row.g4 .lb{flex:1 1 210px}.gm .est .row .mini{display:inline-flex;align-items:center;gap:4px}.gm .est .row .mini .stp i{width:28px}.gm .est .row .mini .stp input{width:34px;font-size:16px}
+.gm .est .rst{background:#fffaf0;cursor:pointer}.gm .est .cfgs{display:flex;gap:16px;flex-wrap:wrap}.gm .est .cfgs .f{display:flex;flex-direction:column;font-size:14px;gap:3px}
+.gm .est .jp[hidden]{display:none}.gm .est .foot .buy{cursor:pointer}.gm .est .page textarea{width:100%}
+
+/* ---------- Celular (até 760px) ---------- */
+#mnav,#mmore,#msheet{display:none}
+@media (max-width:760px){
+  html,body{overflow-x:hidden;max-width:100vw}
+  #sheetwrap{width:100%!important;margin:0 0 150px!important;padding:8px 8px 14px!important;border-radius:0!important}
+  #bms{display:none!important}
+  .gm .top{padding:6px 4px!important;margin:0!important}
+  .gm .top .celest,.gm .top .kick,.gm .top .pilew,.gm .top .brk,.gm .top>svg,.gm .top .deco{display:none!important}
+  .gm .top .ttl{gap:8px}.gm .top .seal svg{width:32px;height:32px}
+  .gm .top h1{font-size:24px!important;line-height:1.05}.gm .top h1 .sub{display:block;font-size:12.5px!important;margin:0}
+  .gm .top .trait{font-size:12.5px!important;line-height:1.3;max-height:2.6em;overflow:hidden;cursor:pointer;margin:4px 0}.gm .top .trait.open{max-height:none}
+  .gm .top .players{display:flex;overflow-x:auto;gap:6px;padding:2px 0;flex-wrap:nowrap}.gm .top .ptab{flex:0 0 auto;min-height:44px;font-size:13px;padding:2px 10px}
+  .gm .res{display:flex;gap:4px;padding:4px 6px;overflow:hidden;flex-wrap:nowrap}
+  .gm .res .rs{flex:1 1 0;min-width:0;gap:3px}.gm .res .rs svg{width:20px;height:20px}.gm .res .rs small{display:none}.gm .res .rs b{font-size:16px}.gm .res .rs i{font-size:10px}.gm .res .rs.q svg{width:22px;height:22px}
+  .gm .card-sec h2,.gm h2{font-size:22px}.gm .hint,.gm .sub{font-size:12.5px}
+  /* campo: grade de cartas pequenas */
+  .gm .fgrid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+  .gm .fgrid .fcell{min-width:0}.gm .fgrid .fcell .cbar{display:none!important}
+  .gm .fgrid .bc.n2{padding:6px 7px 5px!important}.gm .fgrid .bc.n2 h3{font-size:12px}.gm .fgrid .bc.n2 .rar,.gm .fgrid .bc.n2 .req,.gm .fgrid .bc.n2 .per small,.gm .fgrid .bc.n2 .o,.gm .fgrid .bc.n2 .d{display:none}
+  .gm .fgrid .bc.n2 .pc b{font-size:16px}.gm .fgrid .bc.n2 .pc svg{width:16px;height:16px}.gm .fgrid .bc.n2 .row2{padding:2px 2px 0}.gm .fgrid .bc.n2>header{padding:0 1px}
+  .gm .fgrid .fcell .coord{font-size:9px}.gm .fgrid .fcell .foot{font-size:10px;min-height:0}
+  /* fazenda: zoom e rolagem */
+  .gm .zwrap{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;border-radius:6px}
+  .gm .zwrap .fgrid2{max-width:none;min-width:360px}
+  .gm .zctl{display:flex;gap:10px;justify-content:center;align-items:center;margin:4px 0}.gm .zctl button{width:44px;height:44px;border-radius:22px;border:1px solid #8a6420;background:#fffaf0;font-size:24px;color:#5b3a10}.gm .zctl span{font-variant:small-caps;color:#7a6a4a}
+  .gm .bench,.gm .seas,.gm .th,.gm .throw{grid-template-columns:1fr!important;display:grid;gap:10px}
+  .gm .bench{max-width:100%}.gm .panel{overflow:hidden}.gm .panel h4,.gm .panel h3{font-size:16px}
+  .gm .species,.gm .mesa{grid-template-columns:repeat(2,1fr)!important}
+  .gm .est .grid,.gm .est .grid.g3{grid-template-columns:1fr 1fr!important;gap:10px}.gm .est .row{flex-wrap:wrap}.gm .est .def{min-width:0;text-align:left}.gm .est .stp i{width:44px}
+  .gm .est .tabs2{overflow-x:auto;flex-wrap:nowrap}.gm .est .tabs2 button{flex:0 0 auto;min-height:44px}
+  .gm .est .page{padding:10px}.gm .est .seas{grid-template-columns:1fr!important}
+  .gm button,.gm .bm,.gm select{min-height:44px}
+  .gm .hand{display:flex;overflow-x:auto;gap:8px}.gm .hand .bc{flex:0 0 140px}
+  /* barra de abas e menu Mais */
+  #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;background:#f5ecd3;border-top:2px solid #8a6420;box-shadow:0 -3px 12px rgba(0,0,0,.25)}
+  #mnav button{flex:1;border:0;background:transparent;font:600 12.5px Cardo,serif;color:#5b3a10;min-height:44px;padding:0 2px}#mnav button.on{background:#2f5d46;color:#fff}
+  #mmore{position:fixed;right:8px;bottom:64px;z-index:61;background:#fffaf0;border:1.5px solid #8a6420;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:4px}#mmore:not([hidden]){display:flex;flex-direction:column}
+  #mmore button{min-height:48px;min-width:150px;border:0;background:transparent;font:600 16px Cardo,serif;color:#3a2a10;text-align:left;padding:0 14px}#mmore button.on{color:#2f5d46;text-decoration:underline}
+  #ctl{display:none!important}
+  #foot{bottom:64px!important;right:6px!important}#foot .bar button{min-height:40px}
+  .gm #toast,#toast{bottom:130px!important}
+  #msheet{display:flex;position:fixed;left:0;right:0;bottom:58px;z-index:59;gap:10px;padding:10px;background:linear-gradient(#fbf4e0,#efe2c0);border-top:2px solid #8a6420;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.35);animation:msup .22s ease-out;max-height:60vh;overflow:auto}
+  @keyframes msup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+  #msheet .ms-card{flex:0 0 42%;max-width:190px;aspect-ratio:4/5}#msheet .ms-card .bc{width:100%;height:100%}
+  #msheet .ms-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#2a2620}#msheet .ms-info b{font-size:17px;font-family:Cardo,serif}#msheet .ms-info p{margin:0}#msheet .ok{color:#2f5d46}#msheet .err{color:#8c2f39}
+  #msheet .ms-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}#msheet .ms-btns button{min-height:46px;border-radius:23px;padding:0 16px;font:700 15px Cardo,serif;border:1px solid #6b4a1a;background:linear-gradient(#e9c36a,#c99a3f);color:#2a1a05}#msheet .ms-btns button.cfx{background:#fffaf0}#msheet .ms-btns button.dis{opacity:.5}
+  #msheet .ms-cost .chip{font-size:14px}
+}
+@media (min-width:761px) and (max-width:1100px){
+  #bms{flex-wrap:wrap;left:20px;right:20px;top:-62px}#bms .bm{min-width:88px;padding:0 8px}
+  #sheetwrap{width:calc(100% - 20px)!important;padding:14px!important}
+}
+@media (max-width:760px){
+  .pg{padding:12px 8px 18px!important}.pg::after{inset:4px}.pg>.orn,.marg,.pg .cn,.folio{display:none!important}
+  .gm .top h1{font-size:22px!important}
+  .gm .fgrid .bc.n2 .ill{margin:2px 0}.gm .fgrid .bc.n2 .ill .bf{transform:scale(1.18)}
+}
+@media (max-width:760px){.gm .top .trait{max-height:1.35em!important;white-space:nowrap;text-overflow:ellipsis}.gm .top .trait.open{white-space:normal;max-height:none!important}.gm .top{min-height:0!important}}
+@media (min-width:761px) and (max-width:1100px){
+  .gm .bc.n2{padding:8px 9px 7px!important}
+  .gm .bc.n2 h3{font-size:14px}.gm .bc.n2 .rar{font-size:10px}.gm .bc.n2>header{flex-wrap:wrap;gap:0 4px}
+  .gm .bc.n2 .ill{min-height:64px}.gm .bc.n2 .per small{display:none}
+  .gm .bc.n2 .pc b{font-size:19px}.gm .bc.n2 .pc svg{width:20px;height:20px}
+  .gm .bc.n2 .req{padding:2px 4px 0;gap:3px}.gm .bc.n2 .req small{font-size:8.5px;letter-spacing:.1em}.gm .bc.n2 .req .chip{font-size:11px;padding:0 4px 0 2px}
+  .gm .bc.n2 .o{width:18px;height:18px}
+}
+
 
 </style>
 <script>try{var cl=localStorage.getItem('panapana-skin')==='classic';document.getElementById(cl?'atlas-css':'classic-css').remove();}catch(e){document.getElementById('classic-css').remove();}</script>
@@ -1041,40 +1203,44 @@ window.PNP = window.PNP || {};
    *                      freeSteps n → os n primeiros espaços de deslocamento da vez são grátis
    *                      reach n → alcance de captura +n na rodada
    *                      none → sem efeito (rodada tranquila)                              */
+  /* Versão final: 6 cartas por estação (Dia calmo + 2 favoráveis + 1 neutra + 2 desafiadoras).
+   * t: f = favorável, n = neutra, d = desafiadora, c = calma.
+   * Efeitos novos: costPlus {R:n} · affCost {Afinidade:{R:±n}} · moveExtra n · reach (pode ser negativo, alcance mínimo 0)
+   *   captureGain {R:n} · lowP / lowE n (quem tem menos, na coleta) · coolBonus / heatBonus {R:n}
+   *   lossMult n · prodMinus {R:n} · noHeatLoss {R:n} · ambBlock {R:n} */
+  const M = (name, t, text, fx) => ({ name, t, text, fx: fx || {} });
   PNP.MODIFIERS = [
     [ // Primavera
-      { name: 'Chuva fina', text: 'Todos ganham +1 Pólen.', fx: { prod: { P: 1 } } },
-      { name: 'Floração tardia', text: 'Capturas custam 1 Isca a menos.', fx: { costMinus: { I: 1 } } },
-      { name: 'Brisa mansa', text: 'Os 2 primeiros espaços andados na vez são grátis.', fx: { freeSteps: 2 } },
-      { name: 'Orvalho', text: 'Todos ganham +1 Isca.', fx: { prod: { I: 1 } } },
-      { name: 'Céu limpo', text: 'Alcance de captura +1.', fx: { reach: 1 } },
-      { name: 'Manhã calma', text: 'Sem efeito.', fx: {} },
-      { name: 'Raios de sol', text: 'Todos ganham +1 Energia.', fx: { prod: { E: 1 } } }
+      M('Dia calmo', 'c', 'Sem efeito.'),
+      M('Chuva fina', 'f', 'Quem produziu menos Pólen na coleta ganha +2 Pólen (empate: todos os empatados).', { lowP: 2 }),
+      M('Desabrochar', 'f', 'Capturas de Seiva custam 1 Pólen a menos.', { affCost: { Seiva: { P: -1 } } }),
+      M('Flores doces', 'n', 'Cada captura feita na rodada rende 1 Isca.', { captureGain: { I: 1 } }),
+      M('Geada tardia', 'd', 'Capturas de Brasa custam +1 Energia.', { affCost: { Brasa: { E: 1 } } }),
+      M('Terra encharcada', 'd', 'Andar custa +1 Energia a cada vez que o pesquisador se move.', { moveExtra: 1 })
     ],
     [ // Verão
-      { name: 'Onda de calor', text: 'Todos ganham +1 Energia.', fx: { prod: { E: 1 } } },
-      { name: 'Maré cheia', text: 'Capturas custam 1 Energia a menos.', fx: { costMinus: { E: 1 } } },
-      { name: 'Ventania', text: 'Alcance de captura +1.', fx: { reach: 1 } },
-      { name: 'Seca breve', text: 'Capturas custam 1 Pólen a menos.', fx: { costMinus: { P: 1 } } },
-      { name: 'Noite fresca', text: 'Sem efeito.', fx: {} },
-      { name: 'Trilhas secas', text: 'Os 2 primeiros espaços andados na vez são grátis.', fx: { freeSteps: 2 } },
-      { name: 'Fartura', text: 'Todos ganham +1 Pólen.', fx: { prod: { P: 1 } } }
+      M('Dia calmo', 'c', 'Sem efeito.'),
+      M('Maré cheia', 'f', 'Capturas de Maré custam 1 Energia a menos.', { affCost: { 'Maré': { E: -1 } } }),
+      M('Fartura', 'f', 'Quem tem Resfriamento completo ganha +2 Pólen.', { coolBonus: { P: 2 } }),
+      M('Ventania', 'n', 'Alcance de captura +1, mas capturas custam +1 Energia.', { reach: 1, costPlus: { E: 1 } }),
+      M('Onda de calor', 'd', 'A perda do verão para quem não tem Resfriamento completo dobra.', { lossMult: 2 }),
+      M('Seca', 'd', 'Capturas custam 1 Pólen a mais.', { costPlus: { P: 1 } })
     ],
     [ // Outono
-      { name: 'Colheita', text: 'Todos ganham +1 Minério.', fx: { prod: { M: 1 } } },
-      { name: 'Ventos de folha', text: 'Os 2 primeiros espaços andados na vez são grátis.', fx: { freeSteps: 2 } },
-      { name: 'Neblina', text: 'Alcance de captura +1.', fx: { reach: 1 } },
-      { name: 'Frutos maduros', text: 'Todos ganham +1 Isca.', fx: { prod: { I: 1 } } },
-      { name: 'Tarde quieta', text: 'Sem efeito.', fx: {} },
-      { name: 'Veios expostos', text: 'Capturas custam 1 Minério a menos.', fx: { costMinus: { M: 1 } } }
+      M('Dia calmo', 'c', 'Sem efeito.'),
+      M('Colheita em bloco', 'f', 'Cada bloco completo de Âmbar produz +1 Minério.', { ambBlock: { M: 1 } }),
+      M('Veios expostos', 'f', 'Capturas custam 1 Minério a menos.', { costMinus: { M: 1 } }),
+      M('Vento de folhas', 'n', 'Capturas de Âmbar custam 1 Minério a menos; as de Seiva custam 1 Minério a mais.', { affCost: { 'Âmbar': { M: -1 }, Seiva: { M: 1 } } }),
+      M('Neblina', 'd', 'Alcance de captura −1: só captura onde está.', { reach: -1 }),
+      M('Terra seca', 'd', 'Produção de Pólen −1 (mínimo 0).', { prodMinus: { P: 1 } })
     ],
     [ // Inverno
-      { name: 'Geada leve', text: 'Sem efeito.', fx: {} },
-      { name: 'Brasas acesas', text: 'Todos ganham +1 Energia.', fx: { prod: { E: 1 } } },
-      { name: 'Neve alta', text: 'Capturas custam 1 Pólen a menos.', fx: { costMinus: { P: 1 } } },
-      { name: 'Silêncio branco', text: 'Alcance de captura +1.', fx: { reach: 1 } },
-      { name: 'Trilha congelada', text: 'Os 2 primeiros espaços andados na vez são grátis.', fx: { freeSteps: 2 } },
-      { name: 'Despensa cheia', text: 'Todos ganham +1 Isca.', fx: { prod: { I: 1 } } }
+      M('Dia calmo', 'c', 'Sem efeito.'),
+      M('Brasas acesas', 'f', 'Quem tem Aquecimento completo ganha +2 Energia.', { heatBonus: { E: 2 } }),
+      M('Fogueira comunitária', 'f', 'Quem tem menos Energia na coleta ganha +2 Energia (empate: todos os empatados).', { lowE: 2 }),
+      M('Gelo fino', 'n', 'Andar custa +1 Energia a cada vez que se move; capturas custam 1 Energia a menos.', { moveExtra: 1, costMinus: { E: 1 } }),
+      M('Geada pesada', 'd', 'Quem não tem Aquecimento completo perde também 1 Energia do estoque.', { noHeatLoss: { E: 1 } }),
+      M('Veios congelados', 'd', 'Produção de Minério −1 (mínimo 0).', { prodMinus: { M: 1 } })
     ]
   ];
 
@@ -1159,6 +1325,8 @@ window.PNP_AJUSTES_PADRAO = {};
   const A = PNP.ajustes = {
     repo: () => window.PNP_AJUSTES_PADRAO || {},
     local: readLocal(),
+    /* Valores padrão do jogo (código + js/ajustes-padrao.js), sem os ajustes salvos no navegador. */
+    padrao() { return merge(clone(BASE), A.repo()); },
     /* Ajustes em vigor (padrão do repositório + os salvos no navegador). */
     efetivos() { return merge(merge({}, A.repo()), A.local); },
     /* Aplica nos valores padrão e no catálogo (valem para a próxima partida; o catálogo vale já). */
@@ -1356,7 +1524,7 @@ window.PNP_AJUSTES_PADRAO = {};
     return {
       id: i, name: 'Jogador ' + (i + 1), color: PNP.COLORS[i], pos: null, res: { ...cfg.start }, q: 0, frac: { c: 0, r: 0 },
       farm: Array.from({ length: 5 }, () => Array(6).fill(null)), terrain: null,
-      cargo: [], arriving: [], base: [], chrys: [], queue: [], used: {}, myth: 0, items: [], up: {}, species: {}, freed: [], freeLeft: 0, lastGain: null, pollenTotal: 0
+      cargo: [], arriving: [], base: [], used: {}, myth: 0, items: [], up: {}, species: {}, freed: [], freeLeft: 0, lastGain: null, pollenTotal: 0
     };
   }
 
@@ -1374,7 +1542,7 @@ window.PNP_AJUSTES_PADRAO = {};
     const mr = PNP.rng(seed + 9);
     const decks = PNP.MODIFIERS.map(m => PNP.shuffle(m.map((x, i) => ({ ...x, id: i })), mr));
     PNP.G = {
-      cfg, round: 0, period: 'dia', k: 0, order: [], deck, box, discard: [], ahrima: [],
+      cfg, round: 0, period: 'dia', k: 0, order: [], deck, box, discard: [], chrysDiscard: [], ahrima: [],
       field: Array(cfg.fieldCols * cfg.fieldRows).fill(null),
       players: Array.from({ length: cfg.players }, (_, i) => newPlayer(i, cfg)),
       ver: 3, myth: { pool: ch.pool, taken: [] },
@@ -1387,7 +1555,10 @@ window.PNP_AJUSTES_PADRAO = {};
   /* ---------- salvar/carregar ---------- */
   PNP.save = () => { try { localStorage.setItem('panapana-v3', JSON.stringify(G())); } catch (e) { /* sem armazenamento: ok */ } };
   PNP.load = () => {
-    try { const s = localStorage.getItem('panapana-v3'); if (!s) return false; const g = JSON.parse(s); if (!g || g.ver !== 3 || !g.players || !g.cfg) return false; PNP.G = g; return true; }
+    try { const s = localStorage.getItem('panapana-v3'); if (!s) return false; const g = JSON.parse(s); if (!g || g.ver !== 3 || !g.players || !g.cfg) return false;
+      g.chrysDiscard = g.chrysDiscard || [];
+      g.players.forEach(p => { const old = [...(p.chrys || []), ...(p.queue || [])]; if (old.length) p.base.push(...old); delete p.chrys; delete p.queue; });   // partidas antigas: Crisálidas guardadas à parte voltam para a base
+      PNP.G = g; return true; }
     catch (e) { return false; }
   };
   PNP.clearSave = () => { try { localStorage.removeItem('panapana-v2'); } catch (e) { } };
@@ -1402,7 +1573,8 @@ window.PNP_AJUSTES_PADRAO = {};
     g.order = g.players.map((p, i) => i).sort((a, b) => (g.players[a].q - g.players[b].q) || (caps(g.players[a]) - caps(g.players[b])) || (a - b));
     PNP.log(`— Rodada ${r}/${PNP.totalRounds()}: ${PNP.seasonName(r)}, mês ${PNP.monthName(r)}. Ordem: ${g.order.map(i => g.players[i].name.replace('Jogador ', 'J')).join(' → ')} —`);
     PNP.drawModifier();                                                         // 1) carta sazonal
-    for (const p of g.players) { if (p.arriving.length) { PNP.receive(p, p.arriving); p.arriving = []; } PNP.checkHatch(p); }  // chegada do transporte e eclosões
+    for (const p of g.players) { if (p.arriving.length) { PNP.receive(p, p.arriving); p.arriving = []; } }  // chegada do transporte
+    PNP.computeModFlags();
     for (const p of g.players) PNP.collect(p);                                  // 2) produção
     PNP.renewField(r);                                                          // 3) renovação do campo
     g.players.forEach(p => { p.freeLeft = PNP.freeStepsFor(); });
@@ -1438,12 +1610,12 @@ window.PNP_AJUSTES_PADRAO = {};
   PNP.finish = function () {
     const g = G(); g.over = true;
     g.players.forEach(p => {
-      // Ah-Rimã: Crisálidas sazonais ainda fechadas desabrocham; míticas fora da fazenda também são libertadas (sem efeito)
+      // Ah-Rimã: Crisálidas sazonais ainda fechadas (na fazenda ou na base) desabrocham; míticas fora da fazenda também são libertadas (sem efeito)
       let q = 0;
-      [...p.queue, ...p.chrys].forEach(() => { const name = PNP.freeMythName(); p.myth++; const v = name === 'Áurea' ? g.cfg.auriaLiberation : g.cfg.mythLiberation; q += v; p.q += v; const mc = PNP.mythCard(name); mc.freedRound = g.round; mc.freedQ = v; p.freed.push(mc); });
-      p.queue = []; p.chrys = [];
+      const hatchAuto = () => { const name = PNP.freeMythName(); p.myth++; const v = name === 'Áurea' ? g.cfg.auriaLiberation : g.cfg.mythLiberation; q += v; p.q += v; const mc = PNP.mythCard(name); mc.freedRound = g.round; mc.freedQ = v; p.freed.push(mc); };
+      p.base = p.base.filter(c => { if (c.rar === 'crisalida') { if (c.kind === 'sazonal') { hatchAuto(); g.chrysDiscard.push(c); } return false; } return true; });
       p.base = p.base.filter(c => { if (c.rar === 'mitica') { q += PNP.liberate(p, c); return false; } return true; });
-      p.farm.forEach((row, r) => row.forEach((c, k) => { if (c) { q += PNP.liberate(p, c); p.farm[r][k] = null; } }));
+      p.farm.forEach((row, r) => row.forEach((c, k) => { if (c) { if (c.rar === 'crisalida') { hatchAuto(); g.chrysDiscard.push(c); } else q += PNP.liberate(p, c); p.farm[r][k] = null; } }));
       PNP.log(`Libertações finais: ${p.name} ganhou ${q} Quintessência.`);
     });
     g.final = g.players.map(p => ({ id: p.id, name: p.name, q: p.q, div: Object.keys(p.species).length, exo: p.freed.filter(c => c.rar === 'exotica').length, myth: p.myth }))
@@ -1550,7 +1722,7 @@ window.PNP_AJUSTES_PADRAO = {};
     const gain = { E: 0, I: 0, M: 0, P: 0 }, lines = [];
 
     // 1) Âmbar: blocos retangulares completos (1x2, 2x2, 3x2, 3x3 e giros)
-    const seen = new Set(); let amb = 0, ambBad = 0;
+    const seen = new Set(); let amb = 0, ambBad = 0, ambBlocks = 0;
     for (let i = 0; i < N; i++) {
       if (!has(cell(i), 'Âmbar') || seen.has(i)) continue;
       const comp = [], st = [i]; seen.add(i);
@@ -1558,7 +1730,7 @@ window.PNP_AJUSTES_PADRAO = {};
       const rs = comp.map(x => Math.floor(x / C)), cs = comp.map(x => x % C);
       const h = Math.max(...rs) - Math.min(...rs) + 1, w = Math.max(...cs) - Math.min(...cs) + 1;
       const ok = [[1, 2], [2, 1], [2, 2], [2, 3], [3, 2], [3, 3]].some(d => d[0] === h && d[1] === w) && h * w === comp.length;
-      if (ok) { comp.forEach(x => mark(x, 'Âmbar', val(cell(x), 'Âmbar'), `Bloco de Âmbar ${h}×${w}`)); amb += comp.reduce((a, x) => a + val(cell(x), 'Âmbar'), 0); }
+      if (ok) { ambBlocks++; comp.forEach(x => mark(x, 'Âmbar', val(cell(x), 'Âmbar'), `Bloco de Âmbar ${h}×${w}`)); amb += comp.reduce((a, x) => a + val(cell(x), 'Âmbar'), 0); }
       else { ambBad += comp.length; comp.forEach(x => notes[x].push('Âmbar fora de bloco retangular completo: não produz')); }
     }
     if (amb) { gain.M += amb; lines.push(`Blocos de Âmbar: +${amb} Minério`); }
@@ -1657,7 +1829,7 @@ window.PNP_AJUSTES_PADRAO = {};
       }
       cells[r][c] = { state, text, notes: notes[i], used: usedTot, cap: capTot };
     }
-    return { gain, lines, heat, cool, cells, vesp, fatuo };
+    return { gain, lines, heat, cool, cells, vesp, fatuo, ambBlocks };
   };
 })(window.PNP);
 
@@ -1684,6 +1856,25 @@ window.PNP_AJUSTES_PADRAO = {};
   PNP.freeStepsFor = () => fx().freeSteps || 0;
   PNP.modReach = () => fx().reach || 0;
   PNP.modCostMinus = k => (fx().costMinus && fx().costMinus[k]) || 0;
+  PNP.modMoveExtra = () => fx().moveExtra || 0;
+  /* Ajuste final de custo de captura para uma carta (menos só onde há custo; mais vale sempre). */
+  PNP.modAdjustCost = function (need, card) {
+    const f = fx(), out = { ...need };
+    for (const k of PNP.RES) {
+      let d = 0; const base = out[k] || 0;
+      if (f.costMinus && f.costMinus[k]) d -= f.costMinus[k];
+      if (f.costPlus && f.costPlus[k]) d += f.costPlus[k];
+      if (f.affCost) for (const a of (card.aff || [])) if (f.affCost[a] && f.affCost[a][k]) d += f.affCost[a][k];
+      if (d < 0) out[k] = base > 0 ? Math.max(0, base + d) : 0; else if (d > 0) out[k] = base + d;
+    }
+    return out;
+  };
+  /* Quem recebe os bônus de "menos Pólen/Energia" na coleta desta rodada (calculado uma vez). */
+  PNP.computeModFlags = function () {
+    const g = G(), f = fx(); g.modFlags = {};
+    if (f.lowP) { const v = g.players.map(p => PNP.production(p).gain.P), m = Math.min(...v); g.modFlags.lowP = g.players.map((p, i) => v[i] === m); }
+    if (f.lowE) { const v = g.players.map(p => p.res.E), m = Math.min(...v); g.modFlags.lowE = g.players.map((p, i) => v[i] === m); }
+  };
 
   /* Produção de um jogador na coleta da rodada. */
   PNP.production = function (p) {
@@ -1698,8 +1889,15 @@ window.PNP_AJUSTES_PADRAO = {};
       else { for (const k of PNP.RES) gain[k] = Math.floor(gain[k] / 2); lines.push(`Inverno: produção pela metade (Aquecimento ${a.heat}, precisa de ${g.cfg.heatNeed})`); }
     }
     if (a.vesp) for (const k of PNP.RES) gain[k] += a.vesp;          // Véspera não sofre queda no inverno
-    const mp = fx().prod;
+    const F = fx(), idx = g.players.indexOf(p), fl = g.modFlags || {};
+    if (F.lowP && fl.lowP && fl.lowP[idx]) { gain.P += F.lowP; lines.push(`Carta sazonal: produziu menos Pólen, +${F.lowP} Pólen`); }
+    if (F.lowE && fl.lowE && fl.lowE[idx]) { gain.E += F.lowE; lines.push(`Carta sazonal: menos Energia, +${F.lowE} Energia`); }
+    if (F.coolBonus && a.cool >= g.cfg.coolNeed) for (const k of Object.keys(F.coolBonus)) { gain[k] += F.coolBonus[k]; lines.push(`Carta sazonal: Resfriamento completo, +${F.coolBonus[k]} ${PNP.RES_SHORT[k]}`); }
+    if (F.heatBonus && a.heat >= g.cfg.heatNeed) for (const k of Object.keys(F.heatBonus)) { gain[k] += F.heatBonus[k]; lines.push(`Carta sazonal: Aquecimento completo, +${F.heatBonus[k]} ${PNP.RES_SHORT[k]}`); }
+    if (F.ambBlock && a.ambBlocks) for (const k of Object.keys(F.ambBlock)) { gain[k] += F.ambBlock[k] * a.ambBlocks; lines.push(`Carta sazonal: ${a.ambBlocks} bloco(s) de Âmbar, +${F.ambBlock[k] * a.ambBlocks} ${PNP.RES_SHORT[k]}`); }
+    const mp = F.prod;
     if (mp) for (const k of Object.keys(mp)) { gain[k] += mp[k]; lines.push(`Carta sazonal: +${mp[k]} ${PNP.RES_SHORT[k]}`); }
+    if (F.prodMinus) for (const k of Object.keys(F.prodMinus)) { const b = gain[k]; gain[k] = Math.max(0, gain[k] - F.prodMinus[k]); if (gain[k] !== b) lines.push(`Carta sazonal: −${b - gain[k]} ${PNP.RES_SHORT[k]}`); }
     return { gain, lines, heat: a.heat, cool: a.cool };
   };
   /* Prévia da próxima coleta (usa a estação/modificador atuais, sem modificador futuro). */
@@ -1707,6 +1905,8 @@ window.PNP_AJUSTES_PADRAO = {};
     const g = G(), pr = PNP.production(p), got = [];
     for (const k of PNP.RES) { const before = p.res[k]; p.res[k] = Math.min(PNP.limit(p, k), before + pr.gain[k]); got.push(`${p.res[k] - before} ${PNP.RES_SHORT[k]}`); }
     p.pollenTotal += pr.gain.P; p.lastGain = pr;
+    const F = fx();
+    if (F.noHeatLoss && PNP.seasonOf(g.round) === 3 && pr.heat < g.cfg.heatNeed) for (const k of Object.keys(F.noHeatLoss)) { const l = Math.min(p.res[k], F.noHeatLoss[k]); p.res[k] -= l; if (l) PNP.log(`${p.name} sem Aquecimento completo perdeu mais ${l} ${PNP.RES_SHORT[k]} do estoque.`); }
     PNP.log(`${p.name} coletou: ${got.join(', ')}.`);
   };
 
@@ -1718,7 +1918,7 @@ window.PNP_AJUSTES_PADRAO = {};
       const a = PNP.analyzeFarm(p);
       if (a.cool < g.cfg.coolNeed) {
         const lost = [];
-        for (const k of PNP.RES) { const l = Math.floor(p.res[k] * g.cfg.summerLossPct / 100); p.res[k] -= l; if (l) lost.push(`${l} ${PNP.RES_SHORT[k]}`); }
+        for (const k of PNP.RES) { const l = Math.floor(p.res[k] * Math.min(100, g.cfg.summerLossPct * (fx().lossMult || 1)) / 100); p.res[k] -= l; if (l) lost.push(`${l} ${PNP.RES_SHORT[k]}`); }
         PNP.log(`Verão: ${p.name} sem Resfriamento suficiente (${a.cool}/${g.cfg.coolNeed}) e perdeu ${lost.join(', ') || 'nada'}.`);
       } else PNP.log(`Verão: ${p.name} está resfriado (${a.cool}/${g.cfg.coolNeed}).`);
     });
@@ -1745,7 +1945,7 @@ window.PNP_AJUSTES_PADRAO = {};
   PNP.cellRC = i => ({ r: Math.floor(i / G().cfg.fieldCols), c: i % G().cfg.fieldCols });
   PNP.cellIdx = (r, c) => r * G().cfg.fieldCols + c;
   PNP.baseReach = p => (p.up.rede ? 2 : 1);          // Rede curta inicial: 1 (adjacentes ortogonais); Rede ampliada: 2
-  PNP.reachOf = (p, useBin) => PNP.baseReach(p) + PNP.modReach() + (useBin ? 1 : 0);
+  PNP.reachOf = (p, useBin) => Math.max(0, PNP.baseReach(p) + PNP.modReach() + (useBin ? 1 : 0));
 
   /* passos brutos entre a posição atual e o espaço i */
   PNP.rawSteps = function (p, i) {
@@ -1757,7 +1957,8 @@ window.PNP_AJUSTES_PADRAO = {};
   PNP.moveCost = function (p, i) {
     let steps = PNP.rawSteps(p, i);
     if (p.up.botas1) steps = Math.ceil(steps / 2);
-    return Math.max(0, steps - (p.freeLeft || 0));
+    const paid = Math.max(0, steps - (p.freeLeft || 0));
+    return PNP.rawSteps(p, i) > 0 ? paid + PNP.modMoveExtra() : paid;
   };
   PNP.canPay = (p, cost) => PNP.RES.every(k => (p.res[k] || 0) >= (cost[k] || 0));
 
@@ -1791,7 +1992,7 @@ window.PNP_AJUSTES_PADRAO = {};
     }
     // custo de captura
     const need = { ...card.cost };
-    for (const k of PNP.RES) if (need[k]) need[k] = Math.max(0, need[k] - PNP.modCostMinus(k));
+    Object.assign(need, PNP.modAdjustCost(need, card));
     if (opts.bin) for (const k of PNP.RES) if (need[k]) need[k] = Math.ceil(need[k] / 2);
     if (opts.vent && need.P) need.P = Math.ceil(need.P / 2);
     if (opts.express) { const ec = g.cfg.expressCost || { M: 1 }; for (const k of PNP.RES) if (ec[k]) need[k] = (need[k] || 0) + ec[k]; }   // envio expresso: paga Minério e a borboleta vai direto à base
@@ -1813,13 +2014,12 @@ window.PNP_AJUSTES_PADRAO = {};
     for (const k of PNP.RES) p.res[k] -= plan.pay[k] || 0;
     p.q -= plan.miss;
     let card = plan.card; g.field[i] = null;
+    const cg = (G().modCurrent && G().modCurrent.fx && G().modCurrent.fx.captureGain) || null;
+    if (cg) for (const k of Object.keys(cg)) { const b = p.res[k]; p.res[k] = Math.min(PNP.limit(p, k), b + cg[k]); if (p.res[k] > b) PNP.log(`Carta sazonal: ${p.name} ganhou ${p.res[k] - b} ${PNP.RES_SHORT[k]} pela captura.`); }
     if (card.rar === 'crisalida' && card.kind === 'comum') {                 // comum: vira a carta na hora
-      const real = PNP.mythCard(card.myth); PNP.log(`${p.name} virou a Crisálida comum: nasceu ${real.name}!`); card = real; p.myth++;
+      const real = PNP.mythCard(card.myth); PNP.log(`${p.name} virou a Crisálida comum: nasceu ${real.name}! A carta da Crisálida foi para o descarte de Crisálidas.`); g.chrysDiscard.push(card); card = real; p.myth++;
     }
-    if (card.rar === 'crisalida' && card.kind === 'sazonal' && (PNP.seasonOf(g.round) === card.color || PNP.seasonOf(g.round) === 4)) {
-      // sazonal capturada na própria estação da cor: desabrocha na mesma hora (decisão do Henrique)
-      p.queue.push({ ...card, viaCapture: true }); PNP.log(`${p.name} capturou uma Crisálida sazonal na estação da cor: ela desabrocha na hora! Escolha a mítica.`);
-    } else if (opts && opts.express) { PNP.receive(p, [card]); PNP.log(`${p.name} pagou o envio expresso: ${card.name} foi direto para a base, sem ocupar o transporte.`); }
+    if (opts && opts.express) { PNP.receive(p, [card]); PNP.log(`${p.name} pagou o envio expresso: ${card.name} foi direto para a base, sem ocupar o transporte.`); }
     else p.cargo.push(card);
     ['bin', 'vent', 'adapt'].forEach(k => { if (opts && opts[k]) PNP.consumeItem(p, { bin: 'binoculos', vent: 'ventilador', adapt: 'adaptador' }[k]); });
     let msg = `${p.name} capturou ${card.name}`;
@@ -1856,6 +2056,7 @@ window.PNP_AJUSTES_PADRAO = {};
   };
   PNP.freeCell = function (r, c) {
     const p = PNP.curPlayer(), card = p.farm[r][c]; if (!card) return false;
+    if (card.rar === 'crisalida') { PNP.toast('Uma Crisálida não é libertada: ela desabrocha na estação da cor e vira uma mítica.'); return false; }
     const q = PNP.liberate(p, card); p.farm[r][c] = null;
     PNP.log(`${p.name} libertou ${card.name}${q ? ` e ganhou ${q} Quintessência` : ''}.`); PNP.save(); return true;
   };
@@ -1931,34 +2132,27 @@ window.PNP_AJUSTES_PADRAO = {};
 
   PNP.hasInstalled = (p, name) => p.farm.some(row => row.some(c => c && c.name === name));
 
-  /* Recebe cartas na base: Crisálidas sazonais ficam fechadas; o resto vai para a mão da base. */
-  PNP.receive = function (p, cards) {
-    for (const c of cards) { if (c.rar === 'crisalida') p.chrys.push(c); else p.base.push(c); }
-    PNP.checkHatch(p);
-  };
-  /* Crisálidas fechadas cuja estação chegou passam para a fila de escolha. */
-  PNP.checkHatch = function (p) {
-    const s = PNP.seasonOf(G().round), keep = [];
-    for (const c of p.chrys) {
-      if (c.color === s || s === 4) { p.queue.push(c); PNP.log(`${p.name}: uma Crisálida sazonal desabrochou! Escolha a mítica.`); }
-      else keep.push(c);
-    }
-    p.chrys = keep;
-  };
+  /* Recebe cartas na base: tudo (inclusive Crisálidas) chega à base e espera ser instalado na fazenda. */
+  PNP.receive = function (p, cards) { for (const c of cards) p.base.push(c); };
+  /* Crisálida sazonal instalada na fazenda: pronta quando chega a estação da cor (ou o Ah-Rimã), ou se foi chocada com a Incubadora. */
+  PNP.chrysReady = c => !!c && c.rar === 'crisalida' && c.kind === 'sazonal' && (c.incubated || c.color === PNP.seasonOf(G().round) || PNP.seasonOf(G().round) === 4);
   PNP.availableSazonais = () => G().myth.pool.sazonal.filter(n => !G().myth.taken.includes(n));
-  PNP.chooseMyth = function (name) {
-    const p = PNP.curPlayer();
-    if (!p.queue.length) { PNP.toast('Nenhuma Crisálida desabrochando agora.'); return false; }
+  /* Escolhe a mítica: a Crisálida do espaço (r,c) da fazenda é trocada pela mítica, na mesma posição; a carta da Crisálida vai para o descarte exclusivo. */
+  PNP.chooseMyth = function (name, r, c) {
+    const p = PNP.curPlayer(), card = p.farm[r] && p.farm[r][c];
+    if (!card || card.rar !== 'crisalida' || card.kind !== 'sazonal') { PNP.toast('Escolha uma Crisálida sazonal na fazenda.'); return false; }
+    if (!PNP.chrysReady(card)) { PNP.toast(`Essa Crisálida só desabrocha no ${PNP.SEASON_NAMES[card.color]} (ou com a Incubadora).`); return false; }
     if (!PNP.availableSazonais().includes(name)) { PNP.toast('Essa mítica não está mais disponível.'); return false; }
-    const c = p.queue.shift(); G().myth.taken.push(name); p.myth++;
-    if (c.viaCapture && p.cargo.length < G().cfg.cargo) { p.cargo.push(PNP.mythCard(name)); PNP.log(`${p.name} escolheu ${name}. A mítica foi para o transporte.`); }
-    else { p.base.push(PNP.mythCard(name)); PNP.log(`${p.name} escolheu ${name}. A mítica foi para a base.`); } PNP.save(); return true;
+    G().myth.taken.push(name); p.myth++;
+    const real = PNP.mythCard(name); p.farm[r][c] = real; G().chrysDiscard.push(card);
+    PNP.log(`${p.name}: a Crisálida desabrochou e virou ${name}, no mesmo espaço da fazenda. A carta da Crisálida foi para o descarte de Crisálidas.`); PNP.save(); return true;
   };
-  PNP.useIncubator = function (idx) {
+  PNP.useIncubator = function (r, c) {
     const p = PNP.curPlayer();
     if (!PNP.hasItem(p, 'incubadora')) { PNP.toast('Você não tem Incubadora.'); return false; }
-    const c = p.chrys[idx]; if (!c) { PNP.toast('Escolha uma Crisálida fechada.'); return false; }
-    p.chrys.splice(idx, 1); p.queue.push(c); PNP.consumeItem(p, 'incubadora'); PNP.log(`${p.name} chocou uma Crisálida fora da estação.`); PNP.save(); return true;
+    const card = p.farm[r] && p.farm[r][c]; if (!card || card.rar !== 'crisalida' || card.kind !== 'sazonal') { PNP.toast('Escolha uma Crisálida sazonal na fazenda.'); return false; }
+    if (PNP.chrysReady(card)) { PNP.toast('Essa Crisálida já pode desabrochar.'); return false; }
+    card.incubated = true; PNP.consumeItem(p, 'incubadora'); PNP.log(`${p.name} chocou uma Crisálida fora da estação.`); PNP.save(); return true;
   };
   /* No Ah-Rimã final: escolhe automaticamente a primeira sazonal disponível. */
   PNP.freeMythName = function () {
@@ -2090,10 +2284,10 @@ window.PNP_AJUSTES_PADRAO = {};
 
   /* Clima de cada carta sazonal (pelo nome). kind: clear | clouds | rain | snow | fog | wind | heat | embers */
   PNP.WEATHER = {
-    'Chuva fina': 'rain', 'Floração tardia': 'clouds', 'Brisa mansa': 'wind', 'Orvalho': 'fog', 'Céu limpo': 'clear', 'Manhã calma': 'clear', 'Raios de sol': 'clear',
-    'Onda de calor': 'heat', 'Maré cheia': 'clouds', 'Ventania': 'wind', 'Seca breve': 'heat', 'Noite fresca': 'clear', 'Trilhas secas': 'clear', 'Fartura': 'clouds',
-    'Colheita': 'clouds', 'Ventos de folha': 'wind', 'Neblina': 'fog', 'Frutos maduros': 'clear', 'Tarde quieta': 'clouds', 'Veios expostos': 'clouds',
-    'Geada leve': 'snow', 'Brasas acesas': 'embers', 'Neve alta': 'snow', 'Silêncio branco': 'fog', 'Trilha congelada': 'snow', 'Despensa cheia': 'clouds'
+    'Dia calmo': 'clear', 'Chuva fina': 'rain', 'Desabrochar': 'clear', 'Flores doces': 'clouds', 'Geada tardia': 'fog', 'Terra encharcada': 'rain',
+    'Maré cheia': 'clouds', 'Fartura': 'clear', 'Ventania': 'wind', 'Onda de calor': 'heat', 'Seca': 'heat',
+    'Colheita em bloco': 'clouds', 'Veios expostos': 'clouds', 'Vento de folhas': 'wind', 'Neblina': 'fog', 'Terra seca': 'clear',
+    'Brasas acesas': 'embers', 'Fogueira comunitária': 'embers', 'Gelo fino': 'snow', 'Geada pesada': 'snow', 'Veios congelados': 'snow'
   };
   PNP.WEATHER_LABEL = { clear: 'céu limpo', clouds: 'nublado', rain: 'chuva', snow: 'neve', fog: 'neblina', wind: 'ventania', heat: 'calor forte', embers: 'brasas no ar' };
   PNP.ASTROS = { rubedo: 'Rubedo (o sol) em força', albedo: 'Albedo (a lua branca) em força', nigredo: 'Nigredo (a lua negra) em eclipse' };
@@ -2496,6 +2690,230 @@ window.PNP = window.PNP || {};
 })(window.PNP);
 
 </script>
+<script>/* js/atlas-wings.js */
+/* atlas-wings.js — borboletas com "dialeto de asa" por afinidade e forma própria por espécie. Só desenha. */
+(function (PNP) {
+  'use strict';
+  const PAL = PNP.PAL, INK = '#2b2630', A = PNP.art;
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const f = n => Math.round(n * 10) / 10;
+  let UID = 0;
+  const bez = (p0, p1, p2, p3, n) => { const o = []; for (let i = 0; i < n; i++) { const t = i / n, u = 1 - t; o.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); } return o; };
+  const bump = (s, c, w) => Math.exp(-Math.pow((s - c) / w, 2));
+
+  /* contorno-base das asas (mesmas proporções do jogo), já separado em borda de ataque, margem e borda interna */
+  function baseWing(kind, d, res) {
+    res = res || 1;
+    if (kind === 'F') {
+      const { fx, ty } = d;
+      return { lead: bez([0, 0], [10, -ty * .9], [fx * .5, -ty * 1.28], [fx, -ty], 14),
+        marg: [...bez([fx, -ty], [fx * 1.05, -ty * .5], [fx * .96, ty * .15], [fx * .68, ty * .42], 40 * res), ...bez([fx * .68, ty * .42], [fx * .42, ty * .56], [14, ty * .34], [0, 6], 16 * res)],
+        end: [[0, 6]] };
+    }
+    const { hx, hy } = d;
+    return { lead: bez([0, 8], [20, 4], [hx * .85, 8], [hx, hy * .5], 14),
+      marg: [...bez([hx, hy * .5], [hx * 1.02, hy * .98], [hx * .6, hy * 1.12], [hx * .32, hy * 1.04], 40 * res), ...bez([hx * .32, hy * 1.04], [hx * .12, hy * .98], [4, hy * .7], [0, hy * .4], 16 * res)],
+      end: [[0, hy * .4], [-1, hy * .2]] };
+  }
+  /* aplica deslocamento ao longo da normal na margem; fade perto da base */
+  function displace(w, disp) {
+    const m = w.marg, n = m.length, all = [...w.lead, ...m];
+    const cx = all.reduce((a, p) => a + p[0], 0) / all.length, cy = all.reduce((a, p) => a + p[1], 0) / all.length;
+    const out = m.map((p, i) => {
+      const a = m[Math.max(0, i - 1)], b = m[Math.min(n - 1, i + 1)];
+      let nx = (b[1] - a[1]), ny = -(b[0] - a[0]); const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+      if (nx * (p[0] - cx) + ny * (p[1] - cy) < 0) { nx = -nx; ny = -ny; }
+      const s = i / (n - 1), fade = s < .72 ? 1 : Math.max(0, 1 - (s - .72) / .28);
+      const d = disp(s, i) * fade;
+      return [p[0] + nx * d, p[1] + ny * d];
+    });
+    return { lead: w.lead, marg: out, end: w.end };
+  }
+  const poly = pts => 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L') + 'Z';
+  const smooth = pts => { let d = 'M' + f(pts[0][0]) + ',' + f(pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]; d += `Q${f(pts[i][0])},${f(pts[i][1])} ${f(m[0])},${f(m[1])}`; } return d + `L${f(pts[pts.length - 1][0])},${f(pts[pts.length - 1][1])}Z`; };
+
+  /* funções de borda de cada afinidade (px de deslocamento ao longo da margem, s de 0 a 1) */
+  const EDGE = {
+    Brasa: pr => s => { const u = (s * pr.n) % 1, saw = u < .68 ? u / .68 : (1 - u) / .32; return pr.amp * (saw - .3) * (.55 + .9 * (1 - s * .5)); },
+    Maré: pr => s => pr.amp * .85 * Math.sin(s * pr.n * 6.2832 + pr.ph),
+    Faísca: pr => s => { const k = Math.floor(s * pr.n), u = (s * pr.n) % 1, tri = u < .5 ? u * 2 : 2 - u * 2; return pr.amp * (tri - .35) * (1 + ((k * 37 + pr.seed) % 5) * .12); },
+    Seiva: pr => s => pr.amp * (Math.pow(Math.abs(Math.sin(Math.PI * s * pr.n + pr.ph)), .55) - .45),
+    Sopro: pr => s => pr.amp * .32 * Math.sin(s * pr.n * 6.2832 + pr.ph),
+    Âmbar: () => () => 0
+  };
+  /* bordas das espécies de uma afinidade só (mais afiadas); as exóticas seguem com as bordas aprovadas */
+  const EDGEP = {
+    Brasa: pr => s => { const u = (s * pr.n) % 1, t = u < .7 ? Math.pow(u / .7, 1.8) : Math.pow((1 - u) / .3, 1.8); return pr.amp * (t - .22) * (1.2 - .5 * s); },
+    Faísca: pr => s => { const u = (s * pr.n) % 1, t = Math.pow(1 - Math.abs(2 * u - 1), 2.4); return pr.amp * (t - .12) * (1.15 - .35 * s); }
+  };
+  const MODE = { Brasa: 'poly', Maré: 'smooth', Faísca: 'poly', Seiva: 'smooth', Sopro: 'smooth', Âmbar: 'poly' };
+
+  /* estruturas internas por afinidade (desenhadas dentro do recorte da asa) */
+  function inner(aff, wk, d, rnd, P, wingPath, facetPts) {
+    const L = wk === 'F' ? d.fx : d.hx, ang0 = wk === 'F' ? -66 : 8, ang1 = wk === 'F' ? 12 : 72, y0 = wk === 'F' ? 0 : 8;
+    const rays = (n, len, sw, op, col) => { let p = ''; for (let i = 0; i < n; i++) { const a = (ang0 + (ang1 - ang0) * (n === 1 ? .5 : i / (n - 1))) * Math.PI / 180; p += `M2,${y0}Q${f(Math.cos(a) * len * .5 + rnd() * 4)},${f(y0 + Math.sin(a) * len * .38)} ${f(Math.cos(a) * len)},${f(y0 + Math.sin(a) * len * .8)}`; } return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round"/>`; };
+    if (aff === 'Brasa') {
+      let g = `<radialGradient id="eg${UID}${wk}" cx="0" cy="${y0}" r="${L}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".35" stop-color="${P.l}" stop-opacity=".6"/><stop offset="1" stop-color="${P.d}" stop-opacity="0"/></radialGradient>`;
+      return { defs: g, body: `<path d="${wingPath}" fill="url(#eg${UID}${wk})"/>` + rays(9, L * .98, .9, .45, P.d) + rays(5, L * .7, 1.8, .22, '#ffd27a') };
+    }
+    if (aff === 'Maré') {
+      let s = ''; for (const k of [.86, .72, .58, .44]) s += `<path d="${wingPath}" transform="scale(${k})" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".6" stroke-width="1.1"/>`;
+      return { defs: '', body: s + rays(4, L * .9, .6, .35, P.d) };
+    }
+    if (aff === 'Faísca') {
+      let s = ''; const bolts = wk === 'F' ? 4 : 3;
+      for (let b = 0; b < bolts; b++) {
+        const a = (ang0 + (ang1 - ang0) * (b + .5) / bolts) * Math.PI / 180; let x = 2, y = y0, p = `M${x},${y}`; const steps = 6, len = L * .95 / steps;
+        for (let i = 1; i <= steps; i++) { x += Math.cos(a) * len + (rnd() - .5) * 6; y += Math.sin(a) * len * .8 + (rnd() - .5) * 9; p += `L${f(x)},${f(y)}`; if (i === 3 || i === 5) { const fa = a + (rnd() < .5 ? -.7 : .7); p += `M${f(x)},${f(y)}L${f(x + Math.cos(fa) * len * 1.1)},${f(y + Math.sin(fa) * len)}M${f(x)},${f(y)}`; } }
+        s += `<path d="${p}" fill="none" stroke="${P.l}" stroke-width="3" stroke-opacity=".55" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="${P.d}" stroke-width="1.5" stroke-opacity=".95" stroke-linejoin="round"/>`;
+      }
+      return { defs: '', body: s };
+    }
+    if (aff === 'Âmbar') {
+      const v = facetPts, c = [0, wk === 'F' ? 0 : 8]; let s = '';
+      for (let i = 0; i < v.length - 1; i++) s += `<path d="M${c[0]},${c[1]}L${f(v[i][0])},${f(v[i][1])}L${f(v[i + 1][0])},${f(v[i + 1][1])}Z" fill="${i % 3 === 0 ? P.d : i % 3 === 1 ? P.l : '#fff'}" fill-opacity="${i % 3 === 0 ? .26 : i % 3 === 1 ? .34 : .16}" stroke="${P.d}" stroke-width=".9" stroke-opacity=".7" stroke-linejoin="round"/>`;
+      for (let i = 0; i < v.length - 2; i += 2) s += `<path d="M${f(v[i][0])},${f(v[i][1])}L${f(v[i + 2][0])},${f(v[i + 2][1])}" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/>`;
+      return { defs: '', body: s };
+    }
+    if (aff === 'Sopro') {
+      let s = ''; for (let i = 0; i < 7; i++) { const a = (ang0 + (ang1 - ang0) * (i + .5) / 7) * Math.PI / 180, ln = L * (.55 + rnd() * .4); s += `<path d="M${f(4 + rnd() * 8)},${f(y0 + Math.sin(a) * 6)}C${f(Math.cos(a) * ln * .4)},${f(y0 + Math.sin(a) * ln * .1 - 6)} ${f(Math.cos(a) * ln * .7)},${f(y0 + Math.sin(a) * ln * .75 + 8)} ${f(Math.cos(a) * ln)},${f(y0 + Math.sin(a) * ln * .78)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="${f(.8 + rnd() * 1.3)}" stroke-linecap="round"/>`; }
+      return { defs: '', body: s };
+    }
+    /* Seiva: nervura central + ramos que se bifurcam como raiz/galho */
+    let s = ''; const a0 = (wk === 'F' ? -24 : 38) * Math.PI / 180, ln = L * .98, ex = Math.cos(a0) * ln, ey = y0 + Math.sin(a0) * ln * .8;
+    s += `<path d="M2,${y0}Q${f(ex * .5)},${f(y0 + (ey - y0) * .4)} ${f(ex)},${f(ey)}" fill="none" stroke="${P.d}" stroke-width="2.1" stroke-opacity=".8" stroke-linecap="round"/>`;
+    for (let i = 1; i <= 6; i++) for (const sd of [-1, 1]) {
+      const t = i / 7, bx = ex * t * .94, by = y0 + (ey - y0) * t * .8, a = a0 + sd * (.55 + t * .2), bl = ln * (.34 - t * .16) * (.8 + rnd() * .4), x2 = bx + Math.cos(a) * bl, y2 = by + Math.sin(a) * bl * .85;
+      s += `<path d="M${f(bx)},${f(by)}Q${f((bx + x2) / 2 + sd * 3)},${f((by + y2) / 2 - sd * 2)} ${f(x2)},${f(y2)}" fill="none" stroke="${P.d}" stroke-width="1.1" stroke-opacity=".7" stroke-linecap="round"/><path d="M${f((bx + x2) / 2)},${f((by + y2) / 2)}l${f(Math.cos(a + .7 * sd) * bl * .35)},${f(Math.sin(a + .7 * sd) * bl * .3)}" fill="none" stroke="${P.d}" stroke-width=".7" stroke-opacity=".6"/>`;
+    }
+    return { defs: '', body: s };
+  }
+
+  /* a borboleta: card = { name, id, rar, aff:[A] ou [A,B] } */
+  A.butterfly2 = function (card) {
+    const id = 'w' + (++UID), seed = hash(card.name), rnd = PNP.rng(seed);
+    const affs = card.aff, a0 = affs[0], a1 = affs[1] || null, PA = PAL[a0], PB = PAL[a1 || a0], rar = card.rar;
+    const has = k => affs.includes(k);
+    const sop = has('Sopro');
+    let fx = 100 + rnd() * 16, ty = 46 + rnd() * 14, hx = 62 + rnd() * 22, hy = 54 + rnd() * 12;
+    if (sop) { fx *= 1.14; ty *= .78; hx *= .82; hy *= .9; }
+    if (has('Âmbar') && !sop) { fx *= .94; hx *= 1.06; }
+    if (has('Brasa')) { ty *= 1.06; }
+    const pr = k => ({ n: ({ Brasa: 4 + Math.floor(rnd() * 3), Maré: 3 + Math.floor(rnd() * 3), Faísca: 5 + Math.floor(rnd() * 3), Seiva: 3 + Math.floor(rnd() * 3), Sopro: 3, Âmbar: 5 })[k], amp: ({ Brasa: 9 + rnd() * 4, Maré: 6 + rnd() * 3, Faísca: 12 + rnd() * 3, Seiva: 8 + rnd() * 3, Sopro: 6, Âmbar: 0 })[k], ph: rnd() * 6.28, seed: (rnd() * 1000) | 0 });
+    const P0 = pr(a0), P1 = a1 ? pr(a1) : null, hyb = !!a1, pure = !hyb;
+    if (pure && a0 === 'Brasa') { P0.amp *= 1.75; P0.n += 2; } if (pure && a0 === 'Faísca') { P0.amp *= 1.6; P0.n += 1; }
+    /* forma-base da espécie (só para afinidade única; as exóticas ficam como aprovadas):
+       0 larga · 1 varrida · 2 alta e curta · 3 cauda longa · 4 traça · 5 falcada */
+    const V = pure ? (card.v != null ? card.v : hash(card.name + 'v') % 6) : 0;
+    const TF = { 0: [[1, 0, 1], [1, 1]], 1: [[.92, -.28, .78], [.9, .9]], 2: [[.82, 0, 1.28], [.76, .82]], 3: [[.95, 0, .95], [1.05, 1.05]], 4: [[.98, .3, .88], [.62, .68]], 5: [[.95, 0, 1], [.92, .92]] }[V];
+    const RES = pure && (a0 === 'Brasa' || a0 === 'Faísca') ? 2 : 1;
+    const wA = hyb ? .62 : 1, wB = hyb ? .5 : 0;
+    let tailOn = has('Sopro') || has('Brasa') || has('Seiva') ? rnd() < (has('Sopro') ? 1 : .8) : rnd() < .45;
+    if (pure && V === 3) tailOn = true; if (pure && (V === 2 || V === 4) && !sop) tailOn = false;
+    const tl = (V === 3 ? 1.35 : 1) * (sop ? 38 + rnd() * 18 : has('Brasa') ? 17 + rnd() * 8 : 14 + rnd() * 14);
+    const dims = { fx, ty, hx, hy };
+    const build = wk => {
+      const w = baseWing(wk, dims, RES), tails = wk === 'H' && tailOn;
+      const dA = (pure && EDGEP[a0] ? EDGEP[a0] : EDGE[a0])(P0), dB = a1 ? EDGE[a1](P1) : () => 0;
+      const dispFn = (s, i) => {
+        let v = (a0 === 'Âmbar' ? 0 : dA(s, i) * wA) + (a1 && a1 !== 'Âmbar' ? dB(s, i) * wB : 0);
+        if (hyb && has('Sopro') && has('Faísca')) { v = EDGE.Sopro(P0.n ? P0 : P1)(s) * .4 + EDGE.Faísca(a0 === 'Faísca' ? P0 : P1)(s) * (.25 + .9 * Math.max(0, s - .35)); }
+        if (tails) { if (sop) v += tl * bump(s, .38, .035) + tl * .75 * bump(s, .58, .03); else if (has('Brasa')) v += tl * bump(s, .45, .06); else v += tl * bump(s, .5, .08); }
+        if (wk === 'F' && has('Brasa')) v += 5 * bump(s, .08, .05);
+        if (pure && V === 5 && wk === 'F') v += 17 * bump(s, .07, .05);
+        return v;
+      };
+      const dw = displace(w, dispFn);
+      let pts = [...dw.lead, ...dw.marg, ...dw.end], mode = (MODE[a0] === 'poly' || (a1 && MODE[a1] === 'poly')) ? 'poly' : 'smooth';
+      let facet = null;
+      if (has('Âmbar')) {
+        const all = pts, k = Math.max(5, Math.round(all.length / (hyb ? 11 : 7)));
+        const vs = []; let vi = 0; for (let i = 0; i < all.length; i += k, vi++) { const p = all[i], push = (pure && vi % 2 === 1 && i > 12) ? 1.13 : 1; vs.push([p[0] * push + (rnd() - .5) * (pure ? 3 : 5), p[1] * push + (rnd() - .5) * (pure ? 3 : 5)]); }
+        vs.push(all[all.length - 1]); facet = vs; pts = vs; mode = 'poly';
+      }
+      const path = mode === 'poly' ? poly(pts) : smooth(pts);
+      return { path, facet, mode };
+    };
+    const wings = { F: build('F'), H: build('H') };
+    const gr = (k, x2, y2) => hyb
+      ? `<linearGradient id="${id}${k}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${PA.l}"/><stop offset=".42" stop-color="${PA.m}"/><stop offset=".72" stop-color="${PB.m}"/><stop offset="1" stop-color="${PB.d}"/></linearGradient>`
+      : `<linearGradient id="${id}${k}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${PA.l}"/><stop offset=".55" stop-color="${PA.m}"/><stop offset="1" stop-color="${PA.d}"/></linearGradient>`;
+    const defs = gr('gf', 1, 1) + gr('gh', 1, 1);
+    const wop = sop ? .66 : .92;
+    const details = (wk, aff, P, dens) => {
+      const pt = () => { const u = rnd(), v = rnd(); return wk === 'F' ? [fx * (.2 + u * .66), -ty * (.08 + v * .7)] : [hx * (.22 + u * .6), 8 + hy * (.12 + v * .66)]; };
+      const N = n => Math.max(1, Math.round(n * dens)); let s = '';
+      if (aff === 'Brasa') {
+        for (let i = 0; i < N(11); i++) { const [x, y] = pt(), r = .8 + rnd() * 1.5; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 2.6)}" fill="#ff9a3a" fill-opacity=".32"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#ffe29a"/>`; }
+        for (let i = 0; i < N(3); i++) { let [x, y] = pt(), p = `M${f(x)},${f(y)}`; for (let j = 0; j < 4; j++) { x += (rnd() - .35) * 9; y += (rnd() - .5) * 9; p += `L${f(x)},${f(y)}`; } s += `<path d="${p}" fill="none" stroke="#ffb347" stroke-width="2.4" stroke-opacity=".5" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="#fff1b8" stroke-width=".8" stroke-linejoin="round"/>`; }
+      } else if (aff === 'Maré') {
+        for (let i = 0; i < N(7); i++) { const [x, y] = pt(), r = 1.8 + rnd() * 2.7; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".75" stroke-width=".8"/><circle cx="${f(x - r * .35)}" cy="${f(y - r * .35)}" r="${f(r * .25)}" fill="#fff"/>`; }
+        for (let i = 0; i < N(14); i++) { const [x, y] = pt(); s += `<path d="M${f(x - 4)},${f(y)}q4,-5.5 8,0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>`; }
+      } else if (aff === 'Faísca') {
+        for (let i = 0; i < N(9); i++) { const [x, y] = pt(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="4.2" fill="#fff6c0" fill-opacity=".4"/><circle cx="${f(x)}" cy="${f(y)}" r="1.5" fill="#fffbe0" stroke="${P.d}" stroke-width=".5"/>`; }
+        for (let i = 0; i < N(10); i++) { const [x, y] = pt(), a = rnd() * 6.28, l = 3 + rnd() * 4; s += `<path d="M${f(x)},${f(y)}l${f(Math.cos(a) * l)},${f(Math.sin(a) * l)}" stroke="${P.d}" stroke-width=".7" stroke-opacity=".7"/>`; }
+      } else if (aff === 'Âmbar') {
+        for (let i = 0; i < N(5); i++) { const [x, y] = pt(), a = rnd() * 3.14; for (let j = -1; j <= 1; j++) s += `<path d="M${f(x + Math.cos(a + 1.57) * j * 3.2 - Math.cos(a) * 5)},${f(y + Math.sin(a + 1.57) * j * 3.2 - Math.sin(a) * 5)}l${f(Math.cos(a) * 10)},${f(Math.sin(a) * 10)}" stroke="${P.d}" stroke-width=".7" stroke-opacity=".6"/>`; }
+        for (let i = 0; i < N(5); i++) { const [x, y] = pt(); s += `<path d="M${f(x)},${f(y - 4)}L${f(x + 2.4)},${f(y)}L${f(x)},${f(y + 4)}L${f(x - 2.4)},${f(y)}Z" fill="#fff" fill-opacity=".75"/>`; }
+      } else if (aff === 'Sopro') {
+        for (let i = 0; i < N(11); i++) { const [x, y] = pt(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.7 + rnd() * 1.1)}" fill="#fff" fill-opacity=".8"/>`; }
+        for (let i = 0; i < N(4); i++) { const [x, y] = pt(); s += `<path d="M${f(x - 10)},${f(y)}q10,-6 20,0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="2 3.5" stroke-linecap="round"/>`; }
+      } else {
+        for (let i = 0; i < N(18); i++) { const [x, y] = pt(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.6 + rnd() * .8)}" fill="${P.d}" fill-opacity=".5"/>`; }
+        for (let i = 0; i < N(4); i++) { const [x, y] = pt(); s += `<circle cx="${f(x)}" cy="${f(y)}" r="2.1" fill="${P.l}" fill-opacity=".85" stroke="${P.d}" stroke-width=".6" stroke-opacity=".7"/>`; }
+      }
+      return s;
+    };
+    const gold = (rar === 'rara' || rar === 'exotica') ? 1 : 0;
+    const wing = side => {
+      const mir = side === 'L' ? 'translate(116,80) scale(-1,1)' : 'translate(124,80)';
+      const one = (wk) => {
+        const w = wings[wk], d = { fx, ty, hx, hy }, G = wk === 'F' ? 'gf' : 'gh';
+        const i0 = inner(a0, wk, d, rnd, PA, w.path, w.facet), i1 = a1 ? inner(a1, wk, d, rnd, PB, w.path, w.facet) : null;
+        const nm = rar === 'comum' ? 2 : 3;
+        return { defs: i0.defs + (i1 ? i1.defs : ''), g: `<clipPath id="${id}c${wk}${side}"><path d="${w.path}"/></clipPath>
+          <path d="${w.path}" fill="url(#${id}${G})" fill-opacity="${wop}" filter="url(#aq)"/>
+          <g clip-path="url(#${id}c${wk}${side})">${i0.body}${i1 ? i1.body.replace(/stroke-opacity="([\d.]+)"/g, (m, o) => `stroke-opacity="${f(o * .85)}"`) : ''}${details(wk, a0, PA, a1 ? .6 : 1)}${a1 ? details(wk, a1, PB, .6) : ''}
+          <path d="${w.path}" fill="none" stroke="${PA.d}" stroke-width="7" stroke-opacity=".3"/></g>
+          <path d="${w.path}" fill="none" stroke="${INK}" stroke-width="1.35" stroke-linejoin="round" filter="url(#ink)"/>${gold ? `<path d="${w.path}" fill="none" stroke="#c99a3f" stroke-width=".8" stroke-opacity=".9" transform="scale(.965)"/>` : ''}` };
+      };
+      const H = one('H'), F = one('F');
+      const mt = ([a, sh, d]) => `matrix(${a},0,${sh},${d},0,0)`;
+      return { defs: H.defs + F.defs, g: `<g transform="${mir}"><g transform="${mt([TF[1][0], 0, TF[1][1]])}">${H.g}</g><g transform="${mt(TF[0])}">${F.g}</g></g>` };
+    };
+    const WL = wing('L'), WR = wing('R');
+    /* corpo igual ao do jogo */
+    const ref = A.butterfly0({ name: card.name, id: 1, rar: 'comum', aff: [a0] }), bi = ref.indexOf('<g filter="url(#ink)"><ellipse cx="120" cy="124"'), body = ref.slice(bi, ref.lastIndexOf('</svg>'));
+    return `<svg class="bf" viewBox="-10 -4 260 205" role="img" aria-label="${card.name}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}${WL.defs}${WR.defs}</defs>${WL.g}${WR.g}${body}</svg>`;
+  };
+
+  /* ----- ligação com o jogo ----- */
+  A.butterfly0 = A.butterfly;                                        // desenho antigo (usado para o corpo, míticas e Crisálidas)
+  const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  /* forma-base de cada espécie: distribuída sem repetir dentro da afinidade (até 6 formas) */
+  function allCards(g) {
+    const out = [...(g.deck || []), ...(g.box || []), ...(g.discard || []), ...(g.ahrima || []), ...(g.field || []).filter(Boolean)];
+    (g.players || []).forEach(p => { out.push(...p.cargo, ...p.arriving, ...p.base, ...(p.freed || [])); p.farm.forEach(r => r.forEach(c => c && out.push(c))); });
+    return out;
+  }
+  PNP.variantOf = function (name) {
+    const g = PNP.G; if (!g) return hashS(name + 'v') % 6;
+    if (!g.variants) {
+      const per = {}; allCards(g).forEach(c => { if (c.aff && c.aff.length === 1 && c.rar !== 'crisalida' && c.rar !== 'mitica') (per[c.aff[0]] = per[c.aff[0]] || new Set()).add(c.name); });
+      g.variants = {}; Object.values(per).forEach(set => [...set].sort().forEach((n, i) => { g.variants[n] = i % 6; }));
+    }
+    const v = g.variants[name]; return v == null ? hashS(name + 'v') % 6 : v;
+  };
+  const cache = new Map();
+  A.butterfly = function (card, opt) {
+    if (!card || card.rar === 'mitica' || card.rar === 'crisalida' || !card.aff || card.aff[0] === 'Arcano') return A.butterfly0(card, opt);
+    const v = card.aff.length === 1 ? PNP.variantOf(card.name) : 0, key = card.name + '|' + card.aff.join('+') + '|' + card.rar + '|' + v;
+    let s = cache.get(key); if (!s) { s = A.butterfly2({ name: card.name, id: card.id, rar: card.rar, aff: card.aff, v }); cache.set(key, s); }
+    return s;
+  };
+})(window.PNP);
+
+</script>
 <script>/* js/ui.js */
 /* =====================================================================
  * ui.js — Interface. Tudo é desenhado por render() a partir do estado;
@@ -2633,22 +3051,27 @@ window.PNP = window.PNP || {};
     if (!m.once) return `<p class="hint">${m.auto ? 'Passiva, aplicada pelo jogo.' : 'Passiva: aplique à mão.'}</p>`;
     return `<div class="btns"><button data-a="ability" data-n="${card.name}" class="${st.can ? 'pri' : 'dis'}">${m.auto ? 'Usar ' : 'Registrar uso de '}${card.name}${m.once === 'estacao' ? ' (1×/estação)' : ' (1×/partida)'}</button>${st.can ? '' : `<small class="err">${st.why}</small>`}</div>${m.auto ? '' : '<p class="hint">Efeito ainda não automatizado: o jogo só registra o uso; aplique o efeito à mão.</p>'}`;
   }
+  /* Crisálidas agora ocupam um espaço da fazenda (sem produção). Esta lista só mostra onde estão e o descarte exclusivo. */
+  function chrysCells(vp) { const o = []; vp.farm.forEach((row, r) => row.forEach((c, k) => { if (c && c.rar === 'crisalida') o.push({ r, c: k, card: c }); })); return o; }
+  const coord = (r, c) => String.fromCharCode(65 + c) + (r + 1);
   function chrysPanel(g, vp, mine) {
+    const cs = chrysCells(vp), SN = PNP.SEASON_NAMES, disc = g.chrysDiscard || [];
+    const st = c => PNP.chrysReady(c) ? 'Pronta: toque nela na grade para escolher a mítica' : `Aguarda o ${SN[c.color]}`;
     if (SKIN()) {
-      const SN = PNP.SEASON_NAMES, plates = vp.chrys.map((c, i) => `<figure class="plate chrp sz-${c.color}"><div class="glass">${PNP.skin.chrysArt(c)}</div><figcaption><b>Crisálida ${SN[c.color]}</b><small>desabrocha no ${SN[c.color]}, no Ah-Rimã ou com a Incubadora</small>${mine && PNP.hasItem(vp, 'incubadora') ? `<button data-a="incubate" data-i="${i}">Usar Incubadora</button>` : ''}</figcaption></figure>`).join('');
-      return hatchPanel(g, vp, mine) + `<div class="panel chrysp"><h4><span>Crisálidas sazonais fechadas (${vp.chrys.length})</span></h4>${plates ? `<div class="mesa">${plates}</div>` : '<p class="pnote">Nenhuma crisálida fechada. Elas aparecem no campo; capturada na estação da cor, desabrocha na hora.</p>'}<p class="pnote">Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
+      const plates = cs.map(o => `<figure class="plate chrp sz-${o.card.color}${PNP.chrysReady(o.card) ? ' ready' : ''}" data-a="fcell" data-r="${o.r}" data-c="${o.c}"><div class="glass">${PNP.skin.chrysArt(o.card)}</div><figcaption><b>Crisálida ${SN[o.card.color]}</b><small>espaço ${coord(o.r, o.c)} · ${st(o.card)}</small></figcaption></figure>`).join('');
+      return `<div class="panel chrysp"><h4><span>Crisálidas na fazenda (${cs.length})</span></h4>${plates ? `<div class="mesa">${plates}</div>` : '<p class="pnote">Nenhuma Crisálida na fazenda. A sazonal capturada vai pelo transporte, é instalada num espaço e fica ali, sem produzir, até a estação da cor.</p>'}<p class="pnote">Descarte de Crisálidas: <b>${disc.length}</b> · Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
     }
-    return hatchPanel(g, vp, mine) + `<div class="panel"><h3>🥚 Crisálidas sazonais fechadas (${vp.chrys.length})</h3>${vp.chrys.map((c, i) => `<div class="btns"><span class="chip">Cor: ${PNP.SEASON_NAMES[c.color]}</span>${mine && PNP.hasItem(vp, 'incubadora') ? `<button data-a="incubate" data-i="${i}">Usar Incubadora</button>` : ''}</div>`).join('') || '<em>Nenhuma.</em>'}
-      <p class="hint">Cada uma desabrocha na estação da cor, no Ah-Rimã ou com a Incubadora. Capturada na estação da cor, desabrocha na hora. Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
+    return `<div class="panel"><h3>🥚 Crisálidas na fazenda (${cs.length})</h3>${cs.map(o => `<div class="btns"><span class="chip">${coord(o.r, o.c)} · ${SN[o.card.color]}</span> ${st(o.card)}</div>`).join('') || '<em>Nenhuma.</em>'}
+      <p class="hint">Ocupam um espaço da fazenda e não produzem. Desabrocham na estação da cor, no Ah-Rimã ou com a Incubadora. Descarte de Crisálidas: <b>${disc.length}</b>. Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
   }
-  function hatchPanel(g, vp, mine) {
-    let h = '';
-    if (vp.queue.length) {
-      const av = PNP.availableSazonais();
-      h += `<div class="panel hatch"><h3>🦋 Uma Crisálida desabrochou! Escolha a mítica</h3>${mine ? '' : '<p class="hint">Só o jogador da vez escolhe.</p>'}
-        <div class="shop">${av.map(n => `<div class="shopi"><b>${n}</b><p>${PNP.MYTHS.find(m => m.name === n).text}</p>${mine ? `<button class="pri" data-a="hatch" data-n="${n}">Escolher ${n}</button>` : ''}</div>`).join('') || '<em>Nenhuma disponível.</em>'}</div></div>`;
-    }
-    return h;
+  /* Janela de escolha: aparece ao selecionar, na fazenda, uma Crisálida sazonal que já pode desabrochar. */
+  function hatchWindow(g, vp, mine, r, c, card) {
+    const av = PNP.availableSazonais(), SN = PNP.SEASON_NAMES;
+    return `<div class="hatchwin" role="dialog" aria-label="Escolha a mítica"><div class="hw-box sz-${card.color}">
+      <button class="hw-x" data-a="fclose" aria-label="Fechar">×</button>
+      <h3>A Crisálida ${SN[card.color]} desabrochou</h3><p class="hw-sub">Espaço ${coord(r, c)} da fazenda. Escolha a mítica sazonal: ela ocupa este mesmo espaço e a carta da Crisálida vai para o descarte de Crisálidas.</p>
+      ${mine ? '' : '<p class="hint">Só o jogador da vez escolhe.</p>'}
+      <div class="hw-list">${av.map(n => { const mc = PNP.mythCard(n); return `<div class="hw-opt">${SKIN() ? `<div class="hw-card">${PNP.skin.card(mc)}</div>` : ''}<b>${n}</b><p>${PNP.MYTHS.find(m => m.name === n).text}</p>${mine ? `<button class="pri" data-a="hatch" data-n="${n}">Escolher ${n}</button>` : ''}</div>`; }).join('') || '<em>Nenhuma mítica sazonal disponível.</em>'}</div></div></div>`;
   }
 
   /* ---------- aba Fazenda ---------- */
@@ -2668,7 +3091,12 @@ window.PNP = window.PNP || {};
     let info = '';
     if (UI.farmSel) {
       const { r, c } = UI.farmSel, st = a.cells[r][c], card = vp.farm[r][c];
-      if (card) info = `<div class="panel"><h3>${card.name}</h3>${cardHTML(card, { noCost: true })}<p>${st.text}</p>${st.notes && st.notes.length ? `<ul>${st.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
+      if (card && card.rar === 'crisalida') {
+        const ready = PNP.chrysReady(card), SN = PNP.SEASON_NAMES;
+        info = `<div class="panel"><h3>${card.kind === 'sazonal' ? 'Crisálida ' + SN[card.color] : 'Crisálida'}</h3>${cardHTML(card, { noCost: true })}<p>Ocupa este espaço, mas não produz nem entra nas combinações. ${ready ? 'Já pode desabrochar.' : 'Desabrocha no ' + SN[card.color] + ', no Ah-Rimã ou com a Incubadora.'}</p>${mine && !ready && PNP.hasItem(vp, 'incubadora') ? `<div class="btns"><button data-a="incubate" data-r="${r}" data-c="${c}">Usar Incubadora</button></div>` : ''}</div>`;
+        if (ready && card.kind === 'sazonal') UI._hw = hatchWindow(g, vp, mine, r, c, card);
+      }
+      else if (card) info = `<div class="panel"><h3>${card.name}</h3>${cardHTML(card, { noCost: true })}<p>${st.text}</p>${st.notes && st.notes.length ? `<ul>${st.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
         ${mine && card.rar === 'mitica' ? abilityBtn(vp, card) : ''}${mine ? `<div class="btns"><button data-a="freecell">Libertar (ganha Quintessência conforme a raridade)</button>${PNP.hasItem(vp, 'matriz') && card.rar !== 'exotica' && card.rar !== 'mitica' ? `<button data-a="matrix" class="${UI.mode === 'matrix' ? 'pri' : ''}">${UI.mode === 'matrix' ? 'Toque no destino vazio…' : 'Mover com a Matriz'}</button>` : ''}</div>` : ''}</div>`;
       else info = `<div class="panel"><p>${hc ? (PNP.brasaConflict(vp.farm, r, c, hc) ? '<span class="err">Posição bloqueada: Brasa não pode ficar ao lado de Maré ou Seiva.</span>' : 'Espaço livre: toque para instalar a borboleta escolhida.') : 'Espaço vazio.'}</p></div>`;
     }
@@ -2688,7 +3116,7 @@ window.PNP = window.PNP || {};
   }
 
   /* ---------- aba Estação de controle ---------- */
-  function stationTab(g, vp, mine) {
+  function stationTabClassic(g, vp, mine) {
     const group = (kind, title) => `<h3>${title}</h3><div class="shop">${PNP.CATALOG.filter(x => x.kind === kind).map(it => {
       const owned = it.kind !== 'item' && vp.up[it.id], chk = mine ? PNP.canBuy(vp, it.id) : { ok: false, why: 'Não é a vez deste jogador.' };
       return `<div class="shopi ${owned ? 'owned' : ''}"><b>${it.name}</b> ${owned ? '<em>✔ ativo</em>' : ''}<p>${it.short}</p><div>${costChips(it.cost)}</div>
@@ -2699,6 +3127,30 @@ window.PNP = window.PNP || {};
       <div class="panel"><h3>Inventário (${vp.items.length}/${PNP.ITEM_SLOTS})</h3><div class="chips">${vp.items.map(id => `<span class="chip">${PNP.catalogItem(id).name}</span>`).join('') || '<em>vazio</em>'}</div>
       <p>Equipamentos: Rede curta e Botas básicas (iniciais)${Object.keys(vp.up).filter(id => PNP.catalogItem(id).kind === 'personagem').length ? ', ' : ''}${Object.keys(vp.up).filter(id => PNP.catalogItem(id).kind === 'personagem').map(id => PNP.catalogItem(id).name).join(', ')}. Melhorias de base: ${Object.keys(vp.up).filter(id => PNP.catalogItem(id).kind === 'base').map(id => PNP.catalogItem(id).name).join(', ') || 'nenhuma'}.</p></div>
       ${group('personagem', 'Equipamentos do pesquisador')}${group('base', 'Melhorias da base')}${group('item', 'Itens de uso único')}</section>`;
+  }
+
+
+  const EMB = { rede: '<circle cx="20" cy="20" r="13"/><path d="M7 20h26M20 7v26M11 11l18 18M29 11L11 29"/>', botas1: '<path d="M13 8h10v14l9 4v7H11V8z"/><path d="M11 29h21"/>', bau: '<rect x="8" y="17" width="24" height="15" rx="2"/><path d="M8 17a12 9 0 0 1 24 0M8 24h24"/><rect x="18" y="22" width="4" height="5"/>', transporte: '<path d="M7 14l8 6-8 6M17 14l8 6-8 6M27 14l8 6-8 6"/>', expansao: '<rect x="8" y="8" width="11" height="11"/><rect x="21" y="8" width="11" height="11"/><rect x="8" y="21" width="11" height="11"/><path d="M26.5 22v10M21.5 27h10"/>', binoculos: '<circle cx="12" cy="24" r="7"/><circle cx="28" cy="24" r="7"/><path d="M12 17V9h6v10M28 17V9h-6v10M19 22h2"/>', ventilador: '<path d="M20 20c-8-2-8-11 0-12 2 6 2 8 0 12zM20 20c2-8 11-8 12 0-6 2-8 2-12 0zM20 20c8 2 8 11 0 12-2-6-2-8 0-12zM20 20c-2 8-11 8-12 0 6-2 8-2 12 0z"/>', adaptador: '<circle cx="20" cy="20" r="12"/><path d="M20 8v24"/><path d="M26 20a6 6 0 0 1-6 6"/><circle cx="14" cy="20" r="3"/>', matriz: '<rect x="7" y="7" width="10" height="10"/><rect x="23" y="23" width="10" height="10"/><path d="M20 12h10M26 8l4 4-4 4M20 28H10M14 24l-4 4 4 4"/>', incubadora: '<ellipse cx="20" cy="21" rx="8" ry="12"/><path d="M12 17h16M12 24h16M20 4v5"/>', lure: '<path d="M8 12h24M8 20h24M8 28h24"/><circle cx="20" cy="20" r="3.5" fill="#c99a3f"/><path d="M26 28l3 6"/>' };
+  function stationTab(g, vp, mine) {
+    if (!(PNP.skin && PNP.skin.on) || !PNP.art) return stationTabClassic(g, vp, mine);
+    const A = PNP.art, NM = { E: 'Energia', I: 'Iscas', M: 'Minérios', P: 'Pólen' };
+    const emb = c => {
+      if (c.id.startsWith('arm')) return `<div style="position:relative;width:40px;height:40px"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b4a1a" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8h12M15 8v4l-5 4v16h20V16l-5-4V8"/></svg><span style="position:absolute;left:11px;top:17px">${A.resIcon(c.id.slice(3), 18)}</span></div>`;
+      return `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b4a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${EMB[c.id] || ''}</svg>`;
+    };
+    const card = c => {
+      const own = c.kind !== 'item' && vp.up[c.id], chk = mine ? PNP.canBuy(vp, c.id) : { ok: false, why: 'Não é a vez deste jogador.' };
+      const lack = Object.entries(c.cost).filter(([k, v]) => (vp.res[k] || 0) < v).map(([k, v]) => `${v - vp.res[k]} ${NM[k]}`).join(' e ');
+      const st = own ? '<div class="seal">ativo</div>' : chk.ok ? `<button data-a="buy" data-id="${c.id}" class="buy">Comprar</button>` : `<span class="lack">${lack && mine ? 'Faltam ' + lack : chk.why}</span>`;
+      return `<div class="it ${own ? 'own' : ''}"><div class="em">${emb(c)}</div><h4>${c.name}</h4><p>${c.short}</p><div class="pr">${Object.entries(c.cost).map(([k, v]) => `<span class="${(vp.res[k] || 0) < v ? 'no' : ''}">${A.resIcon(k, 18)}<b>${v}</b></span>`).join('')}</div><div class="st">${st}</div></div>`;
+    };
+    const by = k => PNP.CATALOG.filter(c => c.kind === k).map(card).join('');
+    const slots = Array.from({ length: PNP.ITEM_SLOTS }, (_, i) => vp.items[i] ? `<div class="slot full"><span>${PNP.catalogItem(vp.items[i]).name}</span></div>` : `<div class="slot"><span>espaço ${i + 1}<br>livre</span></div>`).join('');
+    return `<section class="card-sec est"><h2>Estação de controle · ${vp.name}</h2>${resBar(vp)}<p class="sub">A bancada do pesquisador. Custos são provisórios. Itens de uso único ocupam um dos ${PNP.ITEM_SLOTS} espaços do inventário.</p>
+      <div class="shelf">Inventário</div><div class="slots">${slots}</div>
+      <div class="shelf">Equipamentos do pesquisador</div><div class="grid g3">${by('personagem')}</div>
+      <div class="shelf">Melhorias da base</div><div class="grid">${by('base')}</div>
+      <div class="shelf">Itens de uso único</div><div class="grid">${by('item')}</div></section>`;
   }
 
   /* ---------- aba Sazonais ---------- */
@@ -2721,6 +3173,61 @@ window.PNP = window.PNP || {};
     return `<div class="panel"><h3>🔮 Míticas desta mesa</h3><p><b>Sazonais</b> (você escolhe ao desabrochar): ${g.myth.pool.sazonal.length}</p><ul class="small">${g.myth.pool.sazonal.map(rows).join('')}</ul>
       <p><b>Comuns</b> (reveladas só ao virar a Crisálida): ${g.myth.pool.comum.length}.</p></div>`;
   }
+
+
+  /* ---------- aba Jogo, versão Atlas: páginas pequenas, passos − / + e destaque do que foi alterado ---------- */
+  const JTABS = [['partida', 'Partida'], ['reservas', 'Reservas'], ['custos', 'Custos'], ['modif', 'Modificadores'], ['visual', 'Visual'], ['avancado', 'Avançado']];
+  function gameTabSkin(g) {
+    const A = PNP.art, c = g.cfg, P0 = PNP.ajustes.padrao(), dr = UI.ajDraft || null, cur = UI.jtab || 'partida';
+    const NM = { E: 'Energia', I: 'Iscas frutíferas', M: 'Minérios', P: 'Pólen' };
+    const val = (path, root) => { const v = dr ? getPath(dr, path) : undefined; if (v != null) return v; return getPath(root, path) || 0; };
+    const R = { cfg: PNP.DEFAULTS, catalog: Object.fromEntries(PNP.CATALOG.map(i => [i.id, i.cost])) };
+    const stp = (path, extra) => `<span class="stp"><i data-j="-1" data-p="${path}" role="button" aria-label="menos">−</i><input type="number" min="0" data-aj="${path}" data-def="${getPath(P0, path) || 0}" value="${val(path, R)}"${extra || ''}><i data-j="1" data-p="${path}" role="button" aria-label="mais">+</i></span>`;
+    const row = (path, icon, lbl, sub) => `<div class="row" data-rp="${path}"><div class="lb">${icon || ''}<span>${lbl}${sub ? `<small>${sub}</small>` : ''}</span></div>${stp(path)}<span class="def"></span><button class="rst" data-j="r" data-p="${path}">restaurar</button></div>`;
+    const res4 = (base, title) => `<div class="shelf">${title}</div>` + PNP.RES.map(k => row(base + '.' + k, A.resIcon(k, 28), NM[k])).join('');
+    const grp = (base, title) => `<div class="row g4"><div class="lb"><span>${title}</span></div>${PNP.RES.map(k => `<span class="mini">${A.resIcon(k, 18)}${stp(base + '.' + k)}</span>`).join('')}</div>`;
+    const sel = `<label class="f">Jogadores<select id="cf_players">${[2, 3, 4].map(n => `<option ${c.players === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    const cf = (id, v, l) => `<label class="f">${l}<input id="cf_${id}" type="number" value="${v}"></label>`;
+    const pages = {
+      partida: `<div class="shelf" style="margin-top:0">Mesa</div><div class="cfgs">${sel}${cf('seed', c.seed, 'Semente (0 = aleatória)')}</div><div class="shelf">Rodadas por estação</div><div class="cfgs">${cf('s0', c.seasonLengths[0], 'Primavera')}${cf('s1', c.seasonLengths[1], 'Verão')}${cf('s2', c.seasonLengths[2], 'Outono')}${cf('s3', c.seasonLengths[3], 'Inverno')}</div>
+        <div class="foot"><button class="buy" data-a="applycfg">Reiniciar com estes parâmetros</button><button class="buy alt" data-a="restart">Reiniciar com nova semente</button></div>`,
+      reservas: res4('cfg.storage', 'Reserva máxima (limite de estoque)') + res4('cfg.start', 'Reserva inicial (quando a partida começa)') + '<p class="adv">Não existe reserva mínima: o estoque nunca fica abaixo de zero. Reservas e custos dos itens mudam na hora; reserva inicial e custos de captura valem na próxima partida.</p>',
+      custos: `<div class="shelf" style="margin-top:0">Ajuste por raridade (soma em cada recurso)</div>${row('cfg.costAdj.comum', '', 'Comuns')}${row('cfg.costAdj.rara', '', 'Raras')}${row('cfg.costAdj.exotica', '', 'Exóticas')}
+        <div class="shelf">Crisálidas e envio</div>${grp('cfg.chrysCost.sazonal', 'Crisálida sazonal')}${grp('cfg.chrysCost.comum', 'Crisálida comum')}${grp('cfg.expressCost', 'Envio expresso (extra)')}
+        <div class="shelf">Compras da Estação</div>${PNP.CATALOG.map(it => grp('catalog.' + it.id, it.name)).join('')}`,
+      modif: `<div class="leg"><span>▌<b style="color:#3f7a4c">favorável</b></span><span>▌<b style="color:#777">neutra ou calma</b></span><span>▌<b style="color:#9a3a2e">desafiadora</b></span></div>
+        <div class="seas">${[0, 1, 2, 3].map(k => `<div class="sc"><h5>${A.seasonIcon(k, 26)}${PNP.SEASON_NAMES[k]}</h5>${PNP.MODIFIERS[k].map(m => `<div class="mc2 ${m.t}"><em>${{ f: 'favorável', n: 'neutra', d: 'desafiadora', c: 'calma' }[m.t]}</em><b>${m.name}</b>${m.text}</div>`).join('')}</div>`).join('')}</div>
+        <p class="adv">Seis cartas por estação; três saem por partida (uma por rodada). Os números dos efeitos ficam no código (js/config.js).</p>`,
+      visual: `<p class="adv" style="margin-top:0">O visual Atlas (céu, estação, astros e efeitos) acompanha a partida sozinho. Use a barra “Visual” no canto da tela para ajustar os efeitos ou voltar ao estilo clássico.</p>`,
+      avancado: `<div class="shelf" style="margin-top:0">Outros parâmetros</div>${row('cfg.cargo', '', 'Capacidade do transporte')}${row('cfg.heatNeed', '', 'Aquecimento para o inverno *')}${row('cfg.coolNeed', '', 'Resfriamento para o verão *')}${row('cfg.summerLossPct', '', '% perdida no verão *')}${row('cfg.gardenPollen', '', 'Pólen do jardim por rodada')}${row('cfg.terrainBonus', '', 'Bônus dos terrenos especiais')}${row('cfg.mythLiberation', '', 'Quintessência: mítica')}${row('cfg.auriaLiberation', '', 'Quintessência: Áurea')}
+        <div class="shelf">Copiar e colar ajustes</div><label class="f">Texto dos ajustes (copie, ou cole aqui e toque em Importar)<textarea id="aj_text" rows="5" spellcheck="false">${UI.ajText || ''}</textarea></label>
+        <div class="foot"><button class="buy alt" data-a="ajexport">Copiar ajustes (texto)</button><button class="buy alt" data-a="ajimport">Importar texto</button><button class="buy alt" data-a="ajreset">Voltar ao padrão</button></div>
+        <p class="adv">Para valer para todo mundo no GitHub, cole o texto em js/ajustes-padrao.js.</p>`
+    };
+    return `<section class="card-sec est jogo"><h2>Jogo e parâmetros</h2><p class="sub">Mude os números, toque em Salvar. “Salvar e reiniciar” começa uma partida nova com eles. Valores marcados com * são provisórios.</p>
+      <div class="tabs2">${JTABS.map(([k, n]) => `<button class="${k === cur ? 'on' : ''}" data-j="t" data-p="${k}">${n}</button>`).join('')}</div>
+      <div class="page">${JTABS.map(([k]) => `<div class="jp" data-pg="${k}" ${k === cur ? '' : 'hidden'}>${pages[k]}</div>`).join('')}</div>
+      <div class="foot"><button class="buy" data-a="ajsave">Salvar</button><button class="buy alt" data-a="ajsaverestart">Salvar e reiniciar a partida</button></div></section>`;
+  }
+  /* Passos − / +, restaurar, trocar de página: mexem só na tela (sem redesenhar), assim nada digitado se perde. */
+  function jogoRefresh(root) {
+    (root || document).querySelectorAll('.jogo input[data-aj]').forEach(el => {
+      const d = el.dataset.def, chg = String(parseInt(el.value, 10) || 0) !== String(d), row = el.closest('.row');
+      el.closest('.stp').classList.toggle('chg', chg);
+      if (row && !row.classList.contains('g4')) { row.querySelector('.def').textContent = chg ? `padrão ${d} · alterado` : 'igual ao padrão'; row.querySelector('.def').classList.toggle('chg', chg); row.querySelector('.rst').style.visibility = chg ? 'visible' : 'hidden'; }
+    });
+  }
+  PNP.jogoRefresh = jogoRefresh;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-j]'); if (!b || !b.closest('.jogo')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const j = b.dataset.j, p = b.dataset.p, root = b.closest('.jogo'), inp = () => root.querySelector(`input[data-aj="${p}"]`);
+    if (j === 't') { UI.jtab = p; root.querySelectorAll('.tabs2 button').forEach(x => x.classList.toggle('on', x.dataset.p === p)); root.querySelectorAll('.jp').forEach(x => { x.hidden = x.dataset.pg !== p; }); return; }
+    const el = inp(); if (!el) return;
+    if (j === 'r') el.value = el.dataset.def; else el.value = Math.max(0, (parseInt(el.value, 10) || 0) + (+j));
+    jogoRefresh(root);
+  }, true);
+  document.addEventListener('input', e => { if (e.target.matches && e.target.matches('.jogo input[data-aj]')) jogoRefresh(); });
 
   /* ---------- aba Jogo (configuração) ---------- */
   /* ---------- Ajustes de reservas e custos (salvos no navegador; exportáveis para o GitHub) ---------- */
@@ -2764,6 +3271,7 @@ window.PNP = window.PNP || {};
     return o;
   }
   function gameTab(g) {
+    if (PNP.skin && PNP.skin.on && PNP.art) return gameTabSkin(g);
     const c = g.cfg, f = (id, v, l) => `<label class="f">${l}<input id="cf_${id}" type="number" value="${v}"></label>`;
     return `<section class="card-sec"><h2>Jogo e parâmetros</h2>
       <p class="hint">Mudar aqui e tocar em “Reiniciar com estes parâmetros” começa uma partida nova. Valores marcados com * são provisórios.</p>
@@ -2795,22 +3303,24 @@ window.PNP = window.PNP || {};
   }
 
   /* ---------- render principal ---------- */
+  /* A janela de escolha fica fora do livro (a página tem filtros que prendem elementos fixos), direto no body. */
+  function mountHW() { let r = document.getElementById('hwroot'); if (!r) { r = document.createElement('div'); r.id = 'hwroot'; r.className = 'gm'; document.body.appendChild(r); } r.innerHTML = UI._hw || ''; }
   PNP.render = function () {
     const app = $('app'), g = PNP.G; if (!g) { app.innerHTML = ''; return; }
     const vp = g.players[Math.min(UI.view, g.players.length - 1)];
     const mine = !g.over && PNP.curPlayer().id === vp.id;
-    let body = '';
-    if (UI.tab === 'campo') body = (mine ? '' : `<p class="hint">Vendo ${vp.name} (não é a vez dele).</p>`) + (PNP.skin && PNP.skin.on ? '' : resBar(vp)) + hatchPanel(g, vp, mine) + fieldTab(g, vp, mine);
+    let body = ''; UI._hw = '';
+    if (UI.tab === 'campo') body = (mine ? '' : `<p class="hint">Vendo ${vp.name} (não é a vez dele).</p>`) + (PNP.skin && PNP.skin.on ? '' : resBar(vp)) + fieldTab(g, vp, mine);
     else if (UI.tab === 'fazenda') body = farmTab(g, vp, mine);
     else if (UI.tab === 'estacao') body = stationTab(g, vp, mine);
     else if (UI.tab === 'sazonais') body = SKIN() ? `<section class="card-sec">${PNP.skin.sazonais(g)}</section>` : seasonTab(g);
     else if (UI.tab === 'borb') body = SKIN() ? `<section class="card-sec">${PNP.skin.borb(g, vp)}</section>` : `<section class="card-sec"><h2>Borboletário de ${vp.name}</h2>${freedPanel(vp)}</section>`;
     else if (UI.tab === 'registro') body = SKIN() ? `<section class="card-sec">${PNP.skin.registro(g, vp)}</section>` : `<section class="card-sec"><h2>Registro</h2><ol class="log">${g.log.slice(0, 120).map(l => `<li>${l}</li>`).join('')}</ol></section>`;
     else body = gameTab(g);
-    if (PNP.skin && PNP.skin.on) { PNP.skin.render(g, vp, finalBlock(g) + body); PNP.ambient.syncControls(); return; }
+    if (PNP.skin && PNP.skin.on) { PNP.skin.render(g, vp, finalBlock(g) + body); mountHW(); PNP.ambient.syncControls(); jogoRefresh(); return; }
     app.innerHTML = header(g) + `<main>${finalBlock(g)}${body}</main>` +
       (g.over ? '' : `<footer class="bar"><button class="pri" data-a="end">Terminar a vez de ${PNP.curPlayer().name}</button></footer>`) + '<div id="toast" hidden></div>';
-    PNP.ambient.syncControls(); PNP.ambient.update();                                   // ambientação (céu, clima, astros)
+    mountHW(); PNP.ambient.syncControls(); PNP.ambient.update();                                   // ambientação (céu, clima, astros)
   };
 
   /* ---------- cliques ---------- */
@@ -2855,8 +3365,9 @@ window.PNP = window.PNP || {};
         UI.farmSel = { r, c }; break;
       }
       case 'freecell': if (needMine() && UI.farmSel) { PNP.freeCell(UI.farmSel.r, UI.farmSel.c); UI.farmSel = null; } break;
-      case 'hatch': if (needMine()) PNP.chooseMyth(d.n); break;
-      case 'incubate': if (needMine()) PNP.useIncubator(+d.i); break;
+      case 'hatch': if (needMine() && UI.farmSel) { if (PNP.chooseMyth(d.n, UI.farmSel.r, UI.farmSel.c)) UI.farmSel = null; } break;
+      case 'fclose': UI.farmSel = null; break;
+      case 'incubate': if (needMine()) PNP.useIncubator(+d.r, +d.c); break;
       case 'ability': if (needMine()) PNP.useAbility(d.n); break;
       case 'matrix': if (needMine()) UI.mode = UI.mode === 'matrix' ? null : 'matrix'; break;
       case 'lure': if (needMine()) UI.mode = UI.mode === 'lure' ? null : 'lure'; break;
@@ -2894,7 +3405,7 @@ window.PNP = window.PNP || {};
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d11d (todas as telas)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d13 (versão final)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -2920,12 +3431,27 @@ window.PNP = window.PNP || {};
         <div class="mid"><div class="col cost" title="Custo de captura">${costs(c)}</div><figure class="ill">${ill}</figure><div class="col prod" title="Produtividade">${chips(c)}</div></div>
         <footer><span class="per">${A.perIcon(c.period, 14)}<small>${perTxt(c.period)}</small></span><span class="rar">${RARN[c.rar]}</span></footer>${abil}</article>`;
     }
-    return `<article class="${cls(c)} lay-a"><header><h3>${c.name}</h3><span class="rar">${RARN[c.rar]}</span></header>
-      <figure class="ill">${ill}${tag}<span class="sc">${A.scribble(54, 10, c.id * 7 + 3)}</span></figure>
-      <div class="row2"><div class="prod">${chips(c)}</div><span class="per">${A.perIcon(c.period, 14)}<small>${perTxt(c.period)}</small></span></div>
+    return cardN2(c, ill, tag, abil);
+  }
+  /* ----- carta refinada: ilustração, nome, produção grande, captura discreta; fundo com os símbolos da afinidade bem suaves ----- */
+  const cornG = (pos, col) => `<svg viewBox="0 0 22 22" class="o ${pos}" aria-hidden="true"><g fill="none" stroke="${col}" stroke-width="1.1" stroke-linecap="round"><path d="M2 20V8Q2 2 8 2H20"/><circle cx="9" cy="9" r="2.6"/><path d="M9 6.4V4M9 11.6V14M6.4 9H4M11.6 9H14" stroke-width=".8"/></g></svg>`;
+  const bgp = aff => { let o = ''; for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) { const kk = aff[(r + q) % aff.length], x = 4 + q * 25 + (r % 2) * 12.5 + ((r * 7 + q * 3) % 5) * .6, y = 2 + r * 12.4 + ((r * 5 + q * 9) % 7) * .5, rot = ((r * 37 + q * 53) % 50) - 25; o += `<span style="left:${x}%;top:${y}%;transform:rotate(${rot}deg)">${A.affIcon(kk, 34)}</span>`; } return o; };
+  function cardN2(c, ill, tag, abil) {
+    const a = c.aff[0], b = c.aff[1], P = PNP.PAL[a] || PNP.PAL.Arcano, Q = PNP.PAL[b || a] || P, rar = c.rar;
+    const special = rar === 'crisalida' || rar === 'mitica';
+    const bg = special ? '' : b ? `--bg:linear-gradient(160deg,${P.l}55 0%,#fbf4e0 46%,${Q.l}66 100%),linear-gradient(#fbf4e0,#fbf4e0);` : `--bg:linear-gradient(#fbf4e0,${P.l}55),linear-gradient(#fbf4e0,#fbf4e0);`;
+    const orns = rar === 'rara' ? ['tl', 'tr', 'bl', 'br'].map(p => `<i class="d ${p}"></i>`).join('') : rar === 'exotica' ? [['tl', P.m], ['tr', Q.m], ['bl', Q.m], ['br', P.m]].map(([p, col]) => cornG(p, col)).join('') : rar === 'mitica' ? ['tl', 'tr', 'bl', 'br'].map(p => cornG(p, '#8a6420')).join('') : '';
+    const prods = c.aff.map(x => c.prod[x] ? `<span class="pc">${A.affIcon(x, 26)}<b>${c.prod[x]}</b></span>` : '').join('');
+    return `<article class="${cls(c)} lay-a n2" style="${bg}--a:${P.m};--b:${Q.m}"><div class="bgp">${bgp(c.aff)}</div><div class="fr"></div>${orns}
+      <header><h3>${c.name}</h3><span class="rar">${RARN[c.rar]}</span></header>
+      <figure class="ill">${ill}${tag}</figure>
+      <div class="row2"><div class="pcs">${prods || '<span class="pc none">não produz</span>'}</div><span class="per">${A.perIcon(c.period, 16)}<small>${perTxt(c.period)}</small></span></div>
       <div class="req"><small>Captura</small>${costs(c)}</div>${abil}</article>`;
   }
-  const mini = (c, syn, link, tip) => `<div class="mc ${cls(c)}${syn ? ' syn' : ''}" title="${c.name} — ${tip}">${link}<figure class="ill">${A.butterfly(c)}</figure><span class="nm">${c.name}</span><span class="pp">${chips(c)}</span></div>`;
+  const mini = (c, syn, link, tip) => {
+    if (c.rar === 'crisalida') { const rd = PNP.chrysReady(c); return `<div class="mc ${cls(c)}${rd ? ' ready' : ''}" title="${c.name} — não produz; ${rd ? 'pronta para desabrochar' : 'aguarda a estação'}">${link}<figure class="ill">${A.chrysalis({ kind: c.kind, season: c.color })}</figure><span class="nm">${c.kind === 'sazonal' ? 'Crisálida ' + PNP.SEASON_NAMES[c.color] : 'Crisálida'}</span><span class="pp"><small class="cst">${rd ? 'pronta ✦' : 'aguarda'}</small></span></div>`; }
+    return `<div class="mc ${cls(c)}${syn ? ' syn' : ''}" title="${c.name} — ${tip}">${link}<figure class="ill">${A.butterfly(c)}</figure><span class="nm">${c.name}</span><span class="pp">${chips(c)}</span></div>`;
+  };
   const EVENT = {
     'dia-rubedo': ['Rubedo em plena força', 'O sol de Aster domina o céu'],
     'dia-albedo': ['Albedo em pleno dia', 'Luz prateada sobre o atlas'],
@@ -3071,6 +3597,7 @@ window.PNP = window.PNP || {};
       <div class="pilepop"><h6>Cartas do jogo</h6>
         <p class="ph">Baralho: ainda não reveladas, por camada</p>${[0, 1, 2, 3].map(i => bar(i, lay[i])).join('')}
         <p><b>Descarte ${g.discard.length}</b><small>cartas do campo que ninguém capturou</small></p>
+        <p><b>Descarte de Crisálidas ${(g.chrysDiscard || []).length}</b><small>Crisálidas que já desabrocharam; não voltam ao jogo</small></p>
         <p><b>Monte do Ah-Rimã ${g.ahrima.length}</b><small>${ah ? 'já embaralhado: 12 abriram no campo e o resto foi para a caixa' : 'sobras nunca reveladas; embaralhadas e abertas na rodada 13'}</small></p>
         <p><b>Caixa ${g.box.length}</b><small>fora de jogo</small></p></div></div>`;
   }
@@ -3176,7 +3703,7 @@ window.PNP = window.PNP || {};
     const cur = PNP.seasonOf(g.round), cm = g.modCurrent, SN = PNP.SEASON_NAMES;
     const seas = [0, 1, 2, 3].map(k => {
       const mods = (PNP.MODIFIERS[k] || []).map(m => { const used = g.modHistory.some(h => h.season === k && h.name === m.name), isCur = cm && cm.season === k && cm.name === m.name;
-        return `<li class="${isCur ? 'cur' : used ? 'used' : ''}"><b>${m.name}</b> ${m.text}${isCur ? ' <em>(ativa agora)</em>' : used ? ' <em>(já usada)</em>' : ''}</li>`; }).join('');
+        return `<li class="t-${m.t || 'n'} ${isCur ? 'cur' : used ? 'used' : ''}"><b>${m.name}</b> ${m.text}${isCur ? ' <em>(ativa agora)</em>' : used ? ' <em>(já usada)</em>' : ''}</li>`; }).join('');
       return `<div class="sea s${k}${k === cur ? ' now' : ''}"><h5>${A.seasonIcon(k, 18)} ${SN[k]}</h5><small>${k === cur ? 'estação atual' : 'no baralho: ' + g.modDecks[k].length + ' · usadas: ' + g.modHistory.filter(h => h.season === k).length}</small><p>${PNP.SEASON_TRAIT[k]}</p><ul>${mods}</ul></div>`; }).join('');
     const pool = g.myth.pool, taken = g.myth.taken, once = o => o === 'estacao' ? 'uma vez por estação' : o === 'partida' ? 'uma vez por partida' : 'efeito contínuo';
     const saz = pool.sazonal.map(n => { const m = PNP.MYTHS.find(x => x.name === n), c = PNP.mythCard(n), t = taken.includes(n);
@@ -3188,6 +3715,56 @@ window.PNP = window.PNP || {};
       + sec('Míticas desta mesa', 'Consulte antes de decidir pegar uma Crisálida sazonal: nela você escolhe entre estas, ao desabrochar')
       + `<p class="pnote">Sazonais em jogo: <b>${pool.sazonal.length}</b>.</p><div class="mesa">${saz}</div><p class="pnote">Comuns: <b>${pool.comum.length}</b>. Ficam ocultas até a Crisálida comum ser virada.</p><div class="mesa">${com}</div>`;
   };
+
+  /* ----- celular: barra de abas embaixo, folha de confirmação, zoom da fazenda ----- */
+  const MQ = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
+  const MORE = [['estacao', 'Estação'], ['registro', 'Registro'], ['jogo', 'Jogo']];
+  function mobileLayer(g, vp) {
+    const U = PNP.UI, on = MQ.matches;
+    document.body.classList.toggle('mob', on);
+    let nav = document.getElementById('mnav'), more = document.getElementById('mmore'), sh = document.getElementById('msheet');
+    if (!on) { [nav, more, sh].forEach(x => x && x.remove()); return; }
+    const T = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['borb', 'Borboletário'], ['sazonais', 'Sazonais']];
+    const html = `<div id="mnav">${T.map(t => `<button data-a="tab" data-t="${t[0]}" class="${U.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button data-m="more" class="${MORE.some(m => m[0] === U.tab) ? 'on' : ''}">Mais</button></div>
+      <div id="mmore" hidden>${MORE.map(t => `<button data-a="tab" data-t="${t[0]}" class="${U.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>`;
+    if (!nav) document.body.insertAdjacentHTML('beforeend', html); else { nav.outerHTML = html.split('<div id="mmore"')[0]; more.outerHTML = '<div id="mmore"' + html.split('<div id="mmore"')[1]; }
+    /* folha com a carta ampliada e os botões de confirmar (sem arrastar) */
+    const cur = g.over ? null : PNP.curPlayer(), i = U.sel, mine = cur && vp && cur.id === vp.id;
+    let s = '';
+    if (U.tab === 'campo' && mine && i != null) {
+      const card = g.field[i], C = g.cfg.fieldCols, co = 'ABC'.charAt(Math.floor(i / C)) + (i % C + 1);
+      if (card) {
+        const plan = PNP.capturePlan(vp, i, { useQ: U.useQ, bin: !!U.items.binoculos && PNP.hasItem(vp, 'binoculos'), vent: !!U.items.ventilador && PNP.hasItem(vp, 'ventilador'), adapt: !!U.items.adaptador && PNP.hasItem(vp, 'adaptador'), express: !!U.items.express }), ok = plan.ok;
+        s = `<div class="ms-card">${SK.card(card, { sel: false })}</div><div class="ms-info"><b>${co} · ${card.name}</b>${ok ? `<p class="ok">Dá para capturar. Andar: ${plan.mv} de Energia.</p><div class="ms-cost">${costs({ cost: plan.need })}</div>` : `<p class="err">${plan.why}</p>`}
+          <div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="capture">Confirmar captura</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`;
+      } else { const ok = vp.res.E >= PNP.moveCost(vp, i); s = `<div class="ms-info solo"><b>Espaço ${co}</b><p>${PNP.rawSteps(vp, i) === 0 ? 'Você já está aqui.' : ok ? `Andar até aqui custa ${PNP.moveCost(vp, i)} de Energia.` : 'Energia insuficiente para andar até aqui.'}</p><div class="ms-btns"><button class="cfm${ok ? '' : ' dis'}" data-a="move">Confirmar andar</button><button class="cfx" data-a="cell" data-i="${i}">Cancelar</button></div></div>`; }
+    }
+    /* fazenda: zoom e rolagem */
+    const fg = document.querySelector('.fgrid2');
+    if (fg && !fg.closest('.zwrap')) {
+      const w = document.createElement('div'); w.className = 'zwrap'; fg.parentNode.insertBefore(w, fg); w.appendChild(fg);
+      const z = U.mz || 1; fg.style.width = (z * 100) + '%';
+      const bar = document.createElement('div'); bar.className = 'zctl'; bar.innerHTML = `<button data-z="-1" aria-label="Diminuir">−</button><span>zoom</span><button data-z="1" aria-label="Aumentar">+</button>`; w.parentNode.insertBefore(bar, w);
+    }
+    sh = document.getElementById('msheet');
+    if (!s) { sh && sh.remove(); return; }
+    if (!sh) { sh = document.createElement('div'); sh.id = 'msheet'; sh.className = 'gm'; document.body.appendChild(sh); }
+    sh.innerHTML = s;
+  }
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-m="more"]'), mm = document.getElementById('mmore');
+    if (m && mm) { mm.hidden = !mm.hidden; e.stopImmediatePropagation(); return; }
+    if (mm && !mm.hidden) mm.hidden = true;
+    const z = e.target.closest('[data-z]');
+    if (z) { const U = PNP.UI; U.mz = Math.max(1, Math.min(3, (U.mz || 1) + (+z.dataset.z) * .5)); const fg = document.querySelector('.fgrid2'); if (fg) fg.style.width = (U.mz * 100) + '%'; e.stopImmediatePropagation(); return; }
+    const t = e.target.closest('.top .trait'); if (t) t.classList.toggle('open');
+  }, true);
+  /* pinça com dois dedos na fazenda */
+  (function () { let d0 = 0, z0 = 1; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    document.addEventListener('touchstart', e => { if (e.touches.length === 2 && e.target.closest('.zwrap')) { d0 = dist(e.touches); z0 = PNP.UI.mz || 1; } }, { passive: true });
+    document.addEventListener('touchmove', e => { if (e.touches.length === 2 && d0 && e.target.closest('.zwrap')) { const U = PNP.UI; U.mz = Math.max(1, Math.min(3, z0 * dist(e.touches) / d0)); const fg = document.querySelector('.fgrid2'); if (fg) fg.style.width = (U.mz * 100) + '%'; } }, { passive: true });
+    document.addEventListener('touchend', () => { d0 = 0; }, { passive: true }); })();
+  if (MQ.addEventListener) MQ.addEventListener('change', () => { if (PNP.G) PNP.render(); });
   /* ----- montagem da página ----- */
   let scaffold = false;
   function ensureScaffold() {
@@ -3205,7 +3782,7 @@ window.PNP = window.PNP || {};
     sheet.innerHTML = `${bms()}<section class="pg ptop solo">${orn()}${marg(3)}<main>${header(g)}${SK.resBar(vp)}<div class="gmbody">${body}</div></main><div class="folio">— ${g.round} —</div>${cn()}</section>`;
     $('#foot').innerHTML = g.over ? '' : `<footer class="bar"><button class="pri" data-a="end">Terminar a vez de ${cur.name}</button></footer>`;
     if (!$('#ctl')) document.body.insertAdjacentHTML('beforeend', ctlBar()); else $('#ctl').outerHTML = ctlBar();
-    fx(); window.scrollTo(0, scroll);
+    fx(); window.scrollTo(0, scroll); mobileLayer(g, vp);
     const t = $('#toast'); if (t && !$('#sheetwrap').contains(t)) { }
   };
   document.addEventListener('click', e => { const b = e.target.closest('.bc'); document.querySelectorAll('.bc.open').forEach(x => x !== b && x.classList.remove('open')); if (b && b.querySelector('.abil-pop')) b.classList.toggle('open'); });
