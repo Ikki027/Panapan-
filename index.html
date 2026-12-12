@@ -932,6 +932,15 @@ body[data-ahr=sombrio][data-season="4"]{--s1:#3e3358;--s2:#5a4c80;--s3:#241c3a;-
 .gm .tile .terr{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(255,250,236,.9);text-align:center;font-size:10.5px;padding:1px 0;display:flex;justify-content:center;gap:3px;align-items:center}
 .gm .qi{display:inline-block;vertical-align:-3px}
 #bms .bm{width:auto;min-width:104px;padding:0 14px}
+.gm .panel h3,.gm .panel.hatch h3{margin:0 0 8px;text-align:center;font-weight:600;color:var(--cu);font-variant:small-caps;letter-spacing:.06em;font-size:18px;display:flex;align-items:center;gap:8px}
+.gm .panel h3::before,.gm .panel h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gm .prog{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.gm .prog small{display:block;font-size:12px;color:var(--ink2)}
+.gm .prog i{display:block;height:9px;border:1px solid #8a6420;border-radius:6px;background:rgba(255,250,236,.7);overflow:hidden}.gm .prog u{display:block;height:100%;background:linear-gradient(90deg,#e6b95a,#9a5bb0)}
+.gm .sea.now{box-shadow:0 0 0 2px var(--gold),0 3px 10px rgba(80,50,10,.3)}
+.gm .sea li.used{opacity:.55}.gm .sea li.cur{background:rgba(230,185,90,.35);border-radius:4px}
+.gm .pnote .chip{margin:2px}
+.gm .chrp .btns,.gm .chrp button{margin-top:6px}
+.gm .shopi{background:rgba(255,250,236,.85);border:1px solid #8a6420;border-radius:6px 14px 6px 14px}
 
 
 </style>
@@ -939,7 +948,6 @@ body[data-ahr=sombrio][data-season="4"]{--s1:#3e3358;--s2:#5a4c80;--s3:#241c3a;-
 </head>
 <body>
 <div id="app" class="gm"></div>
-<!-- Ordem importa: dados → cartas → estado → regras → interface → início. Scripts clássicos: abre com duplo clique. -->
 <script>/* js/config.js */
 /* =====================================================================
  * config.js — Parâmetros e dados centralizados do protótipo.
@@ -2611,6 +2619,7 @@ window.PNP = window.PNP || {};
   }
 
   function freedPanel(vp) {
+    if (SKIN()) { const n = r => vp.freed.filter(c => c.rar === r).length; return `<div class="panel libp"><h4><span>Libertação e Quintessência</span></h4><div class="totq"><div class="big">${PNP.art.resIcon('Q', 44)}<b>${vp.q}</b><small>Quintessência</small></div><div class="big"><b>${vp.freed.length}</b><small>libertadas</small></div><div class="big"><b>${Object.keys(vp.species).length}</b><small>espécies</small></div></div><div class="prog"><div><small>Comuns ${vp.frac.c}/3 para 1</small><i><u style="width:${Math.round(vp.frac.c / 3 * 100)}%"></u></i></div><div><small>Raras ${vp.frac.r}/2 para 1</small><i><u style="width:${Math.round(vp.frac.r / 2 * 100)}%"></u></i></div></div><p class="pnote">Comuns ${n('comum')} · raras ${n('rara')} · exóticas ${n('exotica')} · míticas ${n('mitica')}. Exótica rende 1, mítica ${vp.cfgMyth || PNP.G.cfg.mythLiberation} (Áurea ${PNP.G.cfg.auriaLiberation}). As libertadas ficam na vitrine do <b>Borboletário</b>.</p></div>`; }
     const n = r => vp.freed.filter(c => c.rar === r).length;
     const list = vp.freed.length ? `<details open><summary><b>Borboletas libertadas por ${vp.name} (${vp.freed.length})</b></summary><div class="hand freedlist">${vp.freed.map(c => `<div>${cardHTML(c, { noCost: true })}<small class="hint">Rodada ${c.freedRound}${c.freedQ ? ` · +${c.freedQ} ✨` : ' · sem Quintessência ainda (falta completar o grupo)'}</small></div>`).join('')}</div></details>` : '<p class="hint">Nenhuma borboleta libertada ainda. Elas ficam guardadas aqui, por jogador, com a rodada em que foram libertadas.</p>';
     return `<div class="panel"><h3>✨ Libertação e Quintessência</h3>
@@ -2625,6 +2634,10 @@ window.PNP = window.PNP || {};
     return `<div class="btns"><button data-a="ability" data-n="${card.name}" class="${st.can ? 'pri' : 'dis'}">${m.auto ? 'Usar ' : 'Registrar uso de '}${card.name}${m.once === 'estacao' ? ' (1×/estação)' : ' (1×/partida)'}</button>${st.can ? '' : `<small class="err">${st.why}</small>`}</div>${m.auto ? '' : '<p class="hint">Efeito ainda não automatizado: o jogo só registra o uso; aplique o efeito à mão.</p>'}`;
   }
   function chrysPanel(g, vp, mine) {
+    if (SKIN()) {
+      const SN = PNP.SEASON_NAMES, plates = vp.chrys.map((c, i) => `<figure class="plate chrp sz-${c.color}"><div class="glass">${PNP.skin.chrysArt(c)}</div><figcaption><b>Crisálida ${SN[c.color]}</b><small>desabrocha no ${SN[c.color]}, no Ah-Rimã ou com a Incubadora</small>${mine && PNP.hasItem(vp, 'incubadora') ? `<button data-a="incubate" data-i="${i}">Usar Incubadora</button>` : ''}</figcaption></figure>`).join('');
+      return hatchPanel(g, vp, mine) + `<div class="panel chrysp"><h4><span>Crisálidas sazonais fechadas (${vp.chrys.length})</span></h4>${plates ? `<div class="mesa">${plates}</div>` : '<p class="pnote">Nenhuma crisálida fechada. Elas aparecem no campo; capturada na estação da cor, desabrocha na hora.</p>'}<p class="pnote">Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
+    }
     return hatchPanel(g, vp, mine) + `<div class="panel"><h3>🥚 Crisálidas sazonais fechadas (${vp.chrys.length})</h3>${vp.chrys.map((c, i) => `<div class="btns"><span class="chip">Cor: ${PNP.SEASON_NAMES[c.color]}</span>${mine && PNP.hasItem(vp, 'incubadora') ? `<button data-a="incubate" data-i="${i}">Usar Incubadora</button>` : ''}</div>`).join('') || '<em>Nenhuma.</em>'}
       <p class="hint">Cada uma desabrocha na estação da cor, no Ah-Rimã ou com a Incubadora. Capturada na estação da cor, desabrocha na hora. Míticas capturadas: <b>${vp.myth}</b>.</p></div>`;
   }
@@ -2790,9 +2803,9 @@ window.PNP = window.PNP || {};
     if (UI.tab === 'campo') body = (mine ? '' : `<p class="hint">Vendo ${vp.name} (não é a vez dele).</p>`) + (PNP.skin && PNP.skin.on ? '' : resBar(vp)) + hatchPanel(g, vp, mine) + fieldTab(g, vp, mine);
     else if (UI.tab === 'fazenda') body = farmTab(g, vp, mine);
     else if (UI.tab === 'estacao') body = stationTab(g, vp, mine);
-    else if (UI.tab === 'sazonais') body = seasonTab(g);
-    else if (UI.tab === 'borb') body = `<section class="card-sec"><h2>Borboletário de ${vp.name}</h2>${freedPanel(vp)}</section>`;
-    else if (UI.tab === 'registro') body = `<section class="card-sec"><h2>Registro</h2><ol class="log">${g.log.slice(0, 120).map(l => `<li>${l}</li>`).join('')}</ol></section>`;
+    else if (UI.tab === 'sazonais') body = SKIN() ? `<section class="card-sec">${PNP.skin.sazonais(g)}</section>` : seasonTab(g);
+    else if (UI.tab === 'borb') body = SKIN() ? `<section class="card-sec">${PNP.skin.borb(g, vp)}</section>` : `<section class="card-sec"><h2>Borboletário de ${vp.name}</h2>${freedPanel(vp)}</section>`;
+    else if (UI.tab === 'registro') body = SKIN() ? `<section class="card-sec">${PNP.skin.registro(g, vp)}</section>` : `<section class="card-sec"><h2>Registro</h2><ol class="log">${g.log.slice(0, 120).map(l => `<li>${l}</li>`).join('')}</ol></section>`;
     else body = gameTab(g);
     if (PNP.skin && PNP.skin.on) { PNP.skin.render(g, vp, finalBlock(g) + body); PNP.ambient.syncControls(); return; }
     app.innerHTML = header(g) + `<main>${finalBlock(g)}${body}</main>` +
@@ -2881,7 +2894,7 @@ window.PNP = window.PNP || {};
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d11c (fazenda com termômetros)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d11d (todas as telas)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -3127,6 +3140,53 @@ window.PNP = window.PNP || {};
       h += `<div class="tile t${t}${cd ? ' has' : ''}${lv ? ' live' : ''}${ex}" data-a="fcell" data-r="${r}" data-c="${c}"><span class="coord">${co}</span>${inner}${terr}</div>`;
     }
     return `<div class="fgrid2">${h}</div>`;
+  };
+
+  /* ----- telas de livro: Borboletário, Registro, Sazonais e painéis da Fazenda (dados reais da partida) ----- */
+  const sec = (t, n) => `<div class="sectitle"><h2>${t}</h2><span class="note">${n}</span></div>`;
+  SK.sec = sec;
+  SK.chrysArt = c => A.chrysalis({ kind: c.kind || 'sazonal', season: c.color });
+  SK.borb = function (g, vp) {
+    const cfg = g.cfg, out = vp.freed.map(c => ({ card: c, round: c.freedRound, q: c.freedQ || 0 }));
+    const tot = out.reduce((a, o) => a + o.q, 0), n = out.length;
+    const cnt = r => out.filter(o => o.card.rar === r).length, qs = r => out.filter(o => o.card.rar === r).reduce((a, o) => a + o.q, 0);
+    const rows = [['comum', 'Comuns', 'a cada 3 libertadas, 1 Quintessência'], ['rara', 'Raras', 'a cada 2 libertadas, 1 Quintessência'], ['exotica', 'Exóticas', '1 Quintessência por borboleta'], ['mitica', 'Míticas', cfg.mythLiberation + ' Quintessência por lenda (Áurea ' + cfg.auriaLiberation + ')']];
+    const vit = n ? `<div class="cabinet">${out.map(o => `<figure class="plate ${'r-' + o.card.rar}"><div class="glass">${A.butterfly(o.card)}</div><i class="needle"></i>
+      <figcaption><b>${o.card.name}</b><small>${RARN[o.card.rar]} · libertada na rodada ${o.round}</small>
+      <span class="gq ${o.q ? 'has' : ''}">${o.q ? A.resIcon('Q', 16) + '+' + o.q : 'ainda sem Quintessência'}</span></figcaption></figure>`).join('')}</div>`
+      : '<p class="pnote">A vitrine está vazia. Quando você libertar uma borboleta da fazenda, ela aparece aqui, presa por um alfinete, com a rodada e a Quintessência que rendeu.</p>';
+    return sec('Borboletário de ' + vp.name, 'Tudo o que foi libertado, com a rodada e o que rendeu') + vit
+      + sec('Resumo da coleção', 'O quanto cada libertação rendeu')
+      + `<div class="totq"><div class="big">${A.resIcon('Q', 56)}<b>${vp.q}</b><small>Quintessência de ${vp.name}</small></div><div class="big"><b>${n}</b><small>borboletas libertadas</small></div><div class="big"><b>${Object.keys(vp.species).length}</b><small>espécies registradas</small></div></div>
+      <table class="aj"><tr><th>Tipo</th><th>Libertadas</th><th>Quintessência</th><th>Como rende</th></tr>${rows.map(x => `<tr><td>${x[1]}</td><td>${cnt(x[0])}</td><td>${qs(x[0])}</td><td>${x[2]}</td></tr>`).join('')}</table>
+      <p class="pnote">Frações em andamento: ${vp.frac.c}/3 comuns e ${vp.frac.r}/2 raras, que só viram Quintessência quando completarem. A primeira captura de cada espécie nova rende 1 Quintessência.</p>`;
+  };
+  SK.registro = function (g, vp) {
+    const seen = new Map(), add = c => { if (c && c.name && !seen.has(c.name) && c.rar !== 'crisalida') seen.set(c.name, c); };
+    [g.deck, g.discard, g.ahrima, g.box, g.field].forEach(l => (l || []).forEach(add));
+    g.players.forEach(p => { p.cargo.forEach(add); p.base.forEach(add); p.arriving.forEach(add); p.farm.forEach(r => r.forEach(add)); p.freed.forEach(add); });
+    const list = [...seen.values()].sort((a, b) => (vp.species[b.name] ? 1 : 0) - (vp.species[a.name] ? 1 : 0) || a.name.localeCompare(b.name));
+    const reg = list.filter(c => vp.species[c.name]).length;
+    const regL = list.filter(c => vp.species[c.name]), unkN = list.length - regL.length;
+    const sp = regL.map(c => `<div class="spc"><figure class="ill">${A.butterfly(c)}</figure><small>${c.name}${vp.species[c.name] > 1 ? ' ×' + vp.species[c.name] : ''}</small></div>`).join('') + Array.from({ length: Math.min(unkN, Math.max(6, 12 - (regL.length % 6))) }, () => '<div class="spc unk"><span class="q">?</span><small>Não registrada</small></div>').join('');
+    return sec('Catálogo de espécies de ' + vp.name, `${reg} registradas de ${list.length} que já apareceram na mesa`) + `<div class="species">${sp}</div>` + (unkN > 12 ? `<p class="pnote">E mais ${unkN} espécies que já apareceram na mesa e ainda não foram registradas por ${vp.name}.</p>` : '')
+      + sec('Diário de campo', 'Registro das últimas ações') + `<ul class="annot big">${g.log.slice(0, 40).map(l => `<li>${l}</li>`).join('')}</ul>`;
+  };
+  SK.sazonais = function (g) {
+    const cur = PNP.seasonOf(g.round), cm = g.modCurrent, SN = PNP.SEASON_NAMES;
+    const seas = [0, 1, 2, 3].map(k => {
+      const mods = (PNP.MODIFIERS[k] || []).map(m => { const used = g.modHistory.some(h => h.season === k && h.name === m.name), isCur = cm && cm.season === k && cm.name === m.name;
+        return `<li class="${isCur ? 'cur' : used ? 'used' : ''}"><b>${m.name}</b> ${m.text}${isCur ? ' <em>(ativa agora)</em>' : used ? ' <em>(já usada)</em>' : ''}</li>`; }).join('');
+      return `<div class="sea s${k}${k === cur ? ' now' : ''}"><h5>${A.seasonIcon(k, 18)} ${SN[k]}</h5><small>${k === cur ? 'estação atual' : 'no baralho: ' + g.modDecks[k].length + ' · usadas: ' + g.modHistory.filter(h => h.season === k).length}</small><p>${PNP.SEASON_TRAIT[k]}</p><ul>${mods}</ul></div>`; }).join('');
+    const pool = g.myth.pool, taken = g.myth.taken, once = o => o === 'estacao' ? 'uma vez por estação' : o === 'partida' ? 'uma vez por partida' : 'efeito contínuo';
+    const saz = pool.sazonal.map(n => { const m = PNP.MYTHS.find(x => x.name === n), c = PNP.mythCard(n), t = taken.includes(n);
+      return `<figure class="plate r-mitica mesa-c${t ? ' gone' : ''}"><div class="glass">${A.butterfly(c)}</div><figcaption><b>${n}</b><small>Sazonal · ${once(m.once)}${t ? ' · já escolhida' : ' · disponível'}</small><p>${m.text}</p></figcaption></figure>`; }).join('');
+    const com = pool.comum.map(() => `<figure class="plate mesa-c sealed"><div class="glass"><span class="q">?</span></div><figcaption><b>Mítica comum</b><small>Revelada só ao virar a Crisálida</small></figcaption></figure>`).join('');
+    const cal = PNP.MONTHS.map((m, i) => `<span class="chip${i + 1 === g.round ? ' sel' : ''}">${i + 1}. ${m}</span>`).join(' ');
+    return sec('Calendário das estações', 'Característica fixa e cartas sazonais de cada estação')
+      + (cm ? `<p class="pnote"><b>Carta ativa agora: ${cm.name}.</b> ${cm.text}</p>` : '') + `<div class="seas">${seas}</div><p class="pnote">${cal}</p>`
+      + sec('Míticas desta mesa', 'Consulte antes de decidir pegar uma Crisálida sazonal: nela você escolhe entre estas, ao desabrochar')
+      + `<p class="pnote">Sazonais em jogo: <b>${pool.sazonal.length}</b>.</p><div class="mesa">${saz}</div><p class="pnote">Comuns: <b>${pool.comum.length}</b>. Ficam ocultas até a Crisálida comum ser virada.</p><div class="mesa">${com}</div>`;
   };
   /* ----- montagem da página ----- */
   let scaffold = false;
