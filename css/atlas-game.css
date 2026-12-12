@@ -1,0 +1,43 @@
+/* ===== Atlas aplicado ao jogo jogável ===== */
+#app.gm{background:transparent;padding:0;min-height:0}
+.gm{--bg:rgba(244,236,216,.55);--surface:rgba(255,250,236,.9);--line:#cdbb94;--accent:#8a5a0a;--accent-ink:#fff7e0;--muted:#5b4d3a;font-family:var(--serif)}
+.gm .pg.solo{border-radius:8px;box-shadow:inset 0 0 0 0 transparent,-2px 0 0 #dccfa8,-4px 0 0 #bfb08a,-6px 0 0 #e0d4b0,-8px 0 0 #b4a47e,2px 0 0 #dccfa8,4px 0 0 #bfb08a,6px 0 0 #e0d4b0,8px 0 0 #b4a47e}
+.gm main{max-width:none;margin:0;padding:20px 0 0}
+.gm .gmbody{margin-top:14px}
+.gm .gmbody .card-sec h2{font-family:var(--pena);font-style:italic;font-weight:400;font-size:30px;color:#7a4a10}
+.gm .panel,.gm .gauge,.gm .legend,.gm .neutral{background:rgba(255,250,236,.78);border:1px solid var(--line);border-radius:6px}
+.gm button{font-family:var(--serif);background:rgba(255,252,242,.95);border:1px solid #8a6420;border-radius:3px 10px 3px 10px;color:var(--ink)}
+.gm button.pri{background:linear-gradient(#e6b95a,#c4902f);color:#2b1a05;border-color:#7a5210}
+.gm .hint{color:var(--ink2)}
+.gm .field{display:none}
+.gm .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:8px;background:rgba(238,226,196,.55)}
+.gm .fcell.zone .bc{box-shadow:0 0 0 3px rgba(47,127,209,.55)}
+.gm .fcell.path .bc{box-shadow:0 0 0 3px rgba(196,101,26,.6)}
+.gm .fcell.reachable .coord{color:#1e7d46;opacity:1}
+.gm .fcell .why{font-size:11px;color:#b3261e;font-style:normal}
+.gm .fcell.vazio{cursor:pointer}
+.gm .farm{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gm .fm{min-height:150px;padding:3px;background:rgba(255,250,236,.6)}
+.gm .fm .mc{width:100%}
+.gm .hand{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gm .bar,#foot .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(244,236,216,.96);border-top:1.5px solid #8a6420;padding:8px 12px;text-align:center}
+#foot{height:70px}
+#ctl{position:fixed;left:8px;bottom:62px;z-index:61;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,250,236,.94);border:1px solid #8a6420;border-radius:8px;padding:5px 10px;font-size:12px}
+#ctl .seg{display:flex;gap:3px}#ctl button{font-size:12px;padding:2px 8px;min-height:0;border-radius:10px;border:1px solid #8a6420;background:transparent;cursor:pointer}
+#ctl button.on{background:#2f5d4a;color:#fff}
+#skinbar{position:fixed;left:8px;bottom:62px;z-index:61}
+.gm #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:122px;z-index:70;background:#2b2630;color:#fff;padding:8px 14px;border-radius:6px;max-width:90vw}
+.gm .ptab.turn{box-shadow:0 2px 0 var(--pc)}
+.gm .ptab{cursor:pointer;min-height:0}
+.gm .cbar button{min-height:0;line-height:1.5}
+.gm .cbar .cfm{font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(255,252,242,.97)}
+.gm .cbar .cfx{border:0;background:transparent;padding:2px 5px;font-size:13px}
+.gm .cbar .cfm.dis{opacity:.55}
+.gm .btns button{min-height:34px}
+.gm .fm{cursor:pointer}
+.gm .shop{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.gm .fm{position:relative;min-height:158px;overflow:hidden}
+.gm .fm .mc{position:absolute;inset:3px;width:auto}
+.gm .fm .empty-txt{position:absolute;inset:0;display:grid;place-items:center;padding:0;opacity:.5}
+.gm .fm .terr{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(255,250,236,.92);text-align:center;font-size:10.5px;padding:1px 0}
+.gm #toast[hidden]{display:none}

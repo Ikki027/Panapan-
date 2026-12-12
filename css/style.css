@@ -127,22 +127,41 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 
 /* ================= Ambientação (céu, clima e astros): só visual ================= */
 #amb-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.amb-grad{position:absolute;inset:0;transition:background 1.6s ease,opacity 1.6s ease;opacity:1}
-/* céu de dia, por estação (transparente o bastante para o texto continuar legível) */
-.amb-grad.day.s0{background:linear-gradient(#bfe3f4cc,#e4f3d8aa 55%,#fbe9f0aa)}
-.amb-grad.day.s1{background:linear-gradient(#8fd0f2cc,#d9eef7aa 55%,#fff1c2aa)}
-.amb-grad.day.s2{background:linear-gradient(#c9dbe8cc,#f4dfba99 60%,#efc79a99)}
-.amb-grad.day.s3{background:linear-gradient(#d4e2ee,#eef3f7aa 60%,#f5f7faaa)}
-.amb-grad.day.s4{background:linear-gradient(#d9cdf0cc,#f2dfe6aa 60%,#f7e2cfaa)}
-.amb-grad.day.heat{background:linear-gradient(#ffd8a0cc,#ffe9c2aa 55%,#ffc98aaa)}
-.amb-grad.day.rub::after{content:"";position:absolute;right:-8%;top:-14%;width:60vmax;height:60vmax;background:radial-gradient(circle,#ffd35a55,transparent 62%)}
-/* céu de noite */
-.amb-grad.night{background:linear-gradient(#0d1633,#232a5a 60%,#3d3366)}
-.amb-grad.night.s1{background:linear-gradient(#0e1a44,#26356e 60%,#5a3f6e)}
-.amb-grad.night.s2{background:linear-gradient(#1a1838,#38305c 60%,#633d52)}
-.amb-grad.night.s3{background:linear-gradient(#08122e,#1c2d5e 60%,#3a5384)}
-.amb-grad.night.s4{background:linear-gradient(#1d1240,#38245e 60%,#69386a)}
-.amb-grad.night.rubn{background:linear-gradient(#2a0f24,#4a1f3e 60%,#7a2f38)}
+.amb-grad{position:absolute;inset:0}
+/* paisagens em aquarela (uma por estação; só a ativa aparece) */
+.amb-scenes{position:absolute;inset:0}
+.scn{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.scn.on{opacity:1}
+.scn svg{width:100%;height:100%;display:block}
+/* luz por cima da paisagem: dia/noite e astro em destaque */
+.amb-grad{transition:background 2s ease,opacity 2s ease}
+.amb-grad.day{background:rgba(255,236,190,.10)}
+.amb-grad.day.a-rubedo{background:radial-gradient(ellipse at 88% 0,rgba(255,196,90,.55),transparent 62%),rgba(255,190,110,.16)}
+.amb-grad.day.a-albedo{background:rgba(226,236,255,.30)}
+.amb-grad.day.a-nigredo{background:rgba(40,28,74,.30)}
+.amb-grad.day.heat{box-shadow:inset 0 0 0 100vmax rgba(255,150,60,.10)}
+.amb-grad.night{background:rgba(12,20,60,.40);mix-blend-mode:multiply}
+.amb-grad.night.a-albedo{background:radial-gradient(ellipse at 88% 2%,rgba(220,232,255,.55),transparent 58%),rgba(42,60,118,.32);mix-blend-mode:normal}
+.amb-grad.night.a-rubedo{background:radial-gradient(ellipse at 88% 2%,rgba(255,90,60,.42),transparent 60%),rgba(110,24,44,.36);mix-blend-mode:multiply}
+.amb-grad.night.a-nigredo{background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0),rgba(4,3,16,.70) 95%),rgba(6,8,30,.46);mix-blend-mode:multiply}
+/* vida da estação */
+.pt,.lf2,.sn2,.pol,.orb{position:absolute;top:-12px;opacity:.9;animation:fallw linear infinite}
+.pt{width:9px;height:6px;border-radius:70% 30% 70% 30%}
+.lf2{width:12px;height:8px;border-radius:0 85% 0 85%}
+.sn2{width:5px;height:5px;border-radius:50%}
+.pol{width:4px;height:4px;border-radius:50%;top:auto;bottom:-8px;animation-name:rise;box-shadow:0 0 5px #ffd86a}
+.orb{width:7px;height:7px;border-radius:50%;top:auto;bottom:-10px;animation-name:rise;box-shadow:0 0 10px #ffd98a}
+@keyframes fallw{from{transform:translate(0,-4vh) rotate(0)}to{transform:translate(var(--w,0),108vh) rotate(var(--r,360deg))}}
+@keyframes rise{from{transform:translate(0,0);opacity:0}15%{opacity:.9}to{transform:translate(var(--w,0),-90vh);opacity:0}}
+.ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#f6ffa8;box-shadow:0 0 9px 3px #e8f58a;animation:ffly ease-in-out infinite alternate,ffl ease-in-out infinite}
+@keyframes ffly{from{transform:translate(0,0)}to{transform:translate(var(--w,30px),var(--v,-20px))}}
+@keyframes ffl{0%,100%{opacity:.15}50%{opacity:1}}
+.bf{position:absolute;left:-8%;width:calc(38px*var(--s,1));animation:bfx linear infinite;opacity:.8}
+.bf svg{width:100%;overflow:visible;animation:bfy 3.2s ease-in-out infinite}
+.bf .wg{transform-origin:20px 15px;animation:flap .5s ease-in-out infinite alternate}.bf .wg.r{animation-name:flapr}
+@keyframes bfx{from{transform:translateX(0)}to{transform:translateX(118vw)}}
+@keyframes bfy{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}@keyframes flapr{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
 .amb-fx{position:absolute;inset:0}
 /* estrelas */
 .st{position:absolute;border-radius:50%;background:#fff;opacity:.85;animation:twk 4s ease-in-out infinite}
@@ -174,12 +193,12 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 #amb-astro.day.rain,#amb-astro.day.snow,#amb-astro.day.fog,#amb-astro.day.clouds{opacity:.55}
 #amb-astro.night.rain,#amb-astro.night.snow{opacity:.5}
 /* o painel de jogo fica sobre o céu, mas bem legível */
-main{background:color-mix(in srgb,var(--bg) 66%,transparent);border-radius:14px}
+main{background:color-mix(in srgb,var(--bg) 18%,transparent);border-radius:14px;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
 .top{background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding-right:96px}
 .astro-note{display:inline-block;margin-left:6px;color:var(--muted)}
 html.amb-off main{background:none}html.amb-off .top{background:var(--surface)}
 @media (max-width:560px){#amb-astro{width:62px;height:52px}.top{padding-right:70px}.astro-note{display:block;margin-left:0}}
-@media (prefers-reduced-motion:reduce){.cloud,.rd,.sn,.lf,.em,.fogband,.st,#amb-astro .rays{animation:none!important}.cloud{left:20%}}
+@media (prefers-reduced-motion:reduce){.cloud,.rd,.sn,.lf,.em,.fogband,.st,.pt,.lf2,.sn2,.pol,.orb,.ff,.bf,.bf svg,.bf .wg,#amb-astro .rays{animation:none!important}.cloud{left:20%}}
 
 /* ---- ajustes ---- */
 .ajs h4{margin:12px 0 4px;color:var(--accent)}
@@ -188,3 +207,20 @@ html.amb-off main{background:none}html.amb-off .top{background:var(--surface)}
 .ajrow .f{flex:1 1 110px}
 .ajrow input{width:100%}
 textarea#aj_text{width:100%;font:12px/1.35 ui-monospace,Consolas,monospace;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+
+/* ---- novo arranjo da carta: custo à esquerda, produtividade à direita, nome em cima ---- */
+.card{display:flex;flex-direction:column}
+.card .nm{font-size:1.02em;padding:0 8px;line-height:1.15}
+.card .cbody{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;flex:1;margin-top:4px;min-height:44px}
+.card.nocost .cbody{grid-template-columns:1fr auto}
+.card .ccost{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.card .cc{display:inline-flex;align-items:center;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:1px 6px 1px 4px;font-size:.95em;line-height:1.25;white-space:nowrap}
+.card .cc.bad{border-color:var(--err);color:var(--err)}.card .cc.free{padding:1px 7px;color:var(--muted);font-size:.8em}
+.card .cmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0}
+.card .cper{font-size:1.35em;line-height:1}
+.card .rar{font-size:.82em;color:var(--muted)}
+.card .cprod{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.card .cprod .aff{display:inline-flex;align-items:center;gap:2px;font-size:1.1em;background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:99px;padding:0 6px 0 4px}
+.card .cprod .aff b{font-size:1.05em}
+.card .spec{margin-top:3px;font-size:.8em;text-align:center}
+@media (max-width:560px){.card .cbody{gap:2px}.card .cc{font-size:.85em;padding:0 4px 0 3px}.card .cper{font-size:1.1em}.card .rar{font-size:.72em}.card .nm{padding:0 3px}}
