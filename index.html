@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Protótipo Panapaná</title>
 <style id="classic-css">
 /* style.css — Visual do protótipo. Cores como variáveis; modo escuro automático. */
@@ -1778,11 +1778,18 @@ body[data-fx=off] #scr .k2-rays,body[data-fx=off] #scr .k2-nig{animation:none}
 #scr .k2-panel:not(.end-panel) button:not(.k2-go) *{color:inherit!important}
 #scr .k2-panel:not(.end-panel) button.on,#scr .k2-panel:not(.end-panel) button.sel,#scr .k2-panel:not(.end-panel) button[aria-pressed=true]{background:linear-gradient(#ffe9a8,#e8b83e)!important;color:#3a2a14!important}
 #scr .k2-panel:not(.end-panel) .k2-lab{color:var(--trgold2)!important;opacity:1!important}
+/* d40 celular deitado: telas de abertura mais compactas */
+@media (max-height:520px) and (orientation:landscape){
+ #scr .k2-grid{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+ #scr .k2-title,#scr h1{font-size:clamp(22px,7vh,34px)!important}
+ #scr .k2-card,#scr .k2-p{padding:6px!important}
+ #scr .k2-card svg,#scr .k2-p svg{max-height:34vh;width:auto}
+}
 
 /* ===== Campo numa tela só (PC) ===== */
 body.cv2 #sheetwrap,body.cv2 #foot,body.cv2 #ctl,body.cv2 #sky,body.cv2 #skyglow,body.cv2 #stars,body.cv2 #vig{display:none!important}
 body.cv2{overflow:hidden}
-#cv2{position:fixed;inset:0;z-index:50;font-family:Cardo,Georgia,serif;color:#3a2a14;overflow:hidden;background:#9cc46a;--ch:calc((100vh - 232px)/3)}
+#cv2{position:fixed;inset:0;z-index:50;font-family:Cardo,Georgia,serif;color:#3a2a14;overflow:hidden;background:#9cc46a;--ch:calc((calc(var(--VH,100vh)*1.0) - 232px)/3)}
 #cv2 .bg{position:absolute;inset:0}#cv2 .bg svg{width:100%;height:100%;display:block;filter:saturate(1.4) contrast(1.05)}
 #cv2 .frame{position:absolute;inset:8px;border-radius:22px;border:6px solid #6b4423;box-shadow:inset 0 0 0 2px #b98a4a,0 6px 24px rgba(60,30,5,.4);pointer-events:none;z-index:5}
 #cv2 .m_top{position:absolute;left:24px;right:24px;top:18px;height:88px;display:flex;align-items:center;gap:16px;padding:0 140px 0 16px;border-radius:18px;background:linear-gradient(rgba(255,248,226,.95),rgba(250,236,196,.92));box-shadow:0 3px 10px rgba(40,30,5,.3);z-index:6}
@@ -1859,7 +1866,7 @@ body.cv2{overflow:hidden}
 #cv2 .m_bar{position:absolute;left:30px;right:30px;bottom:22px;display:flex;align-items:center;z-index:6}
 #cv2 .m_end{margin-left:auto;padding:10px 26px;border-radius:26px;background:linear-gradient(#ecc66e,#c99a3f);border:1.5px solid #6b4a1a;box-shadow:0 3px 0 #8a6420,0 4px 10px rgba(0,0,0,.3);font:700 18px Cardo,serif;color:#3a2a14;cursor:pointer}
 #cv2 .m_hint{font-style:italic;font-size:14px;color:#fff8e0;text-shadow:0 1px 3px #000}
-#cv2 .drw{position:absolute;top:118px;right:120px;bottom:60px;width:min(460px,46vw);z-index:12;background:rgba(251,244,224,.98);border:2px solid #b8932a;border-radius:16px;box-shadow:0 8px 28px rgba(30,20,5,.5);padding:14px;overflow:auto;display:none}
+#cv2 .drw{position:absolute;top:118px;right:120px;bottom:60px;width:min(460px,calc(var(--VW,100vw)*0.46));z-index:12;background:rgba(251,244,224,.98);border:2px solid #b8932a;border-radius:16px;box-shadow:0 8px 28px rgba(30,20,5,.5);padding:14px;overflow:auto;display:none}
 #cv2 .drw.on{display:block}#cv2 .drw .x{position:absolute;right:8px;top:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8932a;background:#fff;font-size:20px;cursor:pointer}
 #cv2 .drw .btns,#cv2 .drw .neutral,#cv2 .drw .piles{font-size:14px;margin:6px 0}
 /* aviso de início de rodada */
@@ -2254,7 +2261,7 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .dscroll .foot{justify-content:flex-start;text-align:left}#cv2 .dscroll .foot button{text-align:left}
 /* gavetas laterais: cabem no conteúdo e o × fica por cima */
 #cv2 .drw .x{z-index:5}
-#cv2 .drw[data-open=piles],#cv2 .drw[data-open=trans]{bottom:auto;height:auto;max-height:calc(100% - 190px);width:min(400px,40vw)}
+#cv2 .drw[data-open=piles],#cv2 .drw[data-open=trans]{bottom:auto;height:auto;max-height:calc(100% - 190px);width:min(400px,calc(var(--VW,100vw)*0.4))}
 #cv2 .drw[data-open=piles] h3,#cv2 .drw[data-open=trans] h3{margin-right:36px}
 
 /* pauta preta e tudo em múltiplos de 20px para o texto assentar nas linhas */
@@ -2543,12 +2550,12 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 /* d22: janela Crisálidas e libertadas — X redondo fora do conteúdo, altura ajustada ao texto */
 #cv2 .drw .x,#cv2 .dx{box-sizing:border-box;width:30px!important;height:30px!important;min-width:30px;padding:0!important;line-height:1;display:flex;align-items:center;justify-content:center;font-size:20px;aspect-ratio:1/1;border-radius:50%!important}
 #cv2 .drw .x{right:10px!important;top:8px!important}
-#cv2 .drw[data-open=farm]{bottom:auto!important;height:auto!important;max-height:calc(100% - 190px);width:min(350px,38vw);padding-top:46px!important;overflow-y:auto}
+#cv2 .drw[data-open=farm]{bottom:auto!important;height:auto!important;max-height:calc(100% - 190px);width:min(350px,calc(var(--VW,100vw)*0.38));padding-top:46px!important;overflow-y:auto}
 #cv2 .drw[data-open=farm] h3{margin-right:0}
 #cv2 .drw .x,#cv2 .dx{min-height:30px!important;min-width:30px!important}
 @media (max-height:700px){#cv2 .drw[data-open=farm]{font-size:12px;padding:40px 10px 8px!important}#cv2 .drw[data-open=farm] .totq b{font-size:24px}}
 /* d23: fazenda se adapta a janelas menores (grade encolhe junto) */
-#cv2{--cw:clamp(52px,min(calc((100vw - 726px)/6),calc((100vh - 250px)/4.54)),108px)}
+#cv2{--cw:clamp(52px,min(calc((calc(var(--VW,100vw)*1.0) - 726px)/6),calc((calc(var(--VH,100vh)*1.0) - 250px)/4.54)),108px)}
 #cv2 .gh_farm .fgrid2{grid-template-columns:repeat(6,var(--cw))!important;grid-auto-rows:calc(var(--cw)*.907)!important}
 @media (max-width:1250px){#cv2 .gh_side{width:290px;min-width:0}#cv2 .gh_card{font-size:11.5px}}
 @keyframes bnpop{0%{opacity:0;box-shadow:0 0 0 0 #ffe27a00}10%{opacity:1;box-shadow:inset 0 0 0 3px #ffe27acc,inset 0 0 18px 4px #ffd34a99}100%{opacity:1;box-shadow:0 2px 6px rgba(120,80,10,.25)}}
@@ -2681,6 +2688,29 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .abil .mf.my{background:#d8dcff}
 #cv2 .abil .mf.on{outline:3px solid #e0a800;background:#ffe9a0}
 #cv2 .abil .mf.no{opacity:.35}
+/* d40 celular: aviso para girar */
+body.portrait-lock #cv2{visibility:hidden}
+body.portrait-lock::after{content:"Gire o celular para jogar na horizontal ⟳";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:#121a45;color:#f0cf7a;font:700 24px Cardo,Georgia,serif}
+/* d40 telas baixas (celular deitado e janelas pequenas) */
+#cv2.short .m_right{top:128px;gap:0}
+#cv2.short .m_btn{width:40px;height:40px;border-width:2px!important}
+#cv2.short .m_btn svg{max-width:28px;max-height:28px}
+#cv2.short .m_right .m_btn+*,#cv2.short .m_right small,#cv2.short .m_right span.lb{font-size:10px}
+#cv2.short .shop .it p{display:none}
+#cv2.short .shop .it{width:104px;padding:3px 4px}
+#cv2.short .shop .it h4{font-size:11px}
+#cv2.short .shop .it .em svg{width:18px;height:18px}
+#cv2.short .shop .slot{width:48px!important;height:48px!important}
+#cv2.short .sh_in{padding-top:44px!important;justify-content:space-around}
+#cv2.short .shop .it{width:96px!important;gap:1px}
+#cv2.short .shop .it .lack{white-space:nowrap;font-size:9px}
+#cv2.short .shop .it .pr span{font-size:10px}
+#cv2.short .shop .it .st .buy{padding:1px 8px;font-size:10px}
+#cv2.short .inv{transform:scale(.8);transform-origin:center top}
+#cv2.short .sh_in{justify-content:flex-start!important;gap:22px;overflow-y:auto;overflow-x:hidden;padding-bottom:30px!important;-webkit-overflow-scrolling:touch}
+#cv2.short .sh_in>*{flex:0 0 auto}
+#cv2.short .fcell .cbar{top:100%!important;bottom:auto!important;margin-top:2px;left:-6px!important;right:-6px!important;flex-wrap:wrap!important;background:rgba(251,244,224,.96)!important;padding:3px!important}
+#cv2.short .fcell .cbar button{font-size:12px!important;padding:4px 8px!important}
 
 
 </style>
@@ -5540,7 +5570,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d39 (habilidades das míticas)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d40 (celular deitado)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -6031,7 +6061,16 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
   'use strict';
   const SK = PNP.skin, A = PNP.art, UI = PNP.UI;
   const orig = SK.render;
-  const MQ = window.matchMedia('(min-width:1000px) and (min-height:560px)');
+  /* Tela: em computador usa a tela cheia; em celular deitado (panorâmico) desenha em tamanho de projeto e reduz para caber (fitV2). Em pé, pede para girar. */
+  const MQ = { matches: true };
+  function fitV2(c) {
+    const iw = innerWidth, ih = innerHeight, big = iw >= 1000 && ih >= 560;
+    document.body.classList.toggle('portrait-lock', iw < 700 && ih > iw);
+    const fh = big ? ih : Math.max(560, Math.ceil(Math.max(1000, Math.ceil(560 * iw / ih)) * ih / iw)); c.classList.toggle('short', fh < 700);
+    if (big) { c.style.cssText = ''; c.style.removeProperty('--VW'); return; }
+    const W = Math.max(1000, Math.ceil(560 * iw / ih)), H = Math.max(560, Math.ceil(W * ih / iw)), s = iw / W;
+    c.style.cssText = `inset:auto;left:0;top:0;width:${W}px;height:${H}px;transform:scale(${s});transform-origin:0 0;--VW:${W}px;--VH:${H}px;touch-action:manipulation`;
+  }
   const SEA = ['Primavera', 'Verão', 'Outono', 'Inverno', 'Ah-Rimã'];
   const NM = { rubedo: 'Rubedo', albedo: 'Albedo', nigredo: 'Nigredo', eclipse: 'Eclipse' };
   const TY = { f: 'favorável', c: 'calma', n: 'neutra', d: 'desafiadora' };
@@ -6080,7 +6119,7 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     clearTimeout(bt); bt = setTimeout(() => el.classList.remove('on'), 4200);
   }
-  function exit() { const c = $('#cv2'); if (c) c.remove(); document.body.classList.remove('cv2'); }
+  function exit() { const c = $('#cv2'); if (c) c.remove(); document.body.classList.remove('cv2'); document.body.classList.remove('portrait-lock'); }
   /* ---------- Fazenda: estufa de vidro, tudo em uma página ---------- */
   function thermoV(gz, s) {
     const hv = gz.heat, cv = gz.cool, hn = gz.heatNeed, cn = gz.coolNeed, mx = Math.max(hn, cn, hv, cv, 4);
@@ -6336,6 +6375,7 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     const sceneKey = s;
     const prevScroll = ($('#cv2 .drw') || {}).scrollTop || 0;
     let c = $('#cv2'); if (!c) { c = document.createElement('div'); c.id = 'cv2'; c.className = 'gm'; document.body.appendChild(c); }
+    fitV2(c);
     c.dataset.season = s; c.dataset.per = g.period === 'noite' ? 'n' : 'd'; c.dataset.astro = (PNP.ambientState ? PNP.ambientState(g).astro : 'rubedo'); c.dataset.sel = (UIs.sel != null || (UIs.tab === 'fazenda' && UIs.hand != null && vp.base[UIs.hand])) ? '1' : '';
     const selCard = UIs.tab === 'fazenda' ? (UIs.hand != null && vp.base[UIs.hand] ? SK.card(vp.base[UIs.hand], {}) : '') : ((UIs.sel != null && g.field[UIs.sel]) ? SK.card(g.field[UIs.sel], {}) : '');
     const keepBg = c.querySelector('.bg'), bgKey = s + ':' + c.dataset.per + ':' + (UIs.tab === 'fazenda' || UIs.tab === 'estacao' ? UIs.tab : 'c');
@@ -6369,7 +6409,8 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     if (!g.over && MQ.matches && (['campo','fazenda','estacao'].includes(PNP.UI.tab) || DIARY.includes(PNP.UI.tab)) && window.dialSVG) { try { renderV2(g, vp, body); return; } catch (e) { console.error(e); } }
     exit(); return orig.apply(this, arguments);
   };
-  if (MQ.addEventListener) MQ.addEventListener('change', () => { if (PNP.G && PNP.render) PNP.render(); });
+  let rsz = null; const onRsz = () => { clearTimeout(rsz); rsz = setTimeout(() => { if (PNP.G && PNP.render && document.getElementById('cv2')) PNP.render(); else { const c = document.getElementById('cv2'); if (c) fitV2(c); } }, 120); };
+  addEventListener('resize', onRsz); addEventListener('orientationchange', onRsz);
   function abilHTML(g, vp) {
     const ab = PNP.UI.ab, me = PNP.curPlayer(); if (!ab) return '<div class="panel"><h3>Habilidade</h3><p class="hint">Nenhuma habilidade em andamento.</p></div>';
     const m = PNP.MYTHS.find(x => x.name === ab.name), esc = t => String(t);
