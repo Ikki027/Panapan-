@@ -2108,11 +2108,7 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .fcell .cbar button{font:700 11px Cardo,serif!important;padding:2px 7px!important;border-radius:9px!important;box-shadow:none!important;flex:1;white-space:nowrap;min-width:0}
 #cv2 .fcell .cbar button.cfx{flex:0 0 20px;padding:2px 0!important;text-align:center}
 
-.bc.n2>.rn{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;overflow:visible}
-#cv2 .fcell .bc.n2>.rn{display:block}
 .bc.n2.r-crisalida>.rn{display:none}
-.bc.n2.r-exotica>.rn{filter:drop-shadow(0 0 1.5px rgba(226,176,28,.7))}
-.bc.n2.r-mitica>.rn{filter:drop-shadow(0 0 2.5px rgba(201,180,255,.9))}
 
 #cv2 .bg svg{width:100%;height:100%;display:block}
 #cv2 .gh_glass{background:linear-gradient(135deg,rgba(220,245,240,.16),rgba(255,255,255,.05) 40%,rgba(200,235,230,.14))!important}
@@ -2149,6 +2145,227 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .fcell .bc.n2>.req{height:30px!important}
 #cv2 .fcell .cbar{bottom:31px!important}
 #cv2 .dscroll button{white-space:normal;line-height:1.2;padding:5px 12px;min-height:30px}
+
+/* borda de raridade: rente à borda da carta e só na carta aberta (lupa) */
+.bc.n2>.rn{display:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:9}
+.m_lupa .bc.n2>.rn{display:block}
+.bc.n2>.rn-comum{box-shadow:inset 0 0 0 2px #a39270}
+.bc.n2>.rn-rara{box-shadow:inset 0 0 0 3px #2f6ea8,inset 0 0 0 4px rgba(255,255,255,.7)}
+.bc.n2>.rn-exotica{box-shadow:inset 0 0 0 3px #c99a2a,inset 0 0 0 4px rgba(255,248,214,.9),inset 0 0 0 5px #e2b01c,0 0 6px rgba(226,176,28,.55)}
+.bc.n2>.rn-mitica{box-shadow:inset 0 0 0 3px #b79bff,inset 0 0 0 4px rgba(255,255,255,.8),inset 0 0 0 5px #e8c860,0 0 8px rgba(201,180,255,.7)}
+.bc.n2.r-crisalida>.rn{display:none!important}
+
+/* ===== DIÁRIO = CADERNO: pauta, margem, tudo à mão ===== */
+#cv2 .dpage{--ink:#26305c;--red:#9a2f2f;--ln:20px;
+ background:
+  linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,0) 0),
+  linear-gradient(90deg,transparent 7.2%,rgba(190,60,60,.5) 7.2%,rgba(190,60,60,.5) calc(7.2% + 1px),transparent calc(7.2% + 1px)),
+  linear-gradient(90deg,transparent 57.2%,rgba(190,60,60,.5) 57.2%,rgba(190,60,60,.5) calc(57.2% + 1px),transparent calc(57.2% + 1px)),
+  repeating-linear-gradient(to bottom,transparent 0 19px,rgba(70,100,170,.30) 19px 20px),
+  linear-gradient(90deg,#efe2b8 0,#fbf6e6 5%,#fbf6e6 46%,#ecdcae 49%,#d2bb80 50%,#ecdcae 51%,#fbf6e6 54%,#fbf6e6 95%,#efe2b8 100%)!important}
+#cv2 .dscroll{color:var(--ink);font-size:16px;line-height:22px;padding:22px 40px 22px 56px!important;filter:url(#hand);column-gap:100px!important}
+#cv2 .dscroll *{line-height:22px}
+#cv2 .dscroll p,#cv2 .dscroll li,#cv2 .dscroll td,#cv2 .dscroll th,#cv2 .dscroll small,#cv2 .dscroll b,#cv2 .dscroll span,#cv2 .dscroll em,#cv2 .dscroll u,#cv2 .dscroll i{color:var(--ink)}
+#cv2 .dscroll p,#cv2 .dscroll ul,#cv2 .dscroll ol{margin:0 0 22px;padding:0}
+#cv2 .dscroll h2,#cv2 .dscroll .card-sec h2{font-size:26px;line-height:44px;margin:0;color:var(--red);font-weight:400;border:0;text-decoration:underline wavy rgba(154,47,47,.55);text-decoration-thickness:1px;text-underline-offset:5px}
+#cv2 .dscroll h3,#cv2 .dscroll h4,#cv2 .dscroll h5{font-size:18px;line-height:22px;margin:0;color:var(--red);font-weight:400;text-transform:none;letter-spacing:0}
+#cv2 .dscroll .card-sec{margin:0 0 22px;padding:0;background:none;border:0}
+#cv2 .dscroll .card-sec>p,#cv2 .dscroll .card-sec .sub,#cv2 .dscroll .hint{font-size:14px;margin:0 0 22px;opacity:.85}
+.brk{display:block;height:0;break-before:column}
+/* caixas desenhadas à mão */
+#cv2 .dscroll .sea,#cv2 .dscroll .panel,#cv2 .dscroll .plate,#cv2 .dscroll .spc,#cv2 .dscroll .pnote,#cv2 .dscroll .totq .big,#cv2 .dscroll .annot{position:relative;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0}
+#cv2 .dscroll .plate::before,#cv2 .dscroll .spc::before,#cv2 .dscroll .pnote::before,#cv2 .dscroll .panel::before,#cv2 .dscroll .annot::before,#cv2 .dscroll .totq .big::before{content:"";position:absolute;inset:0;border:1.6px solid var(--ink);border-radius:3px 7px 4px 8px;filter:url(#rough);pointer-events:none;opacity:.8}
+#cv2 .dscroll .pnote{padding:0 8px;margin:0 0 22px}
+/* sazonal: texto corrido sobre a pauta, sem caixas grandes */
+#cv2 .dscroll .seas{display:block!important}
+#cv2 .dscroll .sea{padding:0!important;margin:0 0 22px!important;break-inside:avoid}
+#cv2 .dscroll .sea h5{font-size:19px;display:flex;align-items:center;gap:6px;text-decoration:underline wavy rgba(154,47,47,.5);text-decoration-thickness:1px;text-underline-offset:4px;width:max-content;max-width:100%}
+#cv2 .dscroll .sea small{font-size:12.5px;display:block;opacity:.8}
+#cv2 .dscroll .sea>p{font-size:14px;margin:0 0 0!important}
+#cv2 .dscroll .sea ul{margin:0!important;list-style:none}
+#cv2 .dscroll .sea li{font-size:13.5px;padding:0 0 0 14px;position:relative;border:0!important;background:none!important}
+#cv2 .dscroll .sea li::before{content:"–";position:absolute;left:2px;color:var(--ink)}
+#cv2 .dscroll .sea li b{font-size:14px}
+#cv2 .dscroll .sea li.cur{background:linear-gradient(transparent 38%,rgba(255,214,70,.55) 38%,rgba(255,214,70,.55) 88%,transparent 88%)!important}
+#cv2 .dscroll .sea li.used{opacity:.55;text-decoration:line-through}
+#cv2 .dscroll .sea.s2{break-before:column}
+#cv2 .dscroll .sea li.t-g::before{color:#2c7a3a}#cv2 .dscroll .sea li.t-b::before{color:#9a2f2f}
+#cv2 .dscroll .chip{border:0;background:none;padding:0;font-size:13.5px}
+#cv2 .dscroll .chip.sel{box-shadow:0 0 0 1.5px var(--red);border-radius:50%/40%;padding:0 4px}
+#cv2 .dscroll .mesa{display:grid;grid-template-columns:1fr;gap:22px}
+#cv2 .dscroll .plate{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:11px 10px;align-items:start;margin:0}
+#cv2 .dscroll .plate .glass{width:78px;height:78px;border:0;background:none;box-shadow:none;padding:0}
+#cv2 .dscroll .plate .glass svg{width:100%;height:100%}
+#cv2 .dscroll .plate figcaption p{font-size:13px;margin:0}#cv2 .dscroll .plate figcaption small{font-size:12px;display:block}
+#cv2 .dscroll table{border-collapse:collapse;font-size:14px}#cv2 .dscroll td,#cv2 .dscroll th{padding:0 8px;border:0;border-bottom:1px dashed rgba(38,48,92,.35);height:22px}
+#cv2 .dscroll button{font-family:inherit;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;text-decoration:underline wavy rgba(154,47,47,.6);text-underline-offset:4px;font-size:15px;cursor:pointer;padding:0 6px;min-height:22px}
+#cv2 .dscroll button::before{content:"✎ "}
+
+/* caderno compacto: pauta de 20px */
+#cv2 .dscroll{font-size:14px;line-height:20px;padding:20px 30px 20px 46px!important;column-gap:92px!important}
+#cv2 .dscroll *{line-height:20px}
+#cv2 .dscroll p,#cv2 .dscroll ul,#cv2 .dscroll ol{margin:0 0 20px}
+#cv2 .dscroll h2,#cv2 .dscroll .card-sec h2{font-size:24px;line-height:40px}
+#cv2 .dscroll h3,#cv2 .dscroll h4,#cv2 .dscroll h5{font-size:17px;line-height:20px}
+#cv2 .dscroll .card-sec{margin:0 0 20px}
+#cv2 .dscroll .card-sec>p,#cv2 .dscroll .card-sec .sub,#cv2 .dscroll .sub,#cv2 .dscroll .hint{font-size:13px;margin:0 0 20px}
+#cv2 .dscroll .sea{margin:0 0 20px!important;break-inside:auto!important}
+#cv2 .dscroll .sea.s2{break-before:auto!important}
+#cv2 .dscroll .sea h5{font-size:17px;break-after:avoid;display:block;width:auto;text-decoration:none}
+#cv2 .dscroll .sea h5 svg{vertical-align:-3px}
+#cv2 .dscroll .sea small{display:inline;font-size:12px;margin-left:6px}
+#cv2 .dscroll .sea>p{font-size:13px}
+#cv2 .dscroll .sea li{font-size:12.5px;padding-left:12px}#cv2 .dscroll .sea li b{font-size:13px}
+#cv2 .dscroll .pnote{padding:0 8px;margin:0 0 20px}
+#cv2 .dscroll .plate{padding:10px 10px}
+#cv2 .dscroll td,#cv2 .dscroll th{height:20px}
+#cv2 .dscroll button{min-height:20px}
+#cv2 .dscroll .sea h5{display:inline!important}
+#cv2 .dscroll .sea h5+small{display:inline}
+#cv2 .dscroll .sea>p{margin-top:0}
+/* selos à mão */
+#cv2 .dscroll .bseal .medal{background:none!important;box-shadow:none!important;width:100px;height:100px}
+#cv2 .dscroll .bseal .medal::after{content:"";position:absolute;inset:1px;border:2.5px solid var(--rc);border-radius:50%;filter:url(#rough);pointer-events:none}
+#cv2 .dscroll .bseal .medal::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(38,48,92,.45);border-radius:50%;pointer-events:none;z-index:2}
+#cv2 .dscroll .bseal.ghost .medal{border:0!important}
+#cv2 .dscroll .bseal .gq,#cv2 .dscroll .bseal .gq.has{background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:13px;font-weight:400;text-decoration:underline wavy rgba(154,47,47,.55);text-underline-offset:4px}
+#cv2 .dscroll .bseals h3,#cv2 .dscroll .bsum .by{font:italic 400 20px var(--pena,Cardo),Cardo,serif;color:var(--red)!important;margin:0 0 20px}
+#cv2 .dscroll .bgrid{gap:20px 10px}
+#cv2 .dscroll .bseal b{font-size:13px}
+#cv2 .dscroll .bbig{display:flex;gap:26px;margin:0 0 20px}
+#cv2 .dscroll .bbig b{font-size:30px;line-height:40px}
+#cv2 .dscroll .btab i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+/* página Jogo à mão */
+#cv2 .dscroll .page,#cv2 .dscroll .jp,#cv2 .dscroll .card-sec.est{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+#cv2 .dscroll .tabs2{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 20px}
+#cv2 .dscroll .tabs2 button.on{text-decoration:none!important;background:linear-gradient(transparent 40%,rgba(255,214,70,.6) 40%,rgba(255,214,70,.6) 90%,transparent 90%)!important}
+#cv2 .dscroll .shelf{font:italic 400 18px var(--pena,Cardo),Cardo,serif!important;color:var(--red)!important;background:none!important;border:0!important;text-align:left!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;padding:0!important;text-decoration:underline wavy rgba(154,47,47,.5);text-decoration-thickness:1px;text-underline-offset:4px;width:max-content}
+#cv2 .dscroll .shelf::before,#cv2 .dscroll .shelf::after{display:none!important}
+#cv2 .dscroll .cfgs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0 0 20px}
+#cv2 .dscroll label.f{display:block;font-size:13px;margin:0}
+#cv2 .dscroll input,#cv2 .dscroll select{font:inherit;font-size:14px;color:var(--ink)!important;background:transparent!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;height:20px!important;padding:0 4px!important;width:100%!important;box-sizing:border-box;margin:0!important}
+#cv2 .dscroll .foot{display:flex;flex-wrap:wrap;gap:0 12px;margin:20px 0 0}
+#cv2 .dscroll .row{display:flex;align-items:center;gap:8px;min-height:20px;margin:0;background:none!important;border:0!important;border-bottom:1px dashed rgba(38,48,92,.3)!important;padding:0!important}
+#cv2 .dscroll .row svg{width:18px;height:18px}
+#cv2 .dscroll .stp{display:inline-flex;align-items:center;gap:4px}
+#cv2 .dscroll .stp i{background:none!important;border:0!important;box-shadow:none!important;color:var(--red)!important;cursor:pointer;font-size:16px;padding:0 4px}
+#cv2 .dscroll .stp input{width:52px!important;text-align:center}
+#cv2 .dscroll .def,#cv2 .dscroll .rst{font-size:11.5px;background:none!important;border:0!important;opacity:.75}
+#cv2 .dscroll .foot{justify-content:flex-start;text-align:left}#cv2 .dscroll .foot button{text-align:left}
+/* gavetas laterais: cabem no conteúdo e o × fica por cima */
+#cv2 .drw .x{z-index:5}
+#cv2 .drw[data-open=piles],#cv2 .drw[data-open=trans]{bottom:auto;height:auto;max-height:calc(100% - 190px);width:min(400px,40vw)}
+#cv2 .drw[data-open=piles] h3,#cv2 .drw[data-open=trans] h3{margin-right:36px}
+
+/* pauta preta e tudo em múltiplos de 20px para o texto assentar nas linhas */
+#cv2 .dpage{background:
+  linear-gradient(90deg,transparent 7.2%,rgba(190,50,50,.6) 7.2%,rgba(190,50,50,.6) calc(7.2% + 1px),transparent calc(7.2% + 1px)),
+  linear-gradient(90deg,transparent 57.2%,rgba(190,50,50,.6) 57.2%,rgba(190,50,50,.6) calc(57.2% + 1px),transparent calc(57.2% + 1px)),
+  repeating-linear-gradient(to bottom,transparent 0 19px,rgba(20,20,20,.78) 19px 20px),
+  linear-gradient(90deg,#efe2b8 0,#fbf6e6 5%,#fbf6e6 46%,#ecdcae 49%,#d2bb80 50%,#ecdcae 51%,#fbf6e6 54%,#fbf6e6 95%,#efe2b8 100%)!important}
+#cv2 .dscroll .bseal{gap:0!important}
+#cv2 .dscroll .bseal .medal{width:100px;height:100px;margin:0}
+#cv2 .dscroll .bseal b,#cv2 .dscroll .bseal small,#cv2 .dscroll .bseal .gq{display:block;height:20px;line-height:20px;white-space:nowrap}
+#cv2 .dscroll .bgrid{gap:20px 10px!important}
+#cv2 .dscroll .bbig>div{display:flex;flex-direction:column}
+#cv2 .dscroll .bbig svg{height:40px;width:auto;margin:0}
+#cv2 .dscroll .bbig b{display:block;height:40px;font-size:30px;line-height:40px}
+#cv2 .dscroll .bbig small{display:block;height:20px}
+#cv2 .dscroll .bsum .by{height:20px;margin:0 0 20px!important}
+#cv2 .dscroll .bseals h3{height:20px;margin:0 0 20px!important}
+#cv2 .dscroll .spc{height:120px;box-sizing:border-box;margin:0 0 20px}
+#cv2 .dscroll .species{gap:20px 10px!important}
+#cv2 .dscroll .plate{height:100px;box-sizing:border-box}
+#cv2 .dscroll .plate .glass{width:80px;height:80px}
+#cv2 .dscroll .btab td{height:20px}
+
+/* mítica: sem barra de produção nem de captura; fundo escuro estrelado e brilho dourado */
+.bc.n2.r-mitica{background:radial-gradient(circle at 50% 38%,#5b3a9c,#2a1750 72%,#170c33)!important;--rf:#e8c860}
+.bc.n2.r-mitica .bgp,.bc.n2.r-mitica .fr{display:none}
+.bc.n2.r-mitica>header h3{color:#f6e3a0!important;text-shadow:0 1px 2px #0008}
+.bc.n2.r-mitica>header .rar{color:#e8c860!important;font-style:italic}
+.bc.n2.r-mitica .mtxt{position:relative;z-index:3;margin:6px 4px 0;padding:6px 8px;font-size:12.5px;line-height:1.25;color:#f3e9c4;text-align:center;background:rgba(10,5,30,.45);border-radius:8px;border:1px solid rgba(232,200,96,.5)}
+.m_lupa .bc.n2.r-mitica .ill{background:none!important;border:0!important}
+#cv2 .fcell .bc.n2.r-mitica{box-shadow:inset 0 0 0 2.5px #e8c860,inset 0 0 0 4px #7b3fa0,0 0 14px 3px rgba(232,200,96,.8),0 4px 10px rgba(30,25,5,.45)}
+#cv2 .fcell .bc.n2.r-mitica>.ill{bottom:0!important;top:0!important;padding:30px 4px 4px!important}
+#cv2 .dpage{background:
+  linear-gradient(90deg,transparent 7.2%,rgba(190,50,50,.6) 7.2%,rgba(190,50,50,.6) calc(7.2% + 1px),transparent calc(7.2% + 1px)),
+  linear-gradient(90deg,transparent 57.2%,rgba(190,50,50,.6) 57.2%,rgba(190,50,50,.6) calc(57.2% + 1px),transparent calc(57.2% + 1px)),
+  repeating-linear-gradient(to bottom,transparent 0 19px,rgba(0,0,0,.55) 19px 20px),
+  linear-gradient(90deg,#efe2b8 0,#fbf6e6 5%,#fbf6e6 46%,#ecdcae 49%,#d2bb80 50%,#ecdcae 51%,#fbf6e6 54%,#fbf6e6 95%,#efe2b8 100%)!important}
+#cv2 .dscroll .bseal .medal{width:80px!important;height:80px!important}
+#cv2 .dscroll .bseal{break-inside:avoid}
+#cv2 .dscroll .spc{height:100px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+#cv2 .dscroll .spc svg{max-height:78px;width:auto;max-width:100%}
+#cv2 .dscroll .spc small,#cv2 .dscroll .spc b,#cv2 .dscroll .spc span{display:block;height:20px;line-height:20px}
+#cv2 .dscroll .spc{aspect-ratio:auto!important;justify-content:flex-start!important}
+#cv2 .dscroll .spc .ill{flex:none!important;height:78px!important;width:100%!important;margin:0!important;display:flex;align-items:center;justify-content:center;overflow:visible}
+#cv2 .dscroll .spc .ill svg,#cv2 .dscroll .spc .ill .bf{width:100%!important;height:100%!important;max-height:none!important;margin:0!important}
+#cv2 .dscroll .spc.unk{justify-content:center!important}
+#cv2 .dscroll .mesa{display:block!important}
+#cv2 .dscroll .plate{display:grid!important;margin:0 0 20px!important;break-inside:avoid;height:100px}
+#cv2 .dscroll .pnote{break-inside:avoid}
+#cv2 .dscroll .plate{height:120px!important}
+
+/* ===== v3: pauta preta só embaixo das frases (nada atrás de figuras) ===== */
+#cv2 .dpage{background:linear-gradient(90deg,#efe2b8 0,#fbf6e6 5%,#fbf6e6 46%,#ecdcae 49%,#d2bb80 50%,#ecdcae 51%,#fbf6e6 54%,#fbf6e6 95%,#efe2b8 100%)!important}
+#cv2 .dscroll{--rule:repeating-linear-gradient(to bottom,transparent 0 19px,rgba(0,0,0,.9) 19px 20px)}
+#cv2 .dscroll :is(.sea,p,h3,h4,h5,td,th,label.f,.shelf,.row,.bseal b,.bseal small,.bseal .gq,.spc small,.plate figcaption,.bsum .by,.bseals h3,.bbig small,.pnote,.sub,.hint){background-image:var(--rule)!important;background-color:transparent!important}
+#cv2 .dscroll :is(h2,.card-sec h2){background-image:linear-gradient(to top,rgba(0,0,0,.9) 1px,transparent 1px)!important;line-height:28px!important;padding-top:12px!important;height:40px;box-sizing:border-box;text-decoration:none!important;margin:0 0 20px!important}
+#cv2 .dscroll td,#cv2 .dscroll th{border-bottom:0!important}
+#cv2 .dscroll .sea li.cur{background:linear-gradient(transparent 38%,rgba(255,214,70,.55) 38%,rgba(255,214,70,.55) 88%,transparent 88%)!important}
+#cv2 .dscroll .sea h5,#cv2 .dscroll .shelf,#cv2 .dscroll .tabs2 button{text-decoration:none}
+#cv2 .dscroll .tabs2{background-image:var(--rule)}
+/* mítica: o efeito violeta estrelado cobre a carta inteira, sem painel interno */
+.bc.n2.r-mitica{background:radial-gradient(ellipse at 50% 45%,#4b3a9a 0%,#241a66 55%,#0f0c33 100%)!important}
+.bc.n2.r-mitica .bf.myth{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important}
+.bc.n2.r-mitica>header,.bc.n2.r-mitica>.ill{background:none!important}
+#cv2 .dscroll .sea{display:flow-root}
+#cv2 .dscroll .sea h5{display:inline-block!important;height:20px;line-height:20px!important;vertical-align:top;font-size:17px}
+#cv2 .dscroll .sea h5 svg{height:16px;width:16px;vertical-align:middle;margin-right:4px}
+#cv2 .dscroll .sea small{display:inline-block!important;height:20px;line-height:20px!important;vertical-align:top}
+#cv2 .dscroll .bseal .gq{text-decoration:none!important}
+#cv2 .dscroll .bseal .gq img,#cv2 .dscroll .bseal .gq svg{vertical-align:middle;height:14px;width:auto}
+/* texto em linha não pode aumentar a altura da linha (senão a pauta desliza) */
+#cv2 .dscroll :is(p,li,td,th) :is(b,i,em,u,span,small,a){line-height:1!important}
+#cv2 .dscroll .sea li{display:block}
+#cv2 .dscroll li,#cv2 .dscroll .sea li{margin:0!important;padding-top:0!important;padding-bottom:0!important}
+#cv2 .dscroll ul{height:auto}
+
+/* faixa Capturar/Andar: fina, saindo metade para fora da borda de baixo da carta */
+#cv2 .fcell .cbar{bottom:-10px!important;left:14px!important;right:14px!important;padding:0!important;gap:3px!important;background:none!important;border:0!important;backdrop-filter:none!important;z-index:40}
+#cv2 .fcell .cbar button{font:700 10.5px Cardo,serif!important;line-height:14px!important;height:18px!important;min-height:0!important;padding:0 6px!important;border-radius:9px!important;box-shadow:0 1px 3px rgba(0,0,0,.45)!important}
+#cv2 .fcell .cbar button.cfx{flex:0 0 18px;padding:0!important}
+#cv2 .fcell .cbar{left:6px!important;right:6px!important;gap:4px!important}#cv2 .fcell .cbar button{flex:0 0 auto!important;padding:0 8px!important}#cv2 .fcell .cbar button.cfx{flex:0 0 18px!important;padding:0!important}
+
+/* mítica com habilidade: o texto só aparece na carta aberta (lupa), nunca no tabuleiro */
+#cv2 .fcell .bc.n2 .mtxt,#cv2 .fcell .bc.n2 .abil-pop{display:none!important}
+.m_lupa .bc.n2 .abil-pop{display:none!important}
+.m_lupa .bc.n2.mythc .mtxt{display:block}
+#cv2 .fcell .bc.n2.r-mitica::before{display:none!important}
+#cv2 .fcell .bc.n2.r-mitica>.ill{padding:6px 4px!important}
+
+/* ===== símbolos em medalhão branco (como no casulo); sem faixa fosca, efeitos passam por trás ===== */
+#cv2 .fcell .bc.n2::before{display:none!important}
+#cv2 .fcell .bc.n2>.row2{top:5px!important;left:5px!important;height:auto!important;width:auto!important;padding:0!important}
+#cv2 .fcell .bc.n2>.row2 .pcs{height:auto!important;gap:5px!important;align-items:center}
+#cv2 .fcell .bc.n2>.row2 .pc{height:auto!important;filter:none!important;gap:2px!important;display:inline-flex!important;align-items:center}
+#cv2 .fcell .bc.n2>.row2 .pc .med{display:grid!important;place-items:center;width:28px!important;height:28px!important;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf4,#f6ecd0)!important;border:2.2px solid var(--pcol,#8a6420)!important;box-shadow:0 1px 3px rgba(40,30,10,.45)!important}
+#cv2 .fcell .bc.n2>.row2 .pc .med svg,#cv2 .fcell .bc.n2>.row2 .pcs.p2 .pc .med svg{width:18px!important;height:18px!important}
+#cv2 .fcell .bc.n2>.row2 .pc b,#cv2 .fcell .bc.n2>.row2 .pcs.p2 .pc b{font-size:19px!important;height:auto!important;line-height:1!important;color:#fff!important;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 1px #000!important}
+#cv2 .fcell .bc.n2>.row2 .pcs.p2 .pc .med{width:25px!important;height:25px!important}
+#cv2 .fcell .bc.n2>.row2 .pcs.p2 .pc b{font-size:17px!important}
+#cv2 .fcell .bc.n2 .pbadge{top:5px!important;right:5px!important;width:28px!important;height:28px!important;display:grid!important;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf4,#f6ecd0);border:2.2px solid #b8932a;box-shadow:0 1px 3px rgba(40,30,10,.45);filter:none!important;z-index:7}
+#cv2 .fcell .bc.n2 .pbadge svg,#cv2 .fcell .bc.n2 .pbadge svg.gl{width:20px!important;height:20px!important}
+#cv2 .fcell .bc.n2 .pc,#cv2 .fcell .bc.n2>.row2 .pc{opacity:1!important;background:none!important}
+#cv2 .fcell .bc.n2>.row2 .pc b,#cv2 .fcell .bc.n2>.row2 .pcs.p2 .pc b{color:#2e2010!important;text-shadow:0 0 3px #fff,0 0 2px #fff,0 0 1px #fff!important;font-weight:800}
+
+/* carta aberta (lupa): mesmos medalhões, sem barra cinza */
+#cv2 .m_lupa .bc.n2 .row2{background:none!important;border:0!important;box-shadow:none!important}
+#cv2 .m_lupa .bc.n2 .pc{opacity:1!important;background:none!important;box-shadow:none!important}
+#cv2 .m_lupa .bc.n2 .pc .med{display:grid!important;place-items:center;width:34px!important;height:34px!important;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf4,#f6ecd0)!important;border:2.5px solid var(--pcol,#8a6420)!important;box-shadow:0 1px 3px rgba(40,30,10,.4)!important}
+#cv2 .m_lupa .bc.n2 .pc .med svg{width:22px!important;height:22px!important}
+#cv2 .m_lupa .bc.n2 .pc b{color:#2e2010!important;font-size:24px!important;font-weight:800}
 
 
 </style>
@@ -4106,7 +4323,7 @@ window.PNP = window.PNP || {};
   };
   /* camada da carta inteira. Retorna '' para míticas/crisálidas. Intensidade pela raridade; exóticas misturam os dois elementos. */
   A.cardFx = function (card) {
-    if (card && card.rar === 'mitica') { const r = PNP.rng(hash(card.name) + 9); let t = ''; for (let i = 0; i < 34; i++) { const x = r() * 200, y = r() * 190, z = .6 + r() * 1.8; t += i % 5 === 0 ? `<path class="fxtw" style="animation-delay:-${f(r() * 3)}s" d="M${f(x)},${f(y - z * 2)}L${f(x + z * .5)},${f(y - z * .5)}L${f(x + z * 2)},${f(y)}L${f(x + z * .5)},${f(y + z * .5)}L${f(x)},${f(y + z * 2)}L${f(x - z * .5)},${f(y + z * .5)}L${f(x - z * 2)},${f(y)}L${f(x - z * .5)},${f(y - z * .5)}Z" fill="#fff4c8"/>` : `<circle class="fxtw" style="animation-delay:-${f(r() * 3)}s" cx="${f(x)}" cy="${f(y)}" r="${f(z * .5)}" fill="${i % 3 ? '#e6d6ff' : '#fff'}"/>`; } return `<svg class="fxc" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1448" stop-opacity=".55"/><stop offset="1" stop-color="#6a4aa8" stop-opacity=".12"/></linearGradient></defs><rect width="200" height="200" fill="url(#mn)"/>${t}</svg>`; }
+    if (card && card.rar === 'mitica') { const r = PNP.rng(hash(card.name) + 9); let t = ''; for (let i = 0; i < 34; i++) { const x = r() * 200, y = r() * 190, z = .6 + r() * 1.8; t += i % 5 === 0 ? `<path class="fxtw" style="animation-delay:-${f(r() * 3)}s" d="M${f(x)},${f(y - z * 2)}L${f(x + z * .5)},${f(y - z * .5)}L${f(x + z * 2)},${f(y)}L${f(x + z * .5)},${f(y + z * .5)}L${f(x)},${f(y + z * 2)}L${f(x - z * .5)},${f(y + z * .5)}L${f(x - z * 2)},${f(y)}L${f(x - z * .5)},${f(y - z * .5)}Z" fill="#fff4c8"/>` : `<circle class="fxtw" style="animation-delay:-${f(r() * 3)}s" cx="${f(x)}" cy="${f(y)}" r="${f(z * .5)}" fill="${i % 3 ? '#e6d6ff' : '#fff'}"/>`; } return `<svg class="fxc" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1448" stop-opacity=".55"/><stop offset="1" stop-color="#6a4aa8" stop-opacity=".12"/></linearGradient></defs>${t}</svg>`; }
     if (!card || !card.aff || card.aff[0] === 'Arcano' || card.rar === 'crisalida') return '';
     const rnd = PNP.rng(hash(card.name) + 5), a0 = card.aff[0], a1 = card.aff[1] || null;
     const n = a1 ? .62 : ({ comum: .6, rara: .85 }[card.rar] || 1);
@@ -4685,7 +4902,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d17a (capa livro alquimico, estufa, loja, correcao da tela cinza)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d17b (caderno, miticas, medalhoes, correcao da tela cinza)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -4719,21 +4936,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
   const sunPart = (clip) => `<g${clip ? ' clip-path="url(#pbL)"' : ''}><circle cx="12" cy="12" r="5" fill="#f2a91c" stroke="#a8640c" stroke-width="1"/>${[0,1,2,3,4,5,6,7].map(i => `<path d="M12 2.6v2.6" stroke="#c47a16" stroke-width="1.6" stroke-linecap="round" transform="rotate(${i * 45} 12 12)"/>`).join('')}</g>`;
   const dnBadge = p => `<span class="pbadge" title="${perTxt(p)}" aria-label="${perTxt(p)}">${A.perIcon(p, 24)}</span>`;
   /* molduras por raridade: comum simples, rara com cantos e losangos, exótica com volutas douradas e filete duplo, mítica estrelada */
-  function rarOrn(rar) {
-    const ln = (d, c, w, extra) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${extra || ''}/>`;
-    const four = f => [[0, 0, 1, 1], [100, 0, -1, 1], [0, 140, 1, -1], [100, 140, -1, -1]].map(([x, y, sx, sy]) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy})">${f}</g>`).join('');
-    const dia = (x, y, r, c) => `<path d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z" fill="${c}" stroke="#fff8" stroke-width=".6" vector-effect="non-scaling-stroke"/>`;
-    const star = (x, y, r, c) => `<path d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${c}"/>`;
-    let g = '';
-    if (rar === 'comum') g = four(`<circle cx="5" cy="5" r="1.1" fill="#8a7a58" fill-opacity=".7"/>`);
-    else if (rar === 'rara') g = four(ln('M3 18V7Q3 3 7 3H18', '#2f6ea8', 1.7) + ln('M6.5 14V9.5Q6.5 6.5 9.5 6.5H14', '#2f6ea8', .9, 'stroke-opacity=".6"') + `<circle cx="19.5" cy="3" r="1.3" fill="#2f6ea8"/>`) + dia(2.6, 70, 2.8, '#2f6ea8') + dia(97.4, 70, 2.8, '#2f6ea8') + dia(50, 2.6, 2.4, '#2f6ea8') + dia(50, 137.4, 2.4, '#2f6ea8');
-    else if (rar === 'exotica') g = `<rect x="3.5" y="3.5" width="93" height="133" rx="5" fill="none" stroke="#c99a2a" stroke-width=".9" stroke-dasharray="1.4 2.2" vector-effect="non-scaling-stroke"/>`
-      + four(ln('M3 26Q3 3 26 3', '#b8860b', 2.2) + ln('M7 20Q7 7 20 7', '#e2b01c', 1.4) + ln('M10 14Q12 11 15 11', '#b8860b', 1.1) + `<path d="M3 26Q8 24 9 28Q6 31 3 30Z" fill="#e2b01c" stroke="#8a6420" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M26 3Q24 8 28 9Q31 6 30 3Z" fill="#e2b01c" stroke="#8a6420" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="11" cy="11" r="1.4" fill="#8b3a9a"/>`)
-      + dia(50, 3.4, 3.4, '#8b3a9a') + dia(44, 3.4, 1.7, '#e2b01c') + dia(56, 3.4, 1.7, '#e2b01c') + dia(50, 136.6, 3.4, '#8b3a9a') + dia(2.8, 70, 3, '#e2b01c') + dia(97.2, 70, 3, '#e2b01c');
-    else if (rar === 'mitica') g = `<rect x="3" y="3" width="94" height="134" rx="6" fill="none" stroke="#c9b4ff" stroke-opacity=".8" stroke-width="1.1" vector-effect="non-scaling-stroke"/><rect x="6" y="6" width="88" height="128" rx="4" fill="none" stroke="#e8c860" stroke-opacity=".75" stroke-width=".8" stroke-dasharray="1 3" vector-effect="non-scaling-stroke"/>`
-      + four(star(9, 9, 8, '#f3e2a0') + star(9, 9, 4, '#fff') + ln('M20 3Q12 4 9 12', '#c9b4ff', 1.2)) + star(50, 3, 4.5, '#f3e2a0') + star(3, 70, 4, '#e8c860') + star(97, 70, 4, '#e8c860') + star(50, 137, 4.5, '#f3e2a0');
-    return g ? `<svg class="rn rn-${rar}" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">${g}</svg>` : '';
-  }
+  function rarOrn(rar) { return rar === 'crisalida' ? '' : `<i class="rn rn-${rar}" aria-hidden="true"></i>`; }
   function cardN2(c, ill, tag, abil) {
     const a = c.aff[0], b = c.aff[1], P = PNP.PAL[a] || PNP.PAL.Arcano, Q = PNP.PAL[b || a] || P, rar = c.rar;
     const special = rar === 'crisalida' || rar === 'mitica';
@@ -4743,11 +4946,13 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
     const chrys = rar === 'crisalida';
     const head = chrys ? `<header><h3>Crisálida</h3></header>` : `<header><h3>${c.name}</h3><span class="rar">${RARN[c.rar]}</span>${special ? '' : dnBadge(c.period)}</header>`;
     const prodRow = chrys ? '' : `<div class="row2"><small class="lb">Produz</small><div class="pcs p${c.aff.filter(x => c.prod[x]).length}">${prods || '<span class="pc none">não produz</span>'}</div><span class="per">${A.perIcon(c.period, 16)}<small>${perTxt(c.period)}</small></span></div>`;
-    return `<article class="${cls(c)} lay-a n2" style="${bg}--a:${P.m};--b:${Q.m}"><div class="bgp">${bgp(c.aff)}</div><div class="fr"></div>${orns}${rarOrn(rar)}
+    const myth = rar === 'mitica';
+    const mtxt = myth && c.special ? `<p class="mtxt">${c.special}</p>` : '';
+    return `<article class="${cls(c)} lay-a n2${myth ? ' mythc' : ''}" style="${bg}--a:${P.m};--b:${Q.m}"><div class="bgp">${bgp(c.aff)}</div><div class="fr"></div>${orns}${rarOrn(rar)}
       ${head}
       <figure class="ill">${A.cardFx ? A.cardFx(c) : ''}${ill}${tag}</figure>
-      ${prodRow}
-      <div class="req"><small>Captura</small><div class="rc k${Object.values(c.cost || {}).filter(v => v).length}">${costs(c)}</div></div>${abil}</article>`;
+      ${myth ? mtxt : prodRow}
+      ${myth ? '' : `<div class="req"><small>Captura</small><div class="rc k${Object.values(c.cost || {}).filter(v => v).length}">${costs(c)}</div></div>`}${abil}</article>`;
   }
   const mini = (c, syn, link, tip) => {
     if (c.rar === 'crisalida') { const rd = PNP.chrysReady(c); return `<div class="mc ${cls(c)}${rd ? ' ready' : ''}" title="${c.name} — não produz; ${rd ? 'pronta para desabrochar' : 'aguarda a estação'}">${link}<figure class="ill">${A.chrysalis({ kind: c.kind, season: c.color })}</figure><span class="nm">${c.kind === 'sazonal' ? 'Crisálida ' + PNP.SEASON_NAMES[c.color] : 'Crisálida'}</span><span class="pp"><small class="cst">${rd ? 'pronta ✦' : 'aguarda'}</small></span></div>`; }
@@ -5027,8 +5232,8 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
       return `<figure class="plate r-mitica mesa-c${t ? ' gone' : ''}"><div class="glass">${A.butterfly(c)}</div><figcaption><b>${n}</b><small>Sazonal · ${once(m.once)}${t ? ' · já escolhida' : ' · disponível'}</small><p>${m.text}</p></figcaption></figure>`; }).join('');
     const com = pool.comum.map(() => `<figure class="plate mesa-c sealed"><div class="glass"><span class="q">?</span></div><figcaption><b>Mítica comum</b><small>Revelada só ao virar a Crisálida</small></figcaption></figure>`).join('');
     const cal = PNP.MONTHS.map((m, i) => `<span class="chip${i + 1 === g.round ? ' sel' : ''}">${i + 1}. ${m}</span>`).join(' ');
-    return sec('Calendário das estações', 'Característica fixa e cartas sazonais de cada estação')
-      + (cm ? `<p class="pnote"><b>Carta ativa agora: ${cm.name}.</b> ${cm.text}</p>` : '') + `<div class="seas">${seas}</div><p class="pnote">${cal}</p>`
+    return `<h2>Calendário das estações</h2><p class="sub">Característica fixa e cartas sazonais de cada estação.${cm ? ' <b>Ativa agora: ' + cm.name + '.</b>' : ''}</p><div class="seas">${seas}</div>`
+      + `<p class="pnote cal">${cal}</p>`
       + sec('Míticas desta mesa', 'Consulte antes de decidir pegar uma Crisálida sazonal: nela você escolhe entre estas, ao desabrochar')
       + `<p class="pnote">Sazonais em jogo: <b>${pool.sazonal.length}</b>.</p><div class="mesa">${saz}</div><p class="pnote">Comuns: <b>${pool.comum.length}</b>. Ficam ocultas até a Crisálida comum ser virada.</p><div class="mesa">${com}</div>`;
   };
@@ -5342,6 +5547,9 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     if (last.round !== g.round && g.period !== 'noite' && !g.over) showBanner(g);
     last.round = g.round; last.st = st;
   }
+  /* filtros SVG: traço tremido, como feito à mão (usados só no Diário) */
+  (function () { if (document.getElementById('handfx')) return; const d = document.createElement('div'); d.id = 'handfx'; d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter><filter id="hand" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></svg>'; (document.body || document.documentElement).appendChild(d); })();
   SK.render = function (g, vp, body) {
     if (DIARY.includes(PNP.UI.tab) && !(!g.over && MQ.matches && window.dialSVG)) { body = diaryNav(PNP.UI.tab) + body; arguments[2] = body; }
     if (!g.over && MQ.matches && (['campo','fazenda','estacao'].includes(PNP.UI.tab) || DIARY.includes(PNP.UI.tab)) && window.dialSVG) { try { renderV2(g, vp, body); return; } catch (e) { console.error(e); } }
@@ -5351,7 +5559,7 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
   document.addEventListener('click', e => {
     if (e.target.closest('#cv2 [data-fx]')) { e.stopImmediatePropagation(); e.preventDefault(); PNP.UI.farmSel = null; drawer = null; PNP.render(); return; }
     const b = e.target.closest('#cv2 [data-a="drawer"]'); if (!b) return;
-    e.stopImmediatePropagation(); e.preventDefault(); const d = b.dataset.d; drawer = (drawer === d || !d) ? null : d; if (drawer && PNP.UI.tab !== 'campo' && !(drawer === 'farm' && PNP.UI.tab === 'fazenda')) PNP.UI.tab = 'campo'; PNP.render();
+    e.stopImmediatePropagation(); e.preventDefault(); const d = b.dataset.d; drawer = (drawer === d || !d) ? null : d; if (drawer && DIARY.includes(PNP.UI.tab)) PNP.UI.tab = 'campo'; PNP.render();
   }, true);
   document.addEventListener('click', e => { const b = e.target.closest('#cv2 [data-pg]'); if (!b) return; const el = $('#dscroll'); if (!el) return; const cs = getComputedStyle(el), step = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + parseFloat(cs.columnGap || 0); el.scrollBy({ left: step * +b.dataset.pg, behavior: 'smooth' }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer) { drawer = null; PNP.render(); } });
