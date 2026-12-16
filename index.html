@@ -2536,8 +2536,8 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .astro{width:auto!important;height:82px;right:14px!important;top:50%!important;transform:translateY(-50%)}
 #cv2 .astro svg{width:auto!important;height:82px!important}
 #cv2 .m_bon{gap:8px;flex-wrap:nowrap;overflow:hidden}
-#cv2 .bn{flex:1 1 0!important;min-width:0;overflow:hidden;padding:2px 9px 3px!important}
-#cv2 .bn-st{flex:1 1 0!important}
+#cv2 .bn{flex:var(--g,1) 1 0!important;min-width:0;overflow:hidden;padding:2px 9px 3px!important}
+#cv2 .bn-st{flex:var(--g,1) 1 0!important}
 #cv2 .bn>span{display:block;overflow:hidden;font-size:11px;line-height:1.16;max-height:2.35em}
 #cv2 .bn>i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* d22: janela Crisálidas e libertadas — X redondo fora do conteúdo, altura ajustada ao texto */
@@ -2576,6 +2576,80 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .fgrid2 .spk{display:none!important}
 #cv2 .fgrid2 *,#cv2 .fgrid2 *::before,#cv2 .fgrid2 *::after{animation:none!important}
 #cv2 .fgrid2 .mc.syn,#cv2 .fgrid2 .fcell.syn,#cv2 .fgrid2 .syn>.bc{box-shadow:0 0 0 2px #fff3c0,0 0 20px 7px rgba(255,200,60,.85),0 2px 3px rgba(0,0,0,.35)!important}
+
+/* d35: pino do jogador menor e na estética índigo e ouro */
+.pawn{width:30px!important;height:42px!important;left:calc(66% - 15px)!important;top:-26px!important}
+.pawn b{top:4px!important;width:30px!important;height:18px!important;line-height:18px!important;font-size:14px!important;color:#fff4d0!important;text-shadow:0 1px 1px rgba(10,14,50,.9),0 0 3px rgba(10,14,50,.7)!important}
+.pawn.act{width:36px!important;height:50px!important;left:calc(66% - 18px)!important;top:-31px!important}
+.pawn.act b{top:5px!important;width:36px!important;height:22px!important;line-height:22px!important;font-size:17px!important}
+.pawn.sm{position:relative!important;left:auto!important;top:auto!important;width:20px!important;height:28px!important}
+.pawn.sm b{top:3px!important;width:20px!important;height:12px!important;line-height:12px!important;font-size:10px!important}
+.pawn.act svg{filter:drop-shadow(0 0 4px rgba(255,226,130,.9))}
+
+/* d36: caderno inteiro no mesmo traço (sem sublinhado ondulado vermelho, sem caixas da estética antiga) */
+#cv2 .dscroll h2,#cv2 .dscroll .card-sec h2,#cv2 .dscroll .sea h5,#cv2 .dscroll .shelf,#cv2 .dscroll .bseal .gq,#cv2 .dscroll .bseal .gq.has,#cv2 .dscroll button,#cv2 .dscroll a{text-decoration:none!important}
+#cv2 .dscroll h2,#cv2 .dscroll .card-sec h2{border-bottom:1.5px solid var(--ink)!important;padding-bottom:0;width:100%}
+#cv2 .dscroll .shelf{border-bottom:1px dashed rgba(38,48,92,.45)!important;width:100%!important;margin:20px 0 0!important}
+/* botões do caderno: todos iguais, traço de caneta */
+#cv2 .dscroll button,#cv2 .dscroll .buy{display:inline-flex;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:14px;line-height:20px;height:26px;min-height:26px!important;padding:0 12px!important;color:var(--ink)!important;background:none!important;border:1.5px solid var(--ink)!important;border-radius:9px 12px 8px 11px/11px 8px 12px 9px!important;box-shadow:none!important;text-shadow:none!important;cursor:pointer;margin:0 8px 0 0}
+#cv2 .dscroll button::before{content:"✎";font-size:13px;margin-right:3px}
+#cv2 .dscroll .buy:not(.alt){background:linear-gradient(transparent 12%,rgba(255,214,70,.6) 12%,rgba(255,214,70,.6) 90%,transparent 90%)!important}
+#cv2 .dscroll .buy.alt{background:none!important}
+#cv2 .dscroll button:hover{background:rgba(255,214,70,.3)!important}
+#cv2 .dscroll .tabs2 button{border:0!important;height:22px;min-height:22px!important;padding:0 6px!important;margin:0 2px 0 0}
+#cv2 .dscroll .tabs2 button.on{background:linear-gradient(transparent 40%,rgba(255,214,70,.65) 40%,rgba(255,214,70,.65) 90%,transparent 90%)!important}
+#cv2 .dscroll button.rst{border:0!important;height:20px;min-height:20px!important;padding:0 4px!important;font-size:12px;font-style:italic;opacity:.7}
+#cv2 .dscroll button.rst::before{content:""}
+#cv2 .dscroll .foot{margin:20px 0 0!important;gap:8px 4px}
+/* campos: só a linha de baixo, todos iguais */
+#cv2 .dscroll .jogo .page,#cv2 .dscroll .jogo .jp{border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+#cv2 .dscroll .cfgs{border:0!important;background:none!important;padding:0!important}
+#cv2 .dscroll label.f{font-size:12.5px;font-style:italic;opacity:.9}
+#cv2 .dscroll input,#cv2 .dscroll select,#cv2 .dscroll textarea{font:inherit;font-size:14px;color:var(--ink)!important;background:none!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;outline:0}
+#cv2 .dscroll textarea{border:1.5px solid var(--ink)!important;border-radius:6px 9px 6px 9px!important;padding:4px 6px!important;font-size:13px;line-height:20px;width:100%;box-sizing:border-box}
+#cv2 .dscroll input[type=number]{-moz-appearance:textfield}
+#cv2 .dscroll input:focus,#cv2 .dscroll select:focus,#cv2 .dscroll textarea:focus{background:rgba(255,214,70,.22)!important}
+/* passos − / + sem cápsula */
+#cv2 .dscroll .stp{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:4px;display:inline-flex;align-items:center;border-radius:0!important}
+#cv2 .dscroll .stp input{width:44px!important;text-align:center;height:20px!important;border-bottom:1.5px solid var(--ink)!important}
+#cv2 .dscroll .stp i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.3px solid var(--ink)!important;border-radius:50%!important;font-size:14px;line-height:16px;color:var(--ink)!important;background:none!important;padding:0!important;user-select:none}
+#cv2 .dscroll .stp i:hover{background:rgba(255,214,70,.5)!important}
+#cv2 .dscroll .stp.chg input{background:linear-gradient(transparent 40%,rgba(255,214,70,.55) 40%)!important}
+#cv2 .dscroll .row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:20px;padding:0!important;border:0!important;border-bottom:1px dashed rgba(38,48,92,.32)!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+#cv2 .dscroll .row.g4{flex-wrap:wrap;min-height:40px;padding:0 0 2px!important}
+#cv2 .dscroll .row .lb{flex:1 1 auto;display:flex;align-items:center;gap:6px;min-width:0}
+#cv2 .dscroll .row .lb small{display:block;font-size:11.5px;opacity:.75}
+#cv2 .dscroll .row.g4 .lb{flex:0 0 100%}
+#cv2 .dscroll .row .mini{display:inline-flex;align-items:center;gap:3px;margin-right:6px}
+#cv2 .dscroll .row .def{font-size:11.5px;font-style:italic;opacity:.7}
+#cv2 .dscroll .adv,#cv2 .dscroll p.adv{border:0!important;background:none!important;font-size:12.5px;font-style:italic;opacity:.85;padding:0!important;margin:20px 0 0}
+/* modificadores à mão: sem cartões, só a lista com marcador de cor */
+#cv2 .dscroll .leg{display:flex;gap:14px;font-size:12.5px;margin:0 0 20px}
+#cv2 .dscroll .seas{display:block!important}
+#cv2 .dscroll .sc{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0 0 20px!important}
+#cv2 .dscroll .sc h5{display:flex!important;align-items:center;gap:6px;font-size:18px!important;color:var(--red)!important;border-bottom:1px dashed rgba(38,48,92,.45);width:100%;margin:0 0 2px!important;text-decoration:none!important}
+#cv2 .dscroll .mc2{background:none!important;border:0!important;border-left:3px solid var(--mc,#777)!important;border-radius:0!important;box-shadow:none!important;padding:0 0 0 8px!important;margin:0 0 6px!important;font-size:12.5px;line-height:20px;break-inside:avoid}
+#cv2 .dscroll .mc2.f{--mc:#3f7a4c}#cv2 .dscroll .mc2.n{--mc:#8a8a8a}#cv2 .dscroll .mc2.c{--mc:#c9b07a}#cv2 .dscroll .mc2.d{--mc:#9a3a2e}
+#cv2 .dscroll .mc2 em{display:inline;font-style:italic;font-size:11.5px;opacity:.75;margin-right:6px;float:none;color:var(--ink)!important}
+#cv2 .dscroll .mc2 b{display:inline;font-size:13px;margin-right:4px}
+#cv2 .dscroll .stp i{flex:none;width:17px!important;height:17px!important;min-height:0!important;min-width:0!important;line-height:15px!important;font-size:13px!important;box-sizing:border-box}
+#cv2 .dscroll .stp{gap:2px!important}
+#cv2 .dscroll .row.g4 .stp input{width:28px!important;font-size:13px}
+#cv2 .dscroll .row.g4 .mini{margin-right:5px;gap:2px}
+#cv2 .dscroll .row.g4 .mini svg{width:16px;height:16px}
+#cv2 .dscroll .row.g4{gap:0}
+#cv2 .dscroll .foot button.buy.alt,#cv2 .dscroll button.buy.alt{background:none!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;box-shadow:none!important}
+#cv2 .dscroll .foot button.buy:not(.alt){background:linear-gradient(transparent 12%,rgba(255,214,70,.6) 12%,rgba(255,214,70,.6) 90%,transparent 90%)!important;color:var(--ink)!important}
+#cv2 .dscroll .mc2 em,#cv2 .dscroll .mc2 b{display:inline!important;width:auto!important}
+#cv2 .dscroll .leg span{color:var(--ink)}
+#cv2 .dscroll .row:not(.g4){display:grid!important;grid-template-columns:minmax(0,1fr) auto 84px auto;align-items:center;column-gap:6px}
+#cv2 .dscroll .row:not(.g4) .stp{flex:none;justify-self:end}
+#cv2 .dscroll .row:not(.g4) .def{font-size:11px;text-align:left;white-space:nowrap;overflow:hidden}
+#cv2 .dscroll .row .lb span{line-height:18px}
+/* d36: carta aberta na gaveta da fazenda: menor, e sem a faixa escura da habilidade (o texto já está logo abaixo) */
+#cv2 .drw[data-open=farm] .bc{zoom:.34!important}
+#cv2 .drw[data-open=farm] .bc .mtxt,#cv2 .drw[data-open=farm] .bc .abil-pop{display:none!important}
+#cv2 .drw[data-open=farm] .bc{width:620px!important;max-width:none!important;zoom:.33!important;margin:0 auto 8px!important}
 
 
 </style>
@@ -2666,10 +2740,10 @@ window.PNP = window.PNP || {};
     { id: 'bau', kind: 'base', name: 'Baú de campo', short: '+5 de limite para Iscas, Pólen e Minérios.', cost: { M: 4, P: 2 }, requires: null },
     { id: 'transporte', kind: 'base', name: 'Transporte aprimorado', short: 'Retorno à base instantâneo (sem esperar a próxima rodada).', cost: { M: 5, E: 3 }, requires: null },
     { id: 'expansao', kind: 'base', name: 'Expansão da fazenda', short: 'Fileira nova de 6 terrenos especiais (jardim 6 × 6).', cost: { M: 6, P: 4 }, requires: null },
-    { id: 'armE', kind: 'base', name: 'Armazém de Energia', short: '+5 de limite de Energia.', cost: { M: 2 }, requires: null, storage: 'E' },
-    { id: 'armI', kind: 'base', name: 'Armazém de Iscas', short: '+5 de limite de Iscas.', cost: { M: 2 }, requires: null, storage: 'I' },
-    { id: 'armM', kind: 'base', name: 'Armazém de Minérios', short: '+5 de limite de Minérios.', cost: { M: 2 }, requires: null, storage: 'M' },
-    { id: 'armP', kind: 'base', name: 'Armazém de Pólen', short: '+5 de limite de Pólen.', cost: { M: 2 }, requires: null, storage: 'P' },
+    { id: 'armE', kind: 'base', name: 'Armazém de Energia', short: '+5 de limite de Energia.', cost: { M: 3, I: 1 }, requires: null, storage: 'E' },
+    { id: 'armI', kind: 'base', name: 'Armazém de Iscas', short: '+5 de limite de Iscas.', cost: { M: 2, P: 2 }, requires: null, storage: 'I' },
+    { id: 'armM', kind: 'base', name: 'Armazém de Minérios', short: '+5 de limite de Minérios.', cost: { M: 1, E: 2, P: 1 }, requires: null, storage: 'M' },
+    { id: 'armP', kind: 'base', name: 'Armazém de Pólen', short: '+5 de limite de Pólen.', cost: { M: 2, I: 2, E: 1 }, requires: null, storage: 'P' },
     { id: 'binoculos', kind: 'item', name: 'Binóculos', short: 'Uso único: +1 de alcance e custo da captura pela metade.', cost: { I: 2, E: 1 } },
     { id: 'ventilador', kind: 'item', name: 'Ventilador de Pólen', short: 'Uso único: metade do Pólen exigido na captura.', cost: { P: 2, I: 1 } },
     { id: 'adaptador', kind: 'item', name: 'Adaptador de ciclo', short: 'Uso único: captura diurnas à noite e noturnas de dia.', cost: { E: 3 } },
@@ -5285,7 +5359,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d33 (texto de empate)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d36 (caderno e carta da fazenda)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -5459,7 +5533,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
   SK.resBar = p => `<section class="res">${PNP.RES.map(k => `<span class="rs">${A.resIcon(k, 26)}<span><small>${PNP.RES_NAME[k]}</small><b>${p.res[k]}</b><i>/${PNP.limit(p, k)}</i></span></span>`).join('')}
     <span class="rs q">${A.resIcon('Q', 30)}<span><small>Quintessência</small><b>${p.q}</b></span></span></section>`;
   SK.pawn = (p, active, small) => pawnP(p, PNP.G.players.indexOf(p), active, small);
-    const pawnP = (p, i, active, small) => `<span class="pawn pinx${active ? ' act' : ''}${small ? ' sm' : ''}" style="--pc:${p.color}" title="${p.name}${active ? ' (jogador da vez)' : ''}"><svg viewBox="0 0 40 56" aria-hidden="true"><ellipse cx="20" cy="53.5" rx="3.6" ry="1.5" fill="rgba(35,18,8,.6)"/><ellipse cx="20" cy="53.5" rx="3.6" ry="1.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".6" transform="translate(.5 .6)"/><path d="M20 33V53" stroke="#6b5a3a" stroke-width="2.6" stroke-linecap="round"/><path d="M19.3 34V52" stroke="#efe3b0" stroke-width="1" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="8.5" ry="3.4" fill="#b58a3c" stroke="#5a3f0e" stroke-width="1.1"/><circle cx="20" cy="18" r="15" fill="var(--pc)" stroke="#2b2630" stroke-width="1.8"/><circle cx="20" cy="18" r="15" fill="url(#pinsh)"/><circle cx="20" cy="18" r="10.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="1.5 2.5"/><ellipse cx="14.5" cy="11.5" rx="4.6" ry="2.8" fill="rgba(255,255,255,.75)" transform="rotate(-35 14.5 11.5)"/></svg><b>${i + 1}</b></span>`;
+    const pawnP = (p, i, active, small) => `<span class="pawn pinx${active ? ' act' : ''}${small ? ' sm' : ''}" style="--pc:${p.color}" title="${p.name}${active ? ' (jogador da vez)' : ''}"><svg viewBox="0 0 40 56" aria-hidden="true"><ellipse cx="20" cy="53.5" rx="3.4" ry="1.4" fill="rgba(12,16,50,.6)"/><path d="M20 34L20 53.5" stroke="#8a6a1e" stroke-width="2.4" stroke-linecap="round"/><path d="M19.4 35V52.5" stroke="#fff0b8" stroke-width=".9" stroke-linecap="round"/><path d="M14.5 33.5L20 38.5L25.5 33.5L20 30.5Z" fill="#d9b04a" stroke="#6a4c10" stroke-width="1"/><circle cx="20" cy="18" r="15.2" fill="#e9c969" stroke="#6a4c10" stroke-width="1.6"/><circle cx="20" cy="18" r="12.2" fill="var(--pc)" stroke="#161d54" stroke-width="1.5"/><circle cx="20" cy="18" r="12.2" fill="url(#pinsh)"/><circle cx="20" cy="18" r="9" fill="none" stroke="rgba(255,236,170,.6)" stroke-width=".9" stroke-dasharray="1.2 2.2"/><circle cx="20" cy="2.6" r="1.5" fill="#fff0b8" stroke="#6a4c10" stroke-width=".6"/><circle cx="20" cy="33.4" r="0" fill="none"/><circle cx="4.8" cy="18" r="1.4" fill="#fff0b8" stroke="#6a4c10" stroke-width=".6"/><circle cx="35.2" cy="18" r="1.4" fill="#fff0b8" stroke="#6a4c10" stroke-width=".6"/><ellipse cx="14.6" cy="11.6" rx="4" ry="2.3" fill="rgba(255,255,255,.55)" transform="rotate(-35 14.6 11.6)"/></svg><b>${i + 1}</b></span>`;
   /* ----- campo ----- */
   SK.fcell = function (o) {
     const g = PNP.G, C = g.cfg.fieldCols, i = o.i, co = 'ABC'.charAt(Math.floor(i / C)) + (i % C + 1);
@@ -6082,7 +6156,7 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     c.innerHTML = `<div class="bg">${keepBg && keepBg.dataset.k === bgKey ? '' : (UIs.tab === 'fazenda' || UIs.tab === 'estacao' ? worldSVG(UIs.tab, s) : PNP.sceneSVG(s))}</div><div class="astrofx"></div><div class="frame"></div>
     <div class="m_top"><div class="m_sea"><div class="ic">${window.bigSeasonIcon(s, s === 4)}</div><div><b>${PNP.seasonName(g.round)}</b><small>Rodada ${g.round}/${PNP.totalRounds()} · Mês ${PNP.monthName(g.round)}</small></div></div>
       <div class="m_mid2"><div class="m_tabs">${tabs}</div>
-      <div class="m_bon"><span class="bn bn-st"><i>Estação · fixo</i><span>${PNP.SEASON_TRAIT[s]}</span></span>${m ? `<span class="bn bn-rd t-${m.t}${fresh ? ' fresh' : ''}"><i>Rodada ${g.round} · ${TY[m.t] || ''}</i><span><u>${m.name}:</u> ${m.text}</span></span>` : ''}</div></div>
+      <div class="m_bon"><span class="bn bn-st" style="--g:${Math.max(14, String(PNP.SEASON_TRAIT[s]).length)}"><i>Estação · fixo</i><span>${PNP.SEASON_TRAIT[s]}</span></span>${m ? `<span style="--g:${Math.max(14, (m.name + m.text).length + 2)}" class="bn bn-rd t-${m.t}${fresh ? ' fresh' : ''}"><i>Rodada ${g.round} · ${TY[m.t] || ''}</i><span><u>${m.name}:</u> ${m.text}</span></span>` : ''}</div></div>
       <div class="astro">${dialHTML}</div></div>
     <div class="m_left">${pls}<div class="m_res">${res}<div class="q">${A.resIcon('Q', 24)}<b>${vp.q}</b></div></div></div>
     ${isD ? `<div class="dbook"><div class="dspine"></div><div class="dpage">${diaryNav(UIs.tab)}<div class="dscroll" id="dscroll">${body}</div><div class="dpg"><button data-pg="-1" aria-label="Página anterior">‹</button><span>páginas</span><button data-pg="1" aria-label="Próxima página">›</button></div></div><button class="dx" data-a="tab" data-t="campo" aria-label="Fechar o diário">×</button></div>` : `${mid}`}
