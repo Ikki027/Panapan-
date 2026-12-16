@@ -2651,6 +2651,37 @@ body[data-fx=mod] #cv2 .astro .ptr,body[data-fx=off] #cv2 .astro .ptr{transition
 #cv2 .drw[data-open=farm] .bc .mtxt,#cv2 .drw[data-open=farm] .bc .abil-pop{display:none!important}
 #cv2 .drw[data-open=farm] .bc{width:620px!important;max-width:none!important;zoom:.33!important;margin:0 auto 8px!important}
 
+/* d37: botão de envio expresso na barra de captura */
+#cv2 .fcell .cbar{flex-wrap:wrap!important}
+#cv2 .fcell .cbar button.cfe{flex:1 0 100%!important;font:700 10.5px Cardo,serif!important;padding:2px 4px!important;background:#fff;color:#2a2f6b;border:1.5px solid #4a5aa8;border-radius:9px}
+#cv2 .fcell .cbar button.cfe.on{background:linear-gradient(#ecc66e,#c99a3f);color:#3a2a14;border-color:#6b4a1a}
+
+/* d38 transporte: seleção de envio expresso */
+#cv2 .expc{cursor:pointer;display:inline-block;text-align:center;border-radius:8px;padding:3px;border:2px solid transparent}
+#cv2 .expc.on{border-color:#f0cf7a;background:rgba(240,207,122,.18);box-shadow:0 0 10px rgba(240,207,122,.5)}
+#cv2 .expc small{display:block;color:#f0cf7a}
+#cv2 .drw[data-open=trans] .expc .bc{width:620px!important;zoom:.28!important;margin:0 auto!important}
+#cv2 .drw[data-open=trans] .hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#cv2 .drw[data-open=trans] .drb>*:not(:has(.expc)):not(:has(.hand)){display:none!important}
+#cv2 .drw[data-open=trans] .expc .bc{zoom:.2!important}
+#cv2 .drw[data-open=trans] .panel .hand{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;justify-content:center!important}
+#cv2 .drw[data-open=trans] .expc{width:auto!important;flex:0 0 auto}
+/* d38 mochila e alertas */
+#cv2 .bag .bgs{border:1.5px solid #b9a25a;border-radius:8px;padding:8px 10px;margin:8px 0;background:rgba(255,255,255,.5)}
+#cv2 .bag .bgs.empty{border-style:dashed;opacity:.6;text-align:center}
+#cv2 .bag .bgs.pas{background:rgba(240,207,122,.2)}
+#cv2 .bag .bgs p{margin:3px 0 6px;font-size:14px}
+#cv2 .m_tabs button{position:relative}
+#cv2 .tabdot{right:-8px!important;top:-9px!important}
+/* d39 habilidades */
+#cv2 .abil .mrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#cv2 .abil .mfarm{display:grid;gap:3px;margin:6px 0}
+#cv2 .abil .mf{min-height:0!important;padding:4px 1px;font-size:11px;border:1.5px solid #8a7a3a;border-radius:5px;background:#fff8e0;color:#1d2a5a;cursor:pointer}
+#cv2 .abil .mf.em{background:rgba(255,255,255,.3);color:#999}
+#cv2 .abil .mf.my{background:#d8dcff}
+#cv2 .abil .mf.on{outline:3px solid #e0a800;background:#ffe9a0}
+#cv2 .abil .mf.no{opacity:.35}
+
 
 </style>
 <script>try{var cl=localStorage.getItem('panapana-skin')==='classic';document.getElementById(cl?'atlas-css':'classic-css').remove();}catch(e){document.getElementById('classic-css').remove();}</script>
@@ -2714,6 +2745,7 @@ window.PNP = window.PNP || {};
     coolNeed: 4,                                // [EXPERIMENTAL] Resfriamento necessário no verão
     summerLossPct: 25,                          // [EXPERIMENTAL] parcela do estoque perdida no verão sem resfriamento
     transportRounds: 1,                         // o retorno à base leva uma rodada (manual)
+    cronSet: 4,                                 // Cronélia: quantas borboletas produzem de novo
     expressCost: { M: 1 },                      // [EXPERIMENTAL] Minério pago na captura para a borboleta ir direto à base, sem ocupar o transporte
     transportCost: 0,                           // transportar não gasta recursos (decisão do Henrique); só há o tempo do retorno
     boxPerLayer: 5,                             // cartas devolvidas à caixa por camada (manual)
@@ -2835,8 +2867,8 @@ window.PNP = window.PNP || {};
    * Todas têm o elemento Arcano (sem produtividade nem sinergia), exceto Sostária (Brasa, Maré e Sopro).
    * once: 'estacao' | 'partida' | null (passiva). auto: true = o jogo aplica o efeito; false = texto + botão "registrar uso". */
   PNP.MYTHS = [
-    { name: 'Cronélia', kind: 'sazonal', once: null, auto: false, text: 'Eco Temporal: um conjunto de borboletas à sua escolha produz de novo na rodada, respeitando limites e estações.' },
-    { name: 'Quiméria', kind: 'sazonal', once: null, auto: false, text: 'Mimetismo Essencial: copia e potencializa as capacidades das borboletas adjacentes (não copia míticas).' },
+    { name: 'Cronélia', kind: 'sazonal', once: 'rodada', auto: false, text: 'Eco Temporal: um conjunto de borboletas à sua escolha produz de novo na rodada, respeitando limites e estações.' },
+    { name: 'Quiméria', kind: 'sazonal', once: null, auto: true, text: 'Mimetismo Essencial: copia e potencializa as capacidades das borboletas adjacentes (não copia míticas).' },
     { name: 'Véspera', kind: 'sazonal', once: null, auto: true, text: 'Santuário do Silêncio: sem nenhuma borboleta adjacente, produz 1 de cada recurso por rodada, sem queda no inverno.' },
     { name: 'Orácula', kind: 'sazonal', once: 'estacao', auto: false, text: 'Interferência na Revoada: no fim da rodada, captura de graça uma borboleta da última linha do campo direto para a fazenda (precisa de espaço livre; não vale para Crisálidas).' },
     { name: 'Ruína', kind: 'sazonal', once: 'estacao', auto: false, text: 'Degradação: retira uma borboleta da fazenda de um adversário (não vale contra míticas; cada adversário só uma vez na partida).' },
@@ -3196,7 +3228,7 @@ window.PNP_AJUSTES_PADRAO = {};
     PNP.UI.sel = null; PNP.UI.mode = null; PNP.UI.hand = null; PNP.UI.view = g.order[0];
   };
   PNP.endTurn = function () {
-    const g = G(); PNP.UI.sel = null; PNP.UI.mode = null; PNP.UI.items = {};
+    const g = G(); PNP.UI.sel = null; PNP.UI.mode = null; PNP.UI.items = {}; PNP.UI.expSel = []; PNP.UI.ab = null;
     g.k++;
     if (g.k >= g.order.length) {
       if (g.period === 'dia') { g.period = 'noite'; g.k = 0; PNP.log('A noite começa. Chegam as borboletas enviadas de dia.'); for (const p of g.players) { if (p.arriving.length) { PNP.receive(p, p.arriving); p.arriving = []; } } }   // retorno leva um período do dia
@@ -3482,6 +3514,20 @@ window.PNP_AJUSTES_PADRAO = {};
       for (let c = 0; c < C; c++) if (farm[tr][c]) { const t = p.terrain[c]; gain[t.res] += PNP.G.cfg.terrainBonus; lines.push(`Terreno ${t.name}: +${PNP.G.cfg.terrainBonus} ${PNP.RES_SHORT[t.res]}`); }
     }
 
+    // Quiméria: copia a produção das borboletas adjacentes (não copia míticas): cada vizinha rende de novo o que ela contribui (sua contribuição = produção com ela menos produção sem ela)
+    if (!p._noChim) {
+      const g0 = { ...gain };
+      for (let i = 0; i < N; i++) {
+        const cd = cell(i); if (!cd || cd.name !== 'Quiméria') continue; let tot = 0;
+        for (const y of nb(i)) {
+          const o = cell(y); if (!o || o.rar === 'mitica') continue;
+          const f2 = farm.map(rw => rw.slice()); f2[Math.floor(y / C)][y % C] = null;
+          const q = PNP.analyzeFarm({ ...p, farm: f2, _noChim: true });
+          for (const k of PNP.RES) { const d = g0[k] - q.gain[k]; if (d > 0) { gain[k] += d; tot += d; } }
+        }
+        if (tot) { lines.push(`Quiméria: copiou ${tot} de produção das vizinhas`); notes[i].push(`Copia a produção das vizinhas (+${tot})`); syn[i] = true; }
+      }
+    }
     // Míticas passivas automatizadas: Véspera (sozinha produz 1 de cada recurso) e Sostária (sozinha protege de calor e frio)
     let vesp = 0, fatuo = false;
     for (let i = 0; i < N; i++) {
@@ -3507,7 +3553,7 @@ window.PNP_AJUSTES_PADRAO = {};
       }
       cells[r][c] = { state, text, notes: notes[i], used: usedTot, cap: capTot };
     }
-    return { gain, lines, heat, cool, cells, vesp, fatuo, ambBlocks, links };
+    return { usedCells: used, gain, lines, heat, cool, cells, vesp, fatuo, ambBlocks, links };
   };
 })(window.PNP);
 
@@ -3618,7 +3664,7 @@ window.PNP_AJUSTES_PADRAO = {};
 (function (PNP) {
   'use strict';
   const G = () => PNP.G;
-  const periodNow = () => G().period;
+  const periodNow = () => { const g = G(); return g.eclip && g.eclip.round === g.round ? g.eclip.per : g.period; };
 
   PNP.cellRC = i => ({ r: Math.floor(i / G().cfg.fieldCols), c: i % G().cfg.fieldCols });
   PNP.cellIdx = (r, c) => r * G().cfg.fieldCols + c;
@@ -3707,14 +3753,23 @@ window.PNP_AJUSTES_PADRAO = {};
 
   /* Transporte: leva as capturadas para a base. */
   PNP.transportCostFor = (p, n) => p.up.transporte ? 0 : n * G().cfg.transportCost;
-  PNP.sendToBase = function (payWith) {
+  PNP.sendToBase = function (payWith, expIdx) {
     const g = G(), p = PNP.curPlayer(), n = p.cargo.length; if (!n) { PNP.toast('Não há borboletas para transportar.'); return false; }
-    let rest = PNP.transportCostFor(p, n); const take = { E: 0, M: 0 };
-    for (const k of (payWith === 'M' ? ['M', 'E'] : ['E', 'M'])) { const t = Math.min(rest, p.res[k]); take[k] = t; rest -= t; }
+    const ex = p.up.transporte ? [] : [...new Set((expIdx || []).filter(i => i >= 0 && i < n))];
+    const expCards = ex.map(i => p.cargo[i]), norm = p.cargo.filter((c, i) => !ex.includes(i));
+    const ec = g.cfg.expressCost || { M: 1 };
+    const res = { ...p.res };
+    for (const k of PNP.RES) if (ec[k] && ex.length) { const t = ec[k] * ex.length; if (res[k] < t) { PNP.toast(`Faltam ${t - res[k]} de ${PNP.RES_SHORT[k]} para o envio expresso.`); return false; } res[k] -= t; }
+    let rest = PNP.transportCostFor(p, norm.length); const take = { E: 0, M: 0 };
+    for (const k of (payWith === 'M' ? ['M', 'E'] : ['E', 'M'])) { const t = Math.min(rest, res[k]); take[k] = t; rest -= t; }
     if (rest > 0) { PNP.toast(`Faltam ${rest} de Energia ou Minério para transportar.`); return false; }
+    for (const k of PNP.RES) if (ec[k] && ex.length) p.res[k] -= ec[k] * ex.length;
     p.res.E -= take.E; p.res.M -= take.M;
-    if (p.up.transporte) { PNP.receive(p, p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) com o Transporte aprimorado: já estão na base.`); }
-    else { p.arriving.push(...p.cargo); PNP.log(`${p.name} enviou ${n} borboleta(s) à base. Chegam ${g.period === 'dia' ? 'à noite' : 'no início da próxima rodada'}.`); }
+    if (expCards.length) { PNP.receive(p, expCards); PNP.log(`${p.name} pagou o envio expresso de ${expCards.length} borboleta(s): já estão na base e podem ser instaladas agora.`); }
+    if (norm.length) {
+      if (p.up.transporte) { PNP.receive(p, norm); PNP.log(`${p.name} enviou ${norm.length} borboleta(s) com o Transporte aprimorado: já estão na base.`); }
+      else { p.arriving.push(...norm); PNP.log(`${p.name} enviou ${norm.length} borboleta(s) à base. Chegam ${g.period === 'dia' ? 'à noite' : 'no início da próxima rodada'}.`); }
+    }
     p.cargo = []; PNP.save(); return true;
   };
 
@@ -3835,23 +3890,137 @@ window.PNP_AJUSTES_PADRAO = {};
     const n = PNP.availableSazonais()[0]; if (n) G().myth.taken.push(n); return n || 'Mítica';
   };
 
-  /* Habilidades. Automatizadas: Véspera, Sostária, Áurea, Dissolução (passivas) e Instância (teletransporte).
-   * As demais: botão "registrar uso" que respeita o limite (por estação ou por partida); o efeito é aplicado à mão. */
+  /* Habilidades das míticas. Todas funcionam dentro do jogo; as que exigem escolha abrem o painel "Habilidade" (PNP.UI.ab).
+   * Passivas automáticas: Véspera, Sostária, Áurea, Dissolução, Quiméria. Ativas: Instância, Cronélia, Orácula, Ruína, Prisma,
+   * Eclíptica, Errantia, Concórdia, Penumbra, Inversia. */
+  const adv = p => G().players.filter(x => x !== p);
+  const isMyth = c => c && c.rar === 'mitica';
+  PNP.penBlocked = (p, name) => { const g = G(); return !!(g.pen && g.pen[p.id + ':' + name] === PNP.seasonOf(g.round)); };
   PNP.abilityState = function (p, name) {
     const m = PNP.MYTHS.find(x => x.name === name); if (!m || !m.once) return { can: false, why: 'Habilidade passiva.' };
-    const key = m.once === 'estacao' ? PNP.seasonOf(G().round) : 'g';
+    const key = m.once === 'estacao' ? PNP.seasonOf(G().round) : m.once === 'rodada' ? G().round : 'g';
     const last = p.used[name];
     if (m.once === 'estacao' && last === key) return { can: false, why: 'Já usada nesta estação.' };
+    if (m.once === 'rodada' && last === key) return { can: false, why: 'Já usada nesta rodada.' };
     if (m.once === 'partida' && last) return { can: false, why: 'Já usada nesta partida.' };
     if (!PNP.hasInstalled(p, name)) return { can: false, why: 'A mítica precisa estar instalada na fazenda.' };
+    if (PNP.penBlocked(p, name)) return { can: false, why: 'Bloqueada pela Penumbra de um adversário nesta estação.' };
     return { can: true, key };
   };
+  const done = (p, name, key, msg) => { p.used[name] = key; PNP.log(`${p.name} usou ${name}: ${msg}`); PNP.UI.ab = null; PNP.UI.mode = null; PNP.save(); if (PNP.closeDrawer) PNP.closeDrawer(); PNP.toast(msg); };
+  const sameFarmOK = (farm, cells) => cells.every(([r, c]) => farm[r][c] ? !PNP.brasaConflict(farm, r, c, farm[r][c]) : true);
   PNP.useAbility = function (name) {
     const p = PNP.curPlayer(), st = PNP.abilityState(p, name);
     if (!st.can) { PNP.toast(st.why); return false; }
-    p.used[name] = st.key;
-    if (name === 'Instância') { PNP.UI.mode = 'tele'; PNP.toast('Toque num espaço do campo para ir até lá sem custo.'); return true; }
-    PNP.log(`${p.name} usou ${name}: ${PNP.MYTHS.find(m => m.name === name).text} (aplique o efeito à mão)`); PNP.save(); return true;
+    const g = G();
+    if (name === 'Instância') { p.used[name] = st.key; PNP.UI.mode = 'tele'; PNP.toast('Toque num espaço do campo para ir até lá sem custo.'); return true; }
+    const need = {
+      Ruína: () => adv(p).some(x => PNP.ruinTargets(p, x).length), Penumbra: () => adv(p).some(x => !(p.penUsed || {})[x.id] && PNP.penTargets(x).length),
+      Inversia: () => adv(p).some(x => !(p.invUsed || {})[x.id] && PNP.emptyCells(x).length && x.farm.some(r => r.some(c => c))), Concórdia: () => adv(p).some(x => x.farm.some(r => r.some(c => c))) && p.farm.some(r => r.some(c => c)),
+      Orácula: () => PNP.oraculaCards().length && PNP.emptyCells(p).length, Cronélia: () => p.farm.some(r => r.some(c => c && !isMyth(c))), Errantia: () => p.farm.some(r => r.some(c => c)),
+      Prisma: () => true, Eclíptica: () => true
+    };
+    if (need[name] && !need[name]()) { PNP.toast('Agora não há alvo possível para essa habilidade.'); return false; }
+    PNP.UI.ab = { name, key: st.key, step: 0, sel: [], pairs: [], from: null, to: null, n: 1, pid: null, used: false }; PNP.UI.mode = 'ab';
+    if (PNP.openDrawer) PNP.openDrawer('abil'); return true;
+  };
+  PNP.emptyCells = p => { const o = []; p.farm.forEach((row, r) => row.forEach((c, k) => { if (!c) o.push([r, k]); })); return o; };
+  PNP.ruinTargets = (p, x) => (p.ruinUsed || {})[x.id] ? [] : x.farm.flatMap((row, r) => row.map((c, k) => c && !isMyth(c) ? [r, k] : null).filter(Boolean));
+  PNP.penTargets = x => x.farm.flat().filter(c => isMyth(c) && (PNP.MYTHS.find(m => m.name === c.name) || {}).once).map(c => c.name);
+  PNP.oraculaCards = () => { const g = G(), C = g.cfg.fieldCols, N = g.field.length, o = []; for (let i = N - C; i < N; i++) if (g.field[i] && g.field[i].rar !== 'crisalida') o.push(i); return o; };
+  PNP.abilityCancel = () => { PNP.UI.ab = null; if (PNP.UI.mode === 'ab') PNP.UI.mode = null; };
+  /* Cliques do painel de habilidade. k: tipo do clique; d: dados (pid, r, c, v). */
+  PNP.abilityAct = function (k, d) {
+    const g = G(), p = PNP.curPlayer(), ab = PNP.UI.ab; if (!ab) return;
+    const name = ab.name, other = d.pid != null ? g.players[+d.pid] : null, r = +d.r, c = +d.c;
+    if (k === 'cancel') { PNP.abilityCancel(); if (PNP.closeDrawer) PNP.closeDrawer(); return; }
+    if (k === 'player') { ab.pid = +d.pid; ab.step = 1; ab.sel = []; ab.pairs = []; ab.from = null; return; }
+    if (k === 'back') { ab.step = Math.max(0, ab.step - 1); ab.from = null; ab.sel = []; return; }
+    if (name === 'Cronélia') {
+      if (k === 'cell') { const i = p.farm[r][c]; if (!i || isMyth(i)) return; const key = r + ',' + c, x = ab.sel.indexOf(key); if (x >= 0) ab.sel.splice(x, 1); else if (ab.sel.length < (g.cfg.cronSet || 4)) ab.sel.push(key); else PNP.toast(`No máximo ${g.cfg.cronSet || 4} borboletas.`); return; }
+      if (k === 'go') {
+        if (!ab.sel.length) { PNP.toast('Escolha ao menos uma borboleta.'); return; }
+        const a = PNP.analyzeFarm(p), f2 = p.farm.map(rw => rw.slice()); for (const key of ab.sel) { const [rr, cc] = key.split(',').map(Number); f2[rr][cc] = null; }
+        const q = PNP.analyzeFarm({ ...p, farm: f2 }), gain = {}; for (const x of PNP.RES) gain[x] = Math.max(0, a.gain[x] - q.gain[x]);   // o que essas borboletas contribuem
+        const s = PNP.seasonOf(g.round); if (s === 3 && a.heat < g.cfg.heatNeed) for (const x of PNP.RES) gain[x] = Math.floor(gain[x] / 2);
+        const got = []; for (const x of PNP.RES) { const b = p.res[x]; p.res[x] = Math.min(PNP.limit(p, x), b + gain[x]); if (p.res[x] > b) got.push(`${p.res[x] - b} ${PNP.RES_SHORT[x]}`); }
+        done(p, name, ab.key, `${ab.sel.length} borboleta(s) produziram de novo: ${got.join(', ') || 'nada (limites cheios ou sem sinergia)'}.`);
+      }
+      return;
+    }
+    if (name === 'Orácula') {
+      if (k === 'fieldcard') { ab.from = +d.i; ab.step = 1; return; }
+      if (k === 'cell' && ab.step === 1 && !p.farm[r][c]) {
+        const card = g.field[ab.from]; p.farm[r][c] = card; if (PNP.brasaConflict(p.farm, r, c, card)) { p.farm[r][c] = null; PNP.toast('Posição bloqueada: Brasa não pode ficar ao lado de Maré ou Seiva.'); return; }
+        g.field[ab.from] = null; let extra = '';
+        if (!p.species[card.name]) { p.species[card.name] = 1; p.q += 1; extra = ' Espécie nova: +1 Quintessência.'; } else p.species[card.name]++;
+        done(p, name, ab.key, `${card.name} foi capturada de graça da última linha e instalada direto na fazenda.${extra}`);
+      }
+      return;
+    }
+    if (name === 'Ruína') {
+      if (k === 'cell' && other) { const t = other.farm[r][c]; if (!t || isMyth(t)) { PNP.toast('Escolha uma borboleta que não seja mítica.'); return; }
+        other.farm[r][c] = null; g.discard.push(t); p.ruinUsed = p.ruinUsed || {}; p.ruinUsed[other.id] = true; done(p, name, ab.key, `${t.name} foi retirada da fazenda de ${other.name} (descarte).`); }
+      return;
+    }
+    if (name === 'Prisma') {
+      if (k === 'from') { ab.from = d.v; if (ab.to === d.v) ab.to = null; ab.n = 1; return; }
+      if (k === 'to') { if (d.v !== ab.from) ab.to = d.v; return; }
+      if (k === 'n') { const room = ab.from && ab.to ? Math.min(p.res[ab.from], PNP.limit(p, ab.to) - p.res[ab.to]) : 0; ab.n = Math.max(1, Math.min(Math.max(room, 1), ab.n + (+d.v))); return; }
+      if (k === 'go') {
+        if (!ab.from || !ab.to) { PNP.toast('Escolha o recurso que sai e o que entra.'); return; }
+        const room = Math.min(p.res[ab.from], PNP.limit(p, ab.to) - p.res[ab.to]); if (room < 1) { PNP.toast('Sem estoque do recurso que sai, ou o que entra está cheio.'); return; }
+        const n = Math.min(ab.n, room); p.res[ab.from] -= n; p.res[ab.to] += n; done(p, name, ab.key, `trocou ${n} ${PNP.RES_SHORT[ab.from]} por ${n} ${PNP.RES_SHORT[ab.to]}.`);
+      }
+      return;
+    }
+    if (name === 'Eclíptica') {
+      if (k === 'per') { if (d.v === g.period) { PNP.toast('Eclíptica altera a condição: escolha a outra (agora é ' + g.period + ').'); return; } g.eclip = { per: d.v, round: g.round }; done(p, name, ab.key, `o campo agora é de ${d.v === 'dia' ? 'dia' : 'noite'} até o fim da rodada: só borboletas dessa condição (e mistas) podem ser capturadas.`); }
+      return;
+    }
+    if (name === 'Errantia') {
+      if (k === 'cell') {
+        const f = p.farm; if (!ab.from) { if (f[r][c]) ab.from = [r, c]; return; }
+        const [r0, c0] = ab.from; ab.from = null; if (r0 === r && c0 === c) return;
+        const A = f[r0][c0], B = f[r][c]; f[r0][c0] = B; f[r][c] = A;
+        if (!sameFarmOK(f, [[r0, c0], [r, c]])) { f[r0][c0] = A; f[r][c] = B; PNP.toast('Posição bloqueada: Brasa não pode ficar ao lado de Maré ou Seiva.'); return; }
+        if (!ab.used) { ab.used = true; p.used[name] = ab.key; PNP.log(`${p.name} usou Errantia: reorganizou a fazenda.`); } PNP.save(); return;
+      }
+      if (k === 'go') { PNP.abilityCancel(); if (PNP.closeDrawer) PNP.closeDrawer(); PNP.toast('Fazenda reorganizada.'); }
+      return;
+    }
+    if (name === 'Concórdia') {
+      if (k === 'cell') {
+        if (ab.step !== 1) return; const mine = +d.pid === p.id, card = g.players[+d.pid].farm[r][c]; if (!card) return;
+        if (mine) { if (ab.pairs.length >= 2 && !ab.from) return; ab.from = [r, c]; }
+        else if (ab.from) { if (ab.pairs.some(x => x[0][0] === ab.from[0] && x[0][1] === ab.from[1] || x[1][0] === r && x[1][1] === c)) { PNP.toast('Essa borboleta já está numa troca.'); ab.from = null; return; } ab.pairs.push([ab.from, [r, c]]); ab.from = null; }
+        else PNP.toast('Escolha primeiro a sua borboleta.'); return;
+      }
+      if (k === 'undo') { ab.pairs.pop(); ab.from = null; return; }
+      if (k === 'go') {
+        const o = g.players[ab.pid]; if (!ab.pairs.length) { PNP.toast('Escolha ao menos uma troca.'); return; }
+        const snap = [JSON.stringify(p.farm), JSON.stringify(o.farm)]; const mineC = [], theirC = [];
+        for (const [m, t] of ab.pairs) { const a = p.farm[m[0]][m[1]], b = o.farm[t[0]][t[1]]; p.farm[m[0]][m[1]] = b; o.farm[t[0]][t[1]] = a; mineC.push(m); theirC.push(t); }
+        if (!sameFarmOK(p.farm, mineC) || !sameFarmOK(o.farm, theirC)) { p.farm = JSON.parse(snap[0]); o.farm = JSON.parse(snap[1]); PNP.toast('Troca bloqueada: Brasa ficaria ao lado de Maré ou Seiva.'); return; }
+        done(p, name, ab.key, `${ab.pairs.length} borboleta(s) trocadas de lugar com ${o.name}.`);
+      }
+      return;
+    }
+    if (name === 'Penumbra') {
+      if (k === 'myth' && other) { g.pen = g.pen || {}; g.pen[other.id + ':' + d.v] = PNP.seasonOf(g.round); p.penUsed = p.penUsed || {}; p.penUsed[other.id] = true; done(p, name, ab.key, `${other.name} não pode usar ${d.v} nesta estação.`); }
+      return;
+    }
+    if (name === 'Inversia') {
+      if (k === 'cell' && other) {
+        const f = other.farm;
+        if (!ab.from) { if (f[r][c]) ab.from = [r, c]; return; }
+        if (f[r][c]) { ab.from = [r, c]; return; }
+        const [r0, c0] = ab.from, card = f[r0][c0]; f[r0][c0] = null; f[r][c] = card;
+        if (PNP.brasaConflict(f, r, c, card)) { f[r][c] = null; f[r0][c0] = card; PNP.toast('Posição bloqueada: Brasa não pode ficar ao lado de Maré ou Seiva.'); return; }
+        p.invUsed = p.invUsed || {}; p.invUsed[other.id] = true;
+        done(p, name, ab.key, `${card.name} de ${other.name} foi deslocada para outro espaço da fazenda dele.`);
+      }
+    }
   };
   PNP.teleport = function (i) {
     const p = PNP.curPlayer(); p.pos = PNP.cellRC(i); PNP.log(`${p.name} usou Instância e foi direto ao espaço ${i + 1}.`); PNP.save(); return true;
@@ -4962,7 +5131,6 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
         panel += `<p>Alcance de captura: <b>${PNP.reachOf(vp, o.bin)}</b>. Posições de onde dá para capturar estão em destaque azul.</p>`;
         panel += plan.ok ? `<p class="ok">✔ Dá para capturar. Sem andar${plan.miss ? ` · ${plan.miss} ✨ cobrindo falta de recursos` : ''}. Custo: ${costChips(plan.need)}</p>` : `<p class="err">✖ ${plan.why}</p>`;
         panel += `<div class="opts">
-          <label><input type="checkbox" data-a="item" data-k="express" ${UI.items.express ? 'checked' : ''}> Envio expresso: pagar ${Object.entries(g.cfg.expressCost || { M: 1 }).map(([k, v]) => v + ' ' + PNP.RES_SHORT[k]).join(' + ')} e a borboleta vai direto à base (sem ocupar o transporte)</label>
           <label><input type="checkbox" data-a="useq" ${UI.useQ ? 'checked' : ''}> Cobrir faltas com Quintessência</label>
           ${['binoculos', 'ventilador', 'adaptador'].filter(id => PNP.hasItem(vp, id)).map(id => `<label><input type="checkbox" data-a="item" data-k="${id}" ${UI.items[id] ? 'checked' : ''}> Usar ${PNP.catalogItem(id).name}</label>`).join('')}</div>`;
       }
@@ -4981,11 +5149,14 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
   }
   function optsNow(p) { return { useQ: UI.useQ, bin: !!UI.items.binoculos && PNP.hasItem(p, 'binoculos'), vent: !!UI.items.ventilador && PNP.hasItem(p, 'ventilador'), adapt: !!UI.items.adaptador && PNP.hasItem(p, 'adaptador'), express: !!UI.items.express }; }
   function cargoBlock(g, p, mine) {
-    const n = p.cargo.length, cost = PNP.transportCostFor(p, n);
+    const n = p.cargo.length, ec = g.cfg.expressCost || { M: 1 }, ecTxt = Object.entries(ec).map(([k, v]) => v + ' ' + PNP.RES_SHORT[k]).join(' + ');
+    const sel = (UI.expSel || []).filter(i => i < n), imm = !!p.up.transporte, nx = imm ? 0 : sel.length, nn = n - nx, cost = PNP.transportCostFor(p, nn);
+    const cards = p.cargo.map((c, i) => `<div class="expc${sel.includes(i) && !imm ? ' on' : ''}" ${mine && !imm ? `data-a="expsel" data-i="${i}"` : ''}>${cardHTML(c, { noCost: true })}${mine && !imm ? `<small class="hint">${sel.includes(i) ? '✔ Expresso' : 'Normal'}</small>` : ''}</div>`).join('');
     return `<div class="panel"><h3>Transporte (${n}/${g.cfg.cargo})</h3>
-      <div class="hand">${p.cargo.map(c => cardHTML(c, { noCost: true })).join('') || '<em>Nenhuma borboleta carregada.</em>'}</div>
-      ${mine && n ? `<p>Enviar à base não gasta recursos${cost ? ` (custa ${cost})` : ''}. ${p.up.transporte ? 'Com o Transporte aprimorado elas chegam na hora.' : 'Enviadas de dia chegam à noite; enviadas à noite chegam no início da próxima rodada.'}</p>
-      <div class="btns"><button class="pri" data-a="send" data-p="E">Enviar à base</button></div>` : ''}
+      <div class="hand">${cards || '<em>Nenhuma borboleta carregada.</em>'}</div>
+      ${mine && n ? (imm ? `<p>Com o Transporte aprimorado elas chegam na hora${cost ? ` (custa ${cost})` : ''}.</p>` : `<p>Toque nas borboletas que quer enviar em <b>expresso</b> (${ecTxt} cada): chegam na base agora e já podem ser instaladas. As outras vão normalmente${cost ? ` (custa ${cost} Energia ou Minério)` : ''} e chegam ${g.period === 'dia' ? 'à noite' : 'no início da próxima rodada'}.</p>
+      <p><b>Expresso: ${nx}</b> · <b>Normal: ${nn}</b></p>`)
+      + `<div class="btns"><button class="pri" data-a="send" data-p="E">${nx ? 'Enviar (' + nx + ' expresso)' : 'Enviar à base'}</button></div>` : ''}
       ${p.arriving.length ? `<p>A caminho da base: <b>${p.arriving.map(c => c.name).join(', ')}</b> (chegam no próximo período do dia).</p>` : ''}</div>`;
   }
 
@@ -5001,8 +5172,8 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
   /* ---------- Crisálidas e míticas ---------- */
   function abilityBtn(vp, card) {
     const m = PNP.MYTHS.find(x => x.name === card.name), st = PNP.abilityState(vp, card.name);
-    if (!m.once) return `<p class="hint">${m.auto ? 'Passiva, aplicada pelo jogo.' : 'Passiva: aplique à mão.'}</p>`;
-    return `<div class="btns"><button data-a="ability" data-n="${card.name}" class="${st.can ? 'pri' : 'dis'}">${m.auto ? 'Usar ' : 'Registrar uso de '}${card.name}${m.once === 'estacao' ? ' (1×/estação)' : ' (1×/partida)'}</button>${st.can ? '' : `<small class="err">${st.why}</small>`}</div>${m.auto ? '' : '<p class="hint">Efeito ainda não automatizado: o jogo só registra o uso; aplique o efeito à mão.</p>'}`;
+    if (!m.once) return `<p class="hint">${m.auto ? 'Passiva, aplicada pelo jogo.' : 'Passiva.'}</p>`;
+    return `<div class="btns"><button data-a="ability" data-n="${card.name}" class="${st.can ? 'pri' : 'dis'}">Usar ${card.name}${m.once === 'estacao' ? ' (1×/estação)' : m.once === 'rodada' ? ' (1×/rodada)' : ' (1×/partida)'}</button>${st.can ? '' : `<small class="err">${st.why}</small>`}</div>`;
   }
   /* Crisálidas agora ocupam um espaço da fazenda (sem produção). Esta lista só mostra onde estão e o descarte exclusivo. */
   function chrysCells(vp) { const o = []; vp.farm.forEach((row, r) => row.forEach((c, k) => { if (c && c.rar === 'crisalida') o.push({ r, c: k, card: c }); })); return o; }
@@ -5296,7 +5467,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
       case 'ambtoggle': PNP.ambient.toggle(); break;
       case 'ambsel': { const pv = Object.assign({}, PNP.ambient.state().preview || {}); const v = el.value; if (v === '') delete pv[d.k]; else pv[d.k] = d.k === 'season' ? +v : v; PNP.ambient.preview(Object.keys(pv).length ? pv : null); break; }
       case 'view': UI.view = +d.i; UI.sel = null; UI.hand = null; UI.farmSel = null; break;
-      case 'tab': UI.tab = d.t; break;
+      case 'tab': UI.tab = d.t; if (d.t !== 'campo') { UI.sel = null; UI.farmSel = null; } break;
       case 'skin': try { localStorage.setItem('panapana-skin', d.v); } catch (e) { } location.reload(); return;
       case 'fx': try { localStorage.setItem('panapana-fx', d.v); } catch (e) { } if (PNP.skin) PNP.skin.fx = d.v; break;
       case 'cell': {
@@ -5310,7 +5481,16 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
       case 'leave': if (needMine()) PNP.leaveField(); break;
       case 'useq': UI.useQ = el.checked; break;
       case 'item': UI.items[d.k] = el.checked; break;
-      case 'send': if (needMine()) PNP.sendToBase(d.p); break;
+      case 'exptog': UI.items.express = !UI.items.express; break;
+      case 'send': if (needMine()) { const ex = (UI.expSel || []).slice(); if (PNP.sendToBase(d.p, ex)) { UI.expSel = []; if (ex.length && PNP.curPlayer().base.length) { UI.tab = 'fazenda'; UI.hand = PNP.curPlayer().base.length - 1; PNP.toast('Expresso na base. Toque num espaço livre da fazenda para instalar.'); } } } break;
+      case 'bagarm': UI.items[d.k] = !UI.items[d.k]; break;
+      case 'baguse': {
+        if (!needMine()) break; PNP.closeDrawer && PNP.closeDrawer();
+        if (d.k === 'lure') { UI.tab = 'campo'; UI.mode = UI.mode === 'lure' ? null : 'lure'; PNP.toast('Lure: toque numa carta da fileira que quer trocar.'); }
+        else if (d.k === 'matriz') { UI.tab = 'fazenda'; UI.mode = 'matrix'; UI.farmSel = null; PNP.toast('Matriz: toque na borboleta da fazenda e depois no espaço de destino.'); }
+        else { UI.tab = 'fazenda'; PNP.toast('Incubadora: toque na Crisálida sazonal e use Incubar.'); }
+        break; }
+      case 'expsel': { const i = +d.i, s = UI.expSel || (UI.expSel = []); const k = s.indexOf(i); if (k >= 0) s.splice(k, 1); else s.push(i); break; }
       case 'hand': UI.hand = UI.hand === +d.i ? null : +d.i; break;
       case 'fcell': {
         const r = +d.r, c = +d.c;
@@ -5323,6 +5503,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
       case 'fclose': UI.farmSel = null; break;
       case 'incubate': if (needMine()) PNP.useIncubator(+d.r, +d.c); break;
       case 'ability': if (needMine()) PNP.useAbility(d.n); break;
+      case 'abx': if (needMine()) PNP.abilityAct(d.k, d); break;
       case 'matrix': if (needMine()) UI.mode = UI.mode === 'matrix' ? null : 'matrix'; break;
       case 'lure': if (needMine()) UI.mode = UI.mode === 'lure' ? null : 'lure'; break;
       case 'buy': if (needMine()) PNP.buy(d.id); break;
@@ -5359,7 +5540,7 @@ ${wing('translate(0 0)')}${wing('translate(240 0) scale(-1 1)')}${body}${orb}</s
 (function (PNP) {
   'use strict';
   let skinPref = 'atlas'; try { skinPref = localStorage.getItem('panapana-skin') || 'atlas'; } catch (e) { }
-  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d36 (caderno e carta da fazenda)' };
+  const SK = PNP.skin = { on: skinPref !== 'classic', fx: 'full', ver: 'Atlas d39 (habilidades das míticas)' };
   const SYSREDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try { SK.fx = localStorage.getItem('panapana-fx') || (SYSREDUCED ? 'off' : 'full'); } catch (e) { }
   if (!SK.on) { document.body.insertAdjacentHTML('beforeend', '<div id="skinbar"><button data-a="skin" data-v="atlas">Estilo Atlas</button></div>'); return; }
@@ -5884,6 +6065,7 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     truck: '<svg width="44" height="40" viewBox="0 0 44 40"><path d="M3 25H33L37 19H42" stroke="#4a2808" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 14Q20 0 35 14Z" fill="#f6ecd0" stroke="#5a3a0c" stroke-width="1.6"/><path d="M12 10.5V14M20.5 7.5V14M29 10.5V14" stroke="#c9a23a" stroke-width="1.3"/><rect x="5" y="14" width="30" height="12" rx="2" fill="#b8793a" stroke="#4a2808" stroke-width="1.6"/><rect x="5" y="14" width="30" height="3" fill="#f0cf7a" stroke="#4a2808" stroke-width="1"/><path d="M6 20.5H34M6 24H34" stroke="#7a4a1c" stroke-width="1"/><circle cx="20" cy="21" r="2" fill="#f0cf7a" stroke="#5a3a0c" stroke-width=".8"/><g stroke="#3a2008" stroke-width="1.4"><circle cx="12" cy="30" r="7" fill="#8a5a28"/><circle cx="31" cy="30" r="7" fill="#8a5a28"/></g><g stroke="#3a2008" stroke-width=".9">' + [12, 31].map(x => [0, 45, 90, 135].map(a => `<path d="M${x - 6} 30H${x + 6}" transform="rotate(${a} ${x} 30)"/>`).join('') + `<circle cx="${x}" cy="30" r="2" fill="#f0cf7a"/>`).join('') + '</g></svg>',
     deck: '<svg width="40" height="42" viewBox="0 0 40 42"><g transform="rotate(-16 20 24)"><rect x="9" y="7" width="19" height="27" rx="3" fill="#34478a" stroke="#f0cf7a" stroke-width="1.4"/></g><g transform="rotate(14 20 24)"><rect x="12" y="7" width="19" height="27" rx="3" fill="#26366f" stroke="#f0cf7a" stroke-width="1.4"/></g><rect x="10.5" y="5" width="20" height="29" rx="3" fill="#f4f1e6" stroke="#5a3a0c" stroke-width="1.5"/><rect x="13" y="7.5" width="15" height="24" rx="2" fill="none" stroke="#c9a23a" stroke-width="1"/><g transform="translate(20.5 19.5)">' + BF('#8a5fb8', '#3a2060', .78) + '</g><path d="M20.5 9l1 1.6-1 1.6-1-1.6zM20.5 27l1 1.6-1 1.6-1-1.6z" fill="#c9a23a"/></svg>',
     bin: '<svg width="38" height="42" viewBox="0 0 38 42"><g transform="rotate(-10 15 12)"><rect x="9" y="3" width="13" height="17" rx="2" fill="#f4f1e6" stroke="#5a3a0c" stroke-width="1.2"/></g><g transform="rotate(12 24 12)"><rect x="17" y="2" width="13" height="17" rx="2" fill="#34478a" stroke="#f0cf7a" stroke-width="1.2"/></g><path d="M6 15H32L29 38Q19 41 9 38Z" fill="#b8793a" stroke="#4a2808" stroke-width="1.6"/><g stroke="#7a4a1c" stroke-width="1.1" fill="none"><path d="M13 16L14 38M19 16V40M25 16L24 38"/><path d="M7.5 22Q19 25 30.5 22M8.5 29Q19 32 29.5 29"/></g><rect x="4" y="12" width="30" height="5" rx="2.5" fill="#f0cf7a" stroke="#4a2808" stroke-width="1.4"/></svg>',
+    bag: '<svg width="40" height="44" viewBox="0 0 40 44"><path d="M13 9Q13 2 20 2Q27 2 27 9" fill="none" stroke="#f0cf7a" stroke-width="2.4"/><path d="M8 14Q8 8 20 8Q32 8 32 14V38Q32 41 29 41H11Q8 41 8 38Z" fill="#34478a" stroke="#f0cf7a" stroke-width="1.6"/><path d="M12 26H28V36H12Z" fill="#2a3a78" stroke="#f0cf7a" stroke-width="1.3"/><path d="M16 26V30H24V26" fill="none" stroke="#f0cf7a" stroke-width="1.3"/><path d="M8 17H32" stroke="#f0cf7a" stroke-width="1.2"/></svg>',
     diary: '<svg width="36" height="44" viewBox="0 0 36 44"><path d="M23 36V43L26 40.5L29 43V36Z" fill="#b8352a" stroke="#5a1410" stroke-width="1"/><rect x="4" y="2" width="28" height="36" rx="3" fill="#2f4290" stroke="#f0cf7a" stroke-width="1.6"/><rect x="4" y="2" width="6" height="36" rx="3" fill="#1c2a66" stroke="#f0cf7a" stroke-width="1.2"/><rect x="12" y="5" width="17" height="30" rx="1.5" fill="none" stroke="#f0cf7a" stroke-width="1"/><g stroke="#f0cf7a" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M5 8V5.5Q5 3 7.5 3M31 8V5.5Q31 3 28.5 3M5 32V34.5Q5 37 7.5 37M31 32V34.5Q31 37 28.5 37"/></g><g transform="translate(20.5 20)">' + BF('#f0cf7a', '#6a4a10', 1) + '</g><rect x="30" y="17" width="4.5" height="7" rx="1.5" fill="#f0cf7a" stroke="#6a4a10" stroke-width="1"/><path d="M14 8H27M14 32H27" stroke="#f0cf7a" stroke-width=".9"/></svg>',
     log: '<svg width="30" height="34" viewBox="0 0 30 34"><path d="M5 3h18a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#f3e6c0" stroke="#5a3a0c" stroke-width="1.4"/><path d="M10 11h12M10 16h12M10 21h8" stroke="#8a6a30" stroke-width="1.5" stroke-linecap="round"/></svg>'
   };
@@ -6141,17 +6323,21 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     const m = g.modCurrent;
     if (last.round !== g.round) { last.bnT = Date.now(); }
     const fresh = !!m && Date.now() - last.bnT < 5000;
-    const tabs = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['estacao', 'Loja']].map(t => `<button data-a="tab" data-t="${t[0]}" class="${UIs.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('');
+    const nCargo = vp.cargo.length, hasT = nCargo > 0 || vp.arriving.length > 0;
+    const SN = PNP.UI.seen || (PNP.UI.seen = {}), nm = c => c.id || c.name, sigT = vp.id + ':' + vp.cargo.map(nm).join(',') + '|' + vp.arriving.map(nm).join(','), sigB = vp.id + ':' + vp.base.map(nm).join(',');
+    if (drawer === 'trans') SN.t = SN.t || {}, SN.t[vp.id] = sigT;
+    if (UIs.tab === 'fazenda') SN.b = SN.b || {}, SN.b[vp.id] = sigB;
+    const alT = hasT && !(SN.t && SN.t[vp.id] === sigT), alB = vp.base.length > 0 && !(SN.b && SN.b[vp.id] === sigB);
+    const tabs = [['campo', 'Campo'], ['fazenda', 'Fazenda'], ['estacao', 'Loja']].map(t => `<button data-a="tab" data-t="${t[0]}" class="${UIs.tab === t[0] ? 'on' : ''}">${t[1]}${t[0] === 'fazenda' && alB ? '<span class="m_dot tabdot">!</span>' : ''}</button>`).join('');
     const pls = g.players.map(p => `<button class="m_pl${UIs.view === p.id ? ' vw' : ''}${cur && cur.id === p.id ? ' on' : ''}" data-a="view" data-i="${p.id}" style="--c:${p.color}">${p.char && PNP.charPortrait ? `<span class="pav">${PNP.charPortrait(p.char)}</span>` : '<i></i>'}<span class="nm">${p.name}</span><span class="q">${A.resIcon('Q', 15)}${p.q}</span></button>`).join('');
     const res = PNP.RES.map(k => `<div>${A.resIcon(k, 24)}<b>${vp.res[k]}</b><small>/${PNP.limit(vp, k)}</small></div>`).join('');
-    const nCargo = vp.cargo.length, hasT = nCargo > 0 || vp.arriving.length > 0;
     const old = last.st, same = old === st || (old && window.dialAng(old) === window.dialAng(st));
     let dialHTML = window.dialSVG(old && !same && last.round === g.round ? old : st);
     const sceneKey = s;
     const prevScroll = ($('#cv2 .drw') || {}).scrollTop || 0;
     let c = $('#cv2'); if (!c) { c = document.createElement('div'); c.id = 'cv2'; c.className = 'gm'; document.body.appendChild(c); }
-    c.dataset.season = s; c.dataset.per = g.period === 'noite' ? 'n' : 'd'; c.dataset.astro = (PNP.ambientState ? PNP.ambientState(g).astro : 'rubedo'); c.dataset.sel = UIs.sel != null ? '1' : '';
-    const selCard = (UIs.sel != null && g.field[UIs.sel]) ? SK.card(g.field[UIs.sel], {}) : '';
+    c.dataset.season = s; c.dataset.per = g.period === 'noite' ? 'n' : 'd'; c.dataset.astro = (PNP.ambientState ? PNP.ambientState(g).astro : 'rubedo'); c.dataset.sel = (UIs.sel != null || (UIs.tab === 'fazenda' && UIs.hand != null && vp.base[UIs.hand])) ? '1' : '';
+    const selCard = UIs.tab === 'fazenda' ? (UIs.hand != null && vp.base[UIs.hand] ? SK.card(vp.base[UIs.hand], {}) : '') : ((UIs.sel != null && g.field[UIs.sel]) ? SK.card(g.field[UIs.sel], {}) : '');
     const keepBg = c.querySelector('.bg'), bgKey = s + ':' + c.dataset.per + ':' + (UIs.tab === 'fazenda' || UIs.tab === 'estacao' ? UIs.tab : 'c');
     c.innerHTML = `<div class="bg">${keepBg && keepBg.dataset.k === bgKey ? '' : (UIs.tab === 'fazenda' || UIs.tab === 'estacao' ? worldSVG(UIs.tab, s) : PNP.sceneSVG(s))}</div><div class="astrofx"></div><div class="frame"></div>
     <div class="m_top"><div class="m_sea"><div class="ic">${window.bigSeasonIcon(s, s === 4)}</div><div><b>${PNP.seasonName(g.round)}</b><small>Rodada ${g.round}/${PNP.totalRounds()} · Mês ${PNP.monthName(g.round)}</small></div></div>
@@ -6160,10 +6346,10 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
       <div class="astro">${dialHTML}</div></div>
     <div class="m_left">${pls}<div class="m_res">${res}<div class="q">${A.resIcon('Q', 24)}<b>${vp.q}</b></div></div></div>
     ${isD ? `<div class="dbook"><div class="dspine"></div><div class="dpage">${diaryNav(UIs.tab)}<div class="dscroll" id="dscroll">${body}</div><div class="dpg"><button data-pg="-1" aria-label="Página anterior">‹</button><span>páginas</span><button data-pg="1" aria-label="Próxima página">›</button></div></div><button class="dx" data-a="tab" data-t="campo" aria-label="Fechar o diário">×</button></div>` : `${mid}`}
-    <div class="m_right">${btn(ICON.truck, 'Transporte', 'drawer', hasT ? `<span class="m_dot">${nCargo || '?'}</span>` : '', 'data-d="trans"')}${btn(ICON.deck, 'Baralho', 'drawer', `<span class="n">${g.deck.length}</span>`, 'data-d="piles"')}${btn(ICON.bin, 'Descarte', 'drawer', `<span class="n">${g.discard.length}</span>`, 'data-d="piles"')}${btn(ICON.diary, 'Diário', 'tab', '', 'data-t="borb"' + (isD ? ' data-on="1"' : ''))}</div>
+    <div class="m_right">${btn(ICON.truck, 'Transporte', 'drawer', alT ? '<span class="m_dot">!</span>' : '', 'data-d="trans"')}${btn(ICON.bag, 'Mochila', 'drawer', vp.items.length ? `<span class="n">${vp.items.length}</span>` : '', 'data-d="bag"')}${btn(ICON.deck, 'Baralho', 'drawer', `<span class="n">${g.deck.length}</span>`, 'data-d="piles"')}${btn(ICON.bin, 'Descarte', 'drawer', `<span class="n">${g.discard.length}</span>`, 'data-d="piles"')}${btn(ICON.diary, 'Diário', 'tab', '', 'data-t="borb"' + (isD ? ' data-on="1"' : ''))}</div>
     <div class="m_lupa">${isD ? '' : selCard}</div>
     <div class="m_bar"><span class="m_ver">${SK.ver}</span><span class="m_hint">${mine ? 'Toque numa carta para ver tudo e capturar' : `Vendo ${vp.name}`}</span>${g.over ? '' : `<button class="m_end" data-a="end">Terminar a vez de ${cur.name}</button>`}</div>
-    <aside class="drw${drawer || farmOpen ? ' on' : ''}" data-open="${drawer || (farmOpen ? 'farm' : '')}"><button class="x" ${farmOpen && !drawer ? 'data-fx="1"' : 'data-a="drawer" data-d=""'}>×</button><div class="drb">${drawer === 'piles' ? `<div class="panel"><h3>Baralhos</h3><p>Baralho: <b>${g.deck.length}</b></p><p>Descarte: <b>${g.discard.length}</b> <small>cartas do campo que ninguém capturou</small></p><p>Monte do Ah-Rimã: <b>${g.ahrima.length}</b></p><p>Caixa: <b>${g.box.length}</b></p></div>` : rest}</div></aside>`;
+    <aside class="drw${drawer || farmOpen ? ' on' : ''}" data-open="${drawer || (farmOpen ? 'farm' : '')}"><button class="x" ${farmOpen && !drawer ? 'data-fx="1"' : 'data-a="drawer" data-d=""'}>×</button><div class="drb">${drawer === 'abil' ? abilHTML(g, vp) : drawer === 'bag' ? bagHTML(g, vp) : drawer === 'piles' ? `<div class="panel"><h3>Baralhos</h3><p>Baralho: <b>${g.deck.length}</b></p><p>Descarte: <b>${g.discard.length}</b> <small>cartas do campo que ninguém capturou</small></p><p>Monte do Ah-Rimã: <b>${g.ahrima.length}</b></p><p>Caixa: <b>${g.box.length}</b></p></div>` : rest}</div></aside>`;
     { const nb = $('#cv2 .bg'); if (nb) { if (keepBg && keepBg.dataset.k === bgKey) { nb.innerHTML = keepBg.innerHTML; } nb.dataset.k = bgKey; } }
     const dr = $('#cv2 .drw'); if (dr) dr.scrollTop = prevScroll;
     $('#sheetwrap') && 0;
@@ -6184,6 +6370,66 @@ window.dialAng=st=>{const night=st.startsWith('noite'),k=st.split('-')[1];return
     exit(); return orig.apply(this, arguments);
   };
   if (MQ.addEventListener) MQ.addEventListener('change', () => { if (PNP.G && PNP.render) PNP.render(); });
+  function abilHTML(g, vp) {
+    const ab = PNP.UI.ab, me = PNP.curPlayer(); if (!ab) return '<div class="panel"><h3>Habilidade</h3><p class="hint">Nenhuma habilidade em andamento.</p></div>';
+    const m = PNP.MYTHS.find(x => x.name === ab.name), esc = t => String(t);
+    const grid = (pl, o) => { const C = pl.farm[0].length, sel = o.sel || [];
+      return `<div class="mfarm" style="grid-template-columns:repeat(${C},1fr)">${pl.farm.map((row, r) => row.map((c, k) => { const key = r + ',' + k, on = sel.includes(key) || (o.from && o.from[0] === r && o.from[1] === k && o.fromPid === pl.id) || (o.pairs || []).some(x => (x[0][0] === r && x[0][1] === k && pl.id === me.id) || (x[1][0] === r && x[1][1] === k && pl.id !== me.id));
+        const ok = !o.ok || o.ok(c, r, k); return `<button class="mf${c ? '' : ' em'}${on ? ' on' : ''}${c && c.rar === 'mitica' ? ' my' : ''}${ok ? '' : ' no'}" data-a="abx" data-k="${o.k || 'cell'}" data-pid="${pl.id}" data-r="${r}" data-c="${k}" title="${c ? c.name : 'vazio'}">${c ? c.name.slice(0, 7) : '·'}</button>`; }).join('')).join('')}</div>`; };
+    const pbtn = (list, note) => list.map(x => `<button data-a="abx" data-k="player" data-pid="${x.id}">${x.name}${note ? ' ' + note(x) : ''}</button>`).join('');
+    const advs = g.players.filter(x => x !== me), opp = g.players[ab.pid];
+    let body = '';
+    const n = ab.name;
+    if (n === 'Cronélia') body = `<p>Toque nas suas borboletas que vão produzir de novo (até ${g.cfg.cronSet || 4}). Elas repetem a produção que deram na coleta, respeitando limites e a estação.</p>${grid(me, { sel: ab.sel, ok: c => c && c.rar !== 'mitica' })}<p><b>Escolhidas: ${ab.sel.length}</b></p><button class="pri" data-a="abx" data-k="go">Produzir de novo</button>`;
+    else if (n === 'Orácula') {
+      if (ab.step === 0) body = `<p>Escolha uma borboleta da <b>última linha</b> do campo para capturar de graça:</p><div class="mrow">${PNP.oraculaCards().map(i => `<button data-a="abx" data-k="fieldcard" data-i="${i}">${g.field[i].name}</button>`).join('')}</div>`;
+      else body = `<p>Agora toque num espaço <b>livre</b> da sua fazenda para instalar <b>${g.field[ab.from].name}</b>:</p>${grid(me, { ok: c => !c })}`;
+    }
+    else if (n === 'Ruína') {
+      if (ab.step === 0) body = `<p>Escolha o adversário (cada um só uma vez na partida):</p>${pbtn(advs.filter(x => PNP.ruinTargets(me, x).length))}`;
+      else body = `<p>Toque na borboleta de <b>${opp.name}</b> a retirar (míticas estão protegidas):</p>${grid(opp, { ok: c => c && c.rar !== 'mitica' })}`;
+    }
+    else if (n === 'Prisma') {
+      const R = PNP.RES.map(k => `<span>${PNP.art.resIcon(k, 20)} ${vp.res[k]}</span>`).join(' ');
+      const row = (kind, cur) => PNP.RES.map(k => `<button data-a="abx" data-k="${kind}" data-v="${k}" class="${cur === k ? 'pri' : ''}">${PNP.RES_SHORT[k]}</button>`).join('');
+      body = `<p>Seus recursos: ${R}</p><p>Sai:</p><div class="mrow">${row('from', ab.from)}</div><p>Entra:</p><div class="mrow">${row('to', ab.to)}</div><p>Quantidade: <button data-a="abx" data-k="n" data-v="-1">−</button> <b>${ab.n}</b> <button data-a="abx" data-k="n" data-v="1">+</button></p><button class="pri" data-a="abx" data-k="go">Trocar 1 por 1</button>`;
+    }
+    else if (n === 'Eclíptica') body = `<p>Agora é <b>${g.period}</b>. A habilidade altera a condição para a outra, até o fim desta rodada:</p><div class="mrow"><button data-a="abx" data-k="per" data-v="${g.period === 'dia' ? 'noite' : 'dia'}">Mudar para ${g.period === 'dia' ? 'noite' : 'dia'}</button></div><p class="hint">Só borboletas dessa condição (e as mistas) poderão ser capturadas por todos.</p>`;
+    else if (n === 'Errantia') body = `<p>Toque numa borboleta e depois no espaço de destino (vazio ou outra borboleta, que troca de lugar). Repita quantas vezes quiser.</p>${grid(me, { from: ab.from, fromPid: me.id })}<button class="pri" data-a="abx" data-k="go">Concluir</button>`;
+    else if (n === 'Concórdia') {
+      if (ab.step === 0) body = `<p>Escolha com quem trocar:</p>${pbtn(advs)}`;
+      else body = `<p>Toque numa borboleta <b>sua</b> e depois numa de <b>${opp.name}</b>. Até duas trocas (${ab.pairs.length}/2). As duas trocam de lugar nas fazendas.</p><h4>Sua fazenda</h4>${grid(me, { pairs: ab.pairs, from: ab.from, fromPid: me.id })}<h4>${opp.name}</h4>${grid(opp, { pairs: ab.pairs })}<div class="mrow"><button data-a="abx" data-k="undo">Desfazer última</button><button class="pri" data-a="abx" data-k="go">Confirmar troca</button></div>`;
+    }
+    else if (n === 'Penumbra') {
+      if (ab.step === 0) body = `<p>Escolha o adversário (cada um só uma vez):</p>${pbtn(advs.filter(x => !(me.penUsed || {})[x.id] && PNP.penTargets(x).length))}`;
+      else body = `<p>Qual habilidade de <b>${opp.name}</b> bloquear nesta estação?</p><div class="mrow">${PNP.penTargets(opp).map(nm => `<button data-a="abx" data-k="myth" data-pid="${opp.id}" data-v="${nm}">${nm}</button>`).join('')}</div>`;
+    }
+    else if (n === 'Inversia') {
+      if (ab.step === 0) body = `<p>Escolha o adversário:</p>${pbtn(advs.filter(x => !(me.invUsed || {})[x.id] && PNP.emptyCells(x).length && x.farm.some(r => r.some(c => c))))}`;
+      else body = `<p>Toque na borboleta de <b>${opp.name}</b> a deslocar e depois num espaço vazio da fazenda dele.</p>${grid(opp, { from: ab.from, fromPid: opp.id })}`;
+    }
+    return `<div class="panel abil"><h3>${ab.name}</h3><p class="hint">${m.text}</p>${body}<div class="mrow">${ab.step > 0 && ab.name !== 'Errantia' ? '<button data-a="abx" data-k="back">← Voltar</button>' : ''}<button data-a="abx" data-k="cancel">Cancelar</button></div></div>`;
+  }
+  function bagHTML(g, vp) {
+    const UI = PNP.UI, mine = PNP.curPlayer() === vp || PNP.curPlayer().id === vp.id, slots = [];
+    const act = { binoculos: 1, ventilador: 1, adaptador: 1 };
+    for (let i = 0; i < PNP.ITEM_SLOTS; i++) {
+      const id = vp.items[i], it = id && PNP.catalogItem(id);
+      if (!it) { slots.push('<div class="bgs empty"><small>Espaço livre</small></div>'); continue; }
+      let b = '';
+      if (mine) {
+        if (act[id]) b = `<button data-a="bagarm" data-k="${id}" class="${UI.items[id] ? 'pri' : ''}">${UI.items[id] ? '✔ Ativado: vale na próxima captura' : 'Ativar para a próxima captura'}</button>`;
+        else if (id === 'lure') b = `<button data-a="baguse" data-k="lure" class="${UI.mode === 'lure' ? 'pri' : ''}">${UI.mode === 'lure' ? 'Toque numa fileira do campo…' : 'Usar: escolher fileira'}</button>`;
+        else if (id === 'matriz') b = `<button data-a="baguse" data-k="matriz">Usar: escolher na fazenda</button>`;
+        else if (id === 'incubadora') b = `<button data-a="baguse" data-k="incubadora">Usar: escolher Crisálida</button>`;
+      }
+      slots.push(`<div class="bgs"><b>${it.name}</b><p>${it.short}</p>${b}</div>`);
+    }
+    const eq = PNP.CATALOG.filter(c => c.kind !== 'item' && vp.up[c.id]);
+    return `<div class="panel bag"><h3>Mochila (${vp.items.length}/${PNP.ITEM_SLOTS})</h3><p class="hint">Itens de uso único: gastam ao usar.</p>${slots.join('')}<h3>Equipamentos (sempre ativos)</h3>${eq.length ? eq.map(c => `<div class="bgs pas"><b>${c.name}</b><p>${c.short}</p></div>`).join('') : '<p class="hint">Nenhum equipamento comprado ainda.</p>'}</div>`;
+  }
+  PNP.closeDrawer = () => { drawer = null; };
+  PNP.openDrawer = d => { drawer = d; };
   document.addEventListener('click', e => {
     if (e.target.closest('#cv2 [data-fx]')) { e.stopImmediatePropagation(); e.preventDefault(); PNP.UI.farmSel = null; drawer = null; PNP.render(); return; }
     const b = e.target.closest('#cv2 [data-a="drawer"]'); if (!b) return;
